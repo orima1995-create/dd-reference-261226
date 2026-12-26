@@ -1,0 +1,20 @@
+{
+  "legacy_source_verified": 13,
+  "legacy_manifest_preserved": true,
+  "legacy_tests": 26,
+  "legacy_dry_normal": 4,
+  "legacy_dry_fault_D": 2,
+  "legacy_dry_fault_E": 2,
+  "new_red_missing_module": 1,
+  "new_red_guard_window": 1,
+  "new_green": 12,
+  "logical_clock_example": {
+    "delivery_expiry": 1030,
+    "claim": 1004,
+    "reply": 1032,
+    "work_deadline": 1060
+  },
+  "actual_native": false,
+  "production": false,
+  "published": false
+}

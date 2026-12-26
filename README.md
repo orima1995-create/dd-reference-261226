@@ -53,6 +53,7 @@ B is the reusable communication component of that effort, intentionally decouple
 - `engine/`: local queue, ID-only readiness events, receipts, reply and history persistence, bounded state and approval metadata, duplicate prevention and restart/stop handling.
 - `harness/`: finite synthetic goal test (normal workflow and branch failure isolation). Its deterministic actors and goal driver are test tools, not the production agent launcher or a universal orchestrator.
 - `tests/` and `STAGING_SHA256.json`: core acceptance tests and source integrity checks.
+- [`stages/work_deadline/`](stages/work_deadline/README.md): optional, synthetic-only extension with separate delivery and finite work deadlines; the original engine and its 14-file integrity set remain unchanged.
 
 Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
 
@@ -71,11 +72,21 @@ python -B reproduce.py
 
 No additional pip packages, Linux machine or separate app are required. The local runner verifies source hashes and executes 26 core tests, a normal four-stage synthetic workflow, and two intentional branch-failure tests (2/4 completed with the dependent final step held). It does not connect to an actual platform or use production data. All examples use disposable synthetic fixtures. Do not use real credentials, existing databases or bypass platform permissions.
 
+### Optional deadline stage / 追加評価ステージ（任意）
+
+```sh
+python -B -m unittest discover -s stages/work_deadline -p test_work_deadline.py -v
+```
+
+The additional stage was accepted for synthetic evaluation: 12/12 tests independently verified, with the unchanged core 26/26, normal workflow 4/4, and each intentional fault workflow 2/4 as expected. It proves a **logical-clock** example with delivery expiry at 30 seconds, claim at 4 seconds, and saved reply at 32 seconds under an explicit finite work deadline. It does not reproduce a real 32-second Dots interaction or grant production access. The fixture work deadline is capped at 90 seconds and, on guarded requests, cannot outlive the approved window. Late unclaimed delivery, expired work, STOP, ambiguous delivery, stale authority and unresolved restart remain refused. Read the [stage guide](stages/work_deadline/README.md) before trying it.
+
+日本語：旧公開コアを変えず、配達期限と作業期限を分離する任意の合成評価ステージを追加しました。新12/12・旧26/26を独立検収。4秒で受領し32秒時点で保存する論理時計の合成試験であり、実AIの32秒実測や本番接続そのものの再現ではありません。
+
 For practical failure diagnosis and GPT-assisted integration, see [Troubleshooting / 組み込みでつまずいたら](TROUBLESHOOTING.md).
 
 ## Observed actual-agent experiments (reported evidence, not reproduced by the public tests)
 
-The following are anonymized operator observations from 2026-12-26. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
+The following are anonymized operator observations from 2026-12-26 to 2026-12-27. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
 
 | Observation | Result | Qualification |
 | --- | --- | --- |
@@ -86,20 +97,20 @@ The following are anonymized operator observations from 2026-12-26. The public `
 | Earlier independent core before approval extension | 19/19 synthetic tests | This is not an actual-agent result. Current public core has 26 synthetic unit/history/restart/approval tests plus fixed goal tests. |
 | Later limited local operator pilot, 23:33 JST | Request delivered to B, actual actor TCP connection timed out; 0/1 saved, held and stopped | No resends; no old roster or production changes. |
 | Later actual archival QA pilot, 23:46 JST | Actual actor claimed in 4 seconds and generated the correct answer, but 0/1 canonical saved replies at 30-second deadline; held/stopped. Ordinary app route answered correctly in 6 seconds in a nearby, overlapping one-question trial. | Different route/time boundaries, model equivalence and full production comparison unproved; 30 seconds was a timeout, **not** task completion. No speedup claim. This exposes a need to separate delivery and actual work deadlines. |
-| Later isolated actual archival QA pilot, 2026-12-27 00:23 JST | 1/1 saved canonical reply; delivery → claim 4 s; delivery → committed reply 32 s (28 s after claim); 3 receipts; STOP/cleanup verified; no resend or parent body relay | Separate delivery/work deadlines were exercised in a **different private, authorized reference integration**; the published core's single maximum 30-second deadline cannot reproduce a 32-second saved reply. Normal Dots route answered the same question in about 6 s in a nearby, overlapping trial; not a matched production benchmark. No speedup claim. The prior attempt did not dispatch any work owing to a closed terminal input, and is retained as a failure of operator setup. |
+| Later isolated actual archival QA pilot, 2026-12-27 00:23 JST | 1/1 saved canonical reply; delivery → claim 4 s; delivery → committed reply 32 s (28 s after claim); 3 receipts; STOP/cleanup verified; no resend or parent body relay | Separate delivery/work deadlines were exercised in a **different private, authorized reference integration**; the unchanged published core's single maximum 30-second deadline cannot reproduce a 32-second saved reply; the optional public stage below reproduces only the contract in a logical-clock fixture. Normal Dots route answered the same question in about 6 s in a nearby, overlapping trial; not a matched production benchmark. No speedup claim. The prior attempt did not dispatch any work owing to a closed terminal input, and is retained as a failure of operator setup. |
 
 These observations demonstrate a bounded ability for actual running subagents to handle a fixed workflow in isolated, authorized tests, including a normal host restart. They do not establish successful cold wake, permanent native identity, deployed third-party usability, production integration, long jobs, or lower token/quota consumption. The public tests and these observations have different scopes and must not be added together as a single acceptance count.
 
-日本語：実AI2名・隔離の4工程4/4と、再起動前後で受領記録1→1、親の途中指示0等は限定条件の観測です。後続の実資料1件では受領4秒に成功しましたが30秒の期限内に正式返信を保存できず、失敗を残しています。通常アプリの回答6秒と比べても、現時点でBの高速化は証明できません。公開物の合成再現試験、本物のAIによる隔離観測、本番受入を区別しています。
+日本語：実AI2名・隔離の4工程4/4と、再起動前後で受領記録1→1、親の途中指示0等は限定条件の観測です。後続の実資料1件では受領4秒に成功しましたが30秒の期限内に正式返信を保存できず、失敗を残しています。2026-12-27 00:23 JSTには、別の非公開・明示認可済み隔離統合で新規1件が正式保存1/1、受領4秒、保存32秒、受領から保存28秒、receipt3、STOP・終了処理確認、再送・親本文取次0を記録しました。通常Dotsの約6秒とB32秒は開始・終了境界と条件が異なり、高速化は未証明です。公開旧コアの30秒制約、公開追加stageの論理時計による合成例、この非公開実AI実測、本番受入を区別しています。
 
 ## Limits of the published core (current version) / 公開版の制約
 
-- A request has a single TTL of 1–30 seconds from send; a claim lease is also bounded by that expiry. Independent delivery/work deadlines exercised in the later private integration are **not** included here. The 32-second observed reply is not reproducible with this published core as-is.
+- The unchanged base `engine/direct_core.py` has a single TTL of 1–30 seconds from send; a claim lease is also bounded by that expiry. Independent delivery/work deadlines are **not included in that core**. The optional [`stages/work_deadline/`](stages/work_deadline/README.md) is a separate synthetic-only contract extension, not the private actual-agent integration or a default replacement. The 32-second actual observed reply is not reproducible with the base core as-is.
 - Request and reply bodies are at most 4,000 characters; request IDs are 2–80 characters (`A–Z`, `a–z`, digits, `_`, `-`). The same logical seat/generation can have at most one ACTIVE request; eligible pending work is FIFO.
 - STOP is a logical state/control, not proof of physical AI termination. Unknown or held work is not silently retried or released; the reference does not expose a general production HOLD-resolution workflow.
 - A supported host must supply authorization, trusted time, durable atomic storage and actual delivery/worker execution. The fixture host is not safe as a drop-in production authentication or launcher.
 
-日本語：公開版の送信から返信までの共通上限は30秒。後続の非公開実験用統合版では配達期限と作業期限を分離して32秒の返信を保存したが、現在の公開ソースでは未搭載。公開版と実験版を混同しないこと。
+日本語：変更していない公開旧コアの送信から返信までの共通上限は30秒。後続の非公開実験用統合版では配達期限と作業期限を分離して32秒の返信を保存しました。新規の任意stageは期限分離の契約だけを使い捨て合成環境で評価できます。実運用には正規host認可・信頼時刻・実workerの紐付けと配送・正本保存の実証が別途必要で、公開stageでそれらを代用しません。
 
 ## Scope
 Bounded isolated actual-agent observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full production integration, long-running operation, physical termination or actual token/quota reduction.
