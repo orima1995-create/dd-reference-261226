@@ -2,6 +2,18 @@
 
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
+## The problems that motivated this project
+
+This project started from concrete problems encountered while delegating real work to ChatGPT Dots subagents, not from a generic desire to build another message queue:
+
+- **Instructions change in transit.** A person asks a particular specialist to do something, but the parent Dot may interpret, shorten or delay the request instead of passing it through as intended.
+- **The result is hard to see.** The parent may summarize work so aggressively that the person cannot tell what the subagent actually did, what is unfinished or why a conclusion was reached.
+- **The work stops too early.** The requested end goal is Z, but an intermediate step C is treated as completion. The person keeps asking for continuation or setting periodic nudges rather than getting the finished work.
+- **Direct conversation and continuation are missing from the workflow.** The desired experience is to talk to a named subagent normally, allow specialists to coordinate directly and start eligible next steps as soon as a result arrives, while asking the person only for decisions that genuinely need them.
+- **Effort has a cost.** Repeated relay, unnecessary wake-ups and repeated context loading can consume time and scarce usage capacity. Actual token/usage savings need separate measurement, not assumptions.
+
+日本語：発端は、Dotsのサブエージェントへ指示したいのに親が取次ぎで判断・要約してしまい、担当自身の実行結果が見えづらく、依頼したゴールの途中で止まることでした。人間が繰り返し催促するのではなく、担当本人と普通に会話し、担当間で連携して返事が来たら次の着手可能な工程へ進む形を目指します。Bはその基盤となる通信・受領・状態を扱い、案件全体の判断は利用側の制御機構と分担します。
+
 ## Why this exists: ChatGPT Dots subagents
 
 Dots Direct is an unofficial, independent project motivated by a specific practical limitation of ChatGPT Dots: a person or a collaborating Dots subagent should be able to send a work request to a designated subagent and obtain its recorded response without requiring the parent Dot to relay every message, and the team should be able to continue toward the original goal rather than stop after an intermediate step. Retaining logical seats and history across work, handling an unavailable individual explicitly, and reducing unnecessary wake/intermediary work are part of that goal.
