@@ -123,6 +123,24 @@ These observations demonstrate a bounded ability for actual running subagents to
 
 日本語：実AI2名・隔離の4工程4/4と、再起動前後で受領記録1→1、親の途中指示0等は限定条件の観測です。後続の実資料1件では受領4秒に成功しましたが30秒の期限内に正式返信を保存できず、失敗を残しています。2026-12-27 00:23 JSTには、別の非公開・明示認可済み隔離統合で新規1件が正式保存1/1、受領4秒、保存32秒、受領から保存28秒、receipt3、STOP・終了処理確認、再送・親本文取次0を記録しました。通常Dotsの約6秒とB32秒は開始・終了境界と条件が異なり、高速化は未証明です。公開旧コアの30秒制約、公開追加stageの論理時計による合成例、この非公開実AI実測、本番受入を区別しています。
 
+### What the single live timing actually tells us / 実測一件から言えること
+
+The 26.676-second production observation was decomposed using the recorded UTC display timestamps (cross-observer clock alignment is not established). The owner-side monotonic interval was separately 26.672 seconds.
+
+| Observed interval | Seconds |
+|---|---:|
+| Owner accepted send → ACK | 0.168 |
+| ACK → actor received claim | 1.566 |
+| Claim receive → source-read submission | 3.166 |
+| Source read | 0.447 |
+| Source available → reply tool submission | 5.354 |
+| Reply tool submission → return | 15.090 |
+| Reply tool return → owner-visible save | 0.885 |
+
+The reply command's separately reported internal duration was approximately 0.419 seconds. The remaining approximately 14.671 seconds of the outer reply interval cannot be attributed to model reasoning, permission prompts, process startup or transport from the available records. The ordinary parent-mediated answer's approximately six seconds used a different start/end boundary. A fair future comparison must start at the same owner acceptance boundary, before route-specific setup, and end at verified canonical result storage under the same task, source, model/settings, readiness, quality and deadline; visible delivery is a separate endpoint. Keep failures and deadline misses in the denominator. No speedup, slowdown or token-saving claim is made from these unmatched observations.
+
+日本語：本番26.676秒のうち、返信操作全体15.090秒、内部コマンド0.419秒。差の約14.671秒は原因未分類で、AIの思考や承認待ちとは断定できません。原本取得は0.447秒でした。通常約6秒と比較するには、両方とも利用者の依頼受理（配員・準備前）から正式な結果保存まで、同じ資料・品質判定・条件で計測する必要があります。画面表示は別の計測点。失敗も分母に残し、未比較を高速化と宣言しません。
+
 ## Limits of the published core (current version) / 公開版の制約
 
 - The unchanged base `engine/direct_core.py` has a single TTL of 1–30 seconds from send; a claim lease is also bounded by that expiry. Independent delivery/work deadlines are **not included in that core**. The optional [`stages/work_deadline/`](stages/work_deadline/README.md) is a separate synthetic-only contract extension, not the private actual-agent integration or a default replacement. The 32-second actual observed reply is not reproducible with the base core as-is.
