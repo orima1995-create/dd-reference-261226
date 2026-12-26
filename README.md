@@ -141,6 +141,12 @@ The reply command's separately reported internal duration was approximately 0.41
 
 日本語：本番26.676秒のうち、返信操作全体15.090秒、内部コマンド0.419秒。差の約14.671秒は原因未分類で、AIの思考や承認待ちとは断定できません。原本取得は0.447秒でした。通常約6秒と比較するには、両方とも利用者の依頼受理（配員・準備前）から正式な結果保存まで、同じ資料・品質判定・条件で計測する必要があります。画面表示は別の計測点。失敗も分母に残し、未比較を高速化と宣言しません。
 
+### Subsequent integration conformance (private, synthetic only) / 後続の接続部品検証
+
+On 2026-12-27 the separate private harness integration reached a candidate for a limited live acceptance test. Independent synthetic checks: 43 HTTP tests, 10 targeted protocol tests and 10 desktop/mobile-width browser checks, all passed. Two consecutive disposable worker-process jobs used the same owner interface, with committed replies, STOP, history and temporary-capability cleanup. Negative checks preserved the prior history and refused stale registrations, ambiguous partial cleanup and changed source evidence. These are **not** two actual Dots jobs, not tests included in this public repository, and not evidence that production authorization, cold wake or throughput has been solved. The previous one-request live observation remains the only production acceptance recorded above; the next authorized live acceptance and matched comparison have not yet been run.
+
+日本語：別の非公開接続部品について、合成HTTP43・重点10・PC/スマホ画面10の独立確認に合格し、同じ利用者画面で合成2件の返信保存・停止・履歴・一時権限回収を再現しました。これは公開B単体の追加機能でも、実AI連続2件でもありません。実際の発行者・担当者・権限・起動の受入と、通常経路との同条件比較は未完了です。
+
 ## Limits of the published core (current version) / 公開版の制約
 
 - The unchanged base `engine/direct_core.py` has a single TTL of 1–30 seconds from send; a claim lease is also bounded by that expiry. Independent delivery/work deadlines are **not included in that core**. The optional [`stages/work_deadline/`](stages/work_deadline/README.md) is a separate synthetic-only contract extension, not the private actual-agent integration or a default replacement. The 32-second actual observed reply is not reproducible with the base core as-is.
