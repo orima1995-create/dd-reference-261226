@@ -16,5 +16,8 @@
   },
   "actual_native": false,
   "production": false,
-  "published": false
+  "published": false,
+  "published_field_scope": "Initial candidate freeze/test status, not current repository visibility",
+  "artifact_currently_public_evaluation": true,
+  "documented_source_freeze_commit": "ed908003c90b7471a61cdd9bf6256f39b80708dc"
 }

@@ -75,9 +75,11 @@ If your harness already has an authorized dispatcher, addressable workers and a 
 
 ## Optional deadline stage / 任意の期限分離評価
 
-既存coreの再現は今までどおり `python -B reproduce.py`（26/26、正常4/4、意図した障害各2/4）。[追加stage](stages/work_deadline/README.md) は新規の合成fixture専用で、次のコマンドで独立検収済み12件を再現します。
+既存coreの再現は今までどおり `python -B reproduce.py`（26/26、正常4/4、意図した障害各2/4）。[追加stage](stages/work_deadline/README.md) は新規の合成fixture専用で、次のコマンドで独立検収済み12件を再現します。新しい評価用フォルダで、下記の固定commitをcheckoutしてstage manifestを照合してください。既存DB・実業務データは使いません。
 
 ```sh
+git checkout --detach ed908003c90b7471a61cdd9bf6256f39b80708dc
+python -B -c "import pathlib,json,hashlib; p=pathlib.Path('stages/work_deadline'); m=json.loads((p/'STAGE_SHA256.json').read_text(encoding='utf-8')); assert all(hashlib.sha256((p/k).read_bytes()).hexdigest().upper()==v for k,v in m.items()); print('stage integrity OK:',len(m))"
 python -B -m unittest discover -s stages/work_deadline -p test_work_deadline.py -v
 ```
 
@@ -85,4 +87,4 @@ python -B -m unittest discover -s stages/work_deadline -p test_work_deadline.py 
 
 ## 現時点の境界
 
-この参照版は、論理席と記録の契約を示すものです。実際のDotsへの導入・安全な長期稼働・高速化・利用枠節約は、実際の利用環境で別々に検証が必要です。READMEの観測ログを参照してください。
+この参照版は、論理席と記録の契約を示すものです。別の非公開・明示認可済み本番接続で1件の正式保存に成功しましたが、その後STOP/HOLDしており、継続接続・全面統合は未証明です。実際のDotsへの導入・安全な長期稼働・高速化・利用枠節約は、実際の利用環境で別々に検証が必要です。READMEの観測ログを参照してください。
