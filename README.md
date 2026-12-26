@@ -2,6 +2,12 @@
 
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
+## 結論：この公開版だけでできること・できないこと
+
+**使い捨てローカルDBで、依頼→ID通知→担当受領→返信保存→保存状態を確認する通信契約を再現できます。** 旧参照14ファイルの整合、旧コア26/26、任意期限分離stage12/12の合成試験は合格。実Dotsを接続する完成アプリではありません。現行公開APIは返信を正本へ保存しますが、依頼側がその返信本文を正式認可で取得するAPIは未搭載です。利用するハーネスが、正規の担当接続に加えて正本返信本文の認可済み読取契約を供給し、取得・相関・品質確認後に次工程へ進める必要があります。実本番の限定1件は別の認可済み統合で成功後STOP/HOLD、継続接続は未完成です。
+
+**In brief:** the local synthetic fixture demonstrates request, ID notification, claim, reply storage and state confirmation. It does not provide a requester-side authorized canonical reply-body retrieval API, a complete production adapter, or repeated live integration.
+
 ## Start here / 最初に：どちらの立場ですか？
 
 | You are... / 利用者 | What you can do now / 現在できること |
@@ -11,8 +17,10 @@ Unofficial personal-development reference; not an OpenAI product or endorsed by 
 
 ```text
 Your authorized harness → B request/receipt ledger → authorized worker
-                                  ↓ validated result
-                          your harness releases next work
+                                  ↓ committed-reply status/ID
+                    your harness retrieves the canonical reply
+                    via its authorized read contract, validates it,
+                          and releases eligible next work
 ```
 
 The repository itself is an evaluation reference; **public source availability is not a grant of rights to reuse, redistribute or deploy it**. A redistribution licence has not been specified. / 公開閲覧・評価用のソースです。ライセンスの許諾条件は未指定です。
@@ -57,6 +65,8 @@ B is the reusable communication component of that effort, intentionally decouple
 
 Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
 
+**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. This public API does not fetch the canonical reply body for the requester. A real harness must provide an explicitly authorized read interface that returns only the correctly scoped canonical reply, checks correlation with the committed request/result, and applies its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
+
 ## Try it and integrate it
 
 If you already have an authorized agent harness, [the integration guide](INTEGRATION.md) explains where B fits, the exact request/claim/reply interface and how eligible downstream work can continue. The [runnable local example](examples/local_harness_example.py) demonstrates one request end to end with disposable synthetic credentials, without installing anything or calling an AI service. This is not an actual Dots connector.
@@ -70,7 +80,7 @@ Use Python 3.12+ with standard-library SQLite and a writable temporary directory
 python -B reproduce.py
 ```
 
-No additional pip packages, Linux machine or separate app are required. The local runner verifies source hashes and executes 26 core tests, a normal four-stage synthetic workflow, and two intentional branch-failure tests (2/4 completed with the dependent final step held). It does not connect to an actual platform or use production data. All examples use disposable synthetic fixtures. Do not use real credentials, existing databases or bypass platform permissions.
+No additional pip packages, Linux machine or separate app are required. Its local output field `published:false` describes that synthetic run, not the visibility of this public source repository. The local runner verifies source hashes and executes 26 core tests, a normal four-stage synthetic workflow, and two intentional branch-failure tests (2/4 completed with the dependent final step held). It does not connect to an actual platform or use production data. All examples use disposable synthetic fixtures. Do not use real credentials, existing databases or bypass platform permissions.
 
 ### Optional deadline stage / 追加評価ステージ（任意）
 
@@ -95,7 +105,7 @@ For practical failure diagnosis and GPT-assisted integration, see [Troubleshooti
 
 ## Observed actual-agent experiments (reported evidence, not reproduced by the public tests)
 
-The following are anonymized operator observations from 2026-12-26 to 2026-12-27. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
+The following are anonymized operator-reported observations from 2026-12-26 to 2026-12-27; raw operational logs and independent third-party real-agent reproductions have not been published. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
 
 | Observation | Result | Qualification |
 | --- | --- | --- |

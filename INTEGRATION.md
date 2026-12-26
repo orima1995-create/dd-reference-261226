@@ -1,5 +1,9 @@
 # How to use B with an existing agent harness / 既存ハーネスへの組み込み方
 
+## 結論：通信部品の導入可否を先に確認
+
+この公開版のローカル再現で成功するのは、合成依頼の保存・ID通知・担当受領・返信保存・状態確認です。実AIの接続と、依頼側の正本返信本文の正式認可読取APIは公開版に含みません。既存ハーネスが両方を提供できない場合、返信本文を取得して次工程を進める本番ワークフローは未完成です。限定1件の実本番成功は別の非公開認可済み統合であり、STOP/HOLD後の継続接続を保証しません。
+
 ## 最初に：何があれば役立つのか
 
 既にAI担当を呼び出したり指名したりできる、自分のアプリ・ハーネス・CLIを持っている人向けです。Bはそのハーネスの「仕事を渡して、受領・返信・保留を確実に記録する部分」に入ります。
@@ -13,7 +17,7 @@ B：依頼を保存し、依頼IDを通知
   ↓
 調査担当：自分で受領し、依頼本文を読む → 調査 → 返信保存
   ↓
-既存ハーネス：確定済み返信を確認、依存関係・権限を判定
+既存ハーネス：認可済み読取契約で正本返信本文を取得・相関確認、依存関係・権限を判定
   ↓
 B：検証担当の依頼を保存し、IDを通知
   ↓
@@ -42,9 +46,9 @@ python -B examples/local_harness_example.py
 python -B reproduce.py
 ```
 
-最初の例は、ownerが1件を送信、workerがIDを受領して本文を読み、回答し、保存済みになるまでをローカルの使い捨てDBで確認します。出力は `notification: {request_id: ...}`、`claimed: true`、`saved: true`、`state: REPLIED` です。AIの回答部分は固定の合成例です。実際のDots、アカウント、資格情報には接続しません。
+最初の例は、ownerが1件を送信、workerがIDを受領して本文を読み、回答し、保存済みになるまでをローカルの使い捨てDBで確認します。worker自身の計算結果・保存状態を示すもので、ownerが別の正式認可読取APIで正本返信本文を受け取ったことまでは証明しません。出力は `notification: {request_id: ...}`、`claimed: true`、`saved: true`、`state: REPLIED` です。AIの回答部分は固定の合成例です。実際のDots、アカウント、資格情報には接続しません。
 
-次は正常4工程・障害分離の再現テストです。依存関係は [harness/goal_driver.py](harness/goal_driver.py) が決め、Bが仕事の受け渡しを扱います。Dが失敗しても独立Eが完了し、D/E両方に依存するZは開始しないことを検証します。ここで使う直接DBセットアップ等は試験fixtureのための操作で、本番登録手順ではありません。
+次は正常4工程・障害分離の再現テストです。依存関係は [harness/goal_driver.py](harness/goal_driver.py) が決め、Bが仕事の受け渡しを扱います。Dが失敗しても独立Eが完了し、D/E両方に依存するZは開始しないことを検証します。ここで使う [`goal_driver.py` 33–35行と46–59行](harness/goal_driver.py#L33-L59) の直接SQLite読取等は試験fixtureの結果検証、本番の認可済み本文読取・登録手順ではありません。旧14ファイル整合・26試験と追加stage12試験は合成です。`reproduce.py` の出力 `published:false` は合成実行自体の属性で、公開リポジトリの可視性とは別です。実本番の数値は匿名化した運営者観測であり、実生ログや第三者の実機再現は公開していません。
 
 ## 自分の仕組みのどこへ組み込むか
 
@@ -54,17 +58,18 @@ python -B reproduce.py
 | 配送通知 | `Port.emit(payload)`（依頼IDのみ） |
 | 担当側の正規受領 | `Direct.next_hint` / `Direct.claim(cap, scope, rid, payload, now, lease)` |
 | 回答の正式保存 | `Direct.reply(cap, scope, rid, reply_id, attempt, body, now)` |
-| 状態確認・不明保留 | `Direct.observation` / `Direct.status` |
+| 依頼側の正本返信本文取得 | 利用側の正式な認可済み読取契約が必須。公開版にはこの読取APIなし |
+| 状態確認・不明保留 | `Direct.observation` / `Direct.status`（状態のみ）、events（IDのみ） |
 | 次工程の判定・最終成果の合否 | 既存ハーネスの仕事。公開Bは自動配員・最終判断をしない |
 | 各操作の認可と原子的永続化 | 自分の正規ホストが `Port.transact(...)` を実装 |
 
-実物の型とメソッドは [engine/direct_core.py](engine/direct_core.py) にあり、[engine/host_cli.py](engine/host_cli.py) はローカルfixture専用の参考実装です。owner/worker権限の分離、正しい担当への紐付け、承認、期限、原子的保存、信頼できる時刻、履歴・停止を利用側の正式なインターフェースに合わせて実装/検証してください。公開fixtureのガードを外したり、実サービスの非公開APIを推測して接続したりしないでください。
+実物の型とメソッドは [engine/direct_core.py](engine/direct_core.py) にあり、[engine/host_cli.py](engine/host_cli.py) はローカルfixture専用の参考実装です。`Direct.reply` は保存を行いますが、依頼側がその正本返信本文を取得する正式認可APIはありません。`observation/status` とID-only eventsは本文読取の代用になりません。利用側は、認可された依頼者・案件・論理席・世代・request/reply IDを照合し、正式保存済みの返信だけを取得する契約を別途実装・検証してください。合成例の直接DB読取はfixture検証に限定し、本番の読取手順・認可の代用にはしないでください。owner/worker権限の分離、正しい担当への紐付け、承認、期限、原子的保存、信頼できる時刻、履歴・停止を利用側の正式なインターフェースに合わせて実装/検証してください。公開fixtureのガードを外したり、実サービスの非公開APIを推測して接続したりしないでください。
 
 導入の順序は (1) 依頼を1件、(2) 正式なworker受領と返信、(3) 依存関係のある2工程以上、(4) 停止・再起動時の記録、(5) 普段の方式との同一案件比較。Bが受領・保存・不明を区別できたからといって、AIが本当に正しい答えを出した、またはユーザーが最終承認したとは数えません。
 
 ## English summary
 
-If your harness already has an authorized dispatcher, addressable workers and a rule for releasing dependent work, B can be integrated at the request/receipt/state layer: issue an ID, let the chosen worker claim and read the body, store its response, and let your harness release eligible next work once the response is committed. It does not replace authentication, worker startup, scheduling or final acceptance. The runnable example is a disposable synthetic fixture, not a production adapter. The host-neutral API is in `engine/direct_core.py`; the fixture host and goal driver demonstrate the contract without external credentials or services. Do not repurpose fixture authorization as production authorization or assume cold-wake support.
+If your harness already has an authorized dispatcher, addressable workers and a rule for releasing dependent work, B can be integrated at the request/receipt/state layer: issue an ID, let the chosen worker claim and read the body, store its response, and let your harness release eligible next work once the response is committed. It does not replace authentication, worker startup, scheduling or final acceptance. The public API stores replies and exposes state/ID events, but does not expose a requester-side authorized canonical reply-body retrieval API; the consuming harness must supply that authorized contract, not read the fixture database as a production shortcut. The runnable example is a disposable synthetic fixture, not a production adapter. The host-neutral API is in `engine/direct_core.py`; the fixture host and goal driver demonstrate the contract without external credentials or services. Do not repurpose fixture authorization as production authorization or assume cold-wake support.
 
 ## Published version boundaries / 公開版の制約
 
