@@ -26,6 +26,15 @@ B：検証担当の依頼を保存し、IDを通知
 
 ## まず動かす：追加ライブラリ不要
 
+Git と Python 3.12 以上がある場合は、新しい評価用フォルダで次のように取得します。Pythonのコマンド名は環境によって `python3` や `py -3.12` です。既存の業務DBに対して実行しないでください。
+
+```sh
+git clone https://github.com/orima1995-create/dd-reference-261226.git
+cd dd-reference-261226
+python --version
+```
+
+
 Python 3.12以上で、次の2つをそれぞれリポジトリ直下から実行してください。
 
 ```sh
@@ -56,6 +65,13 @@ python -B reproduce.py
 ## English summary
 
 If your harness already has an authorized dispatcher, addressable workers and a rule for releasing dependent work, B can be integrated at the request/receipt/state layer: issue an ID, let the chosen worker claim and read the body, store its response, and let your harness release eligible next work once the response is committed. It does not replace authentication, worker startup, scheduling or final acceptance. The runnable example is a disposable synthetic fixture, not a production adapter. The host-neutral API is in `engine/direct_core.py`; the fixture host and goal driver demonstrate the contract without external credentials or services. Do not repurpose fixture authorization as production authorization or assume cold-wake support.
+
+## Published version boundaries / 公開版の制約
+
+- 現行公開ソースは送信から1〜30秒の共通期限。後続の非公開実験では配達期限と作業期限を分離しましたが、公開版単体で32秒の実AI返信保存は再現できません。
+- 本文・応答各4,000文字、同一論理席・世代で同時実行1件、FIFO、英数と `_` `-` の2〜80文字の依頼ID。STOPは論理停止で物理実行終了の証明ではありません。不明/HOLDの安全な解除や実運用の登録は別実装。
+- `Port` は認可・原子的な保存・イベントの記録を担い、実ホストは信頼できる時刻を提供する必要があります。呼び出し側の任意時刻を本番の時計として信用しないでください。
+- ライセンスは未指定です。公開閲覧と実業務への組み込み・再配布の権利を同一視しないでください。
 
 ## 現時点の境界
 
