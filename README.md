@@ -38,6 +38,24 @@ python -B reproduce.py
 
 No additional pip packages, Linux machine or separate app are required. The local runner verifies source hashes and executes 26 core tests, a normal four-stage synthetic workflow, and two intentional branch-failure tests (2/4 completed with the dependent final step held). It does not connect to an actual platform or use production data. All examples use disposable synthetic fixtures. Do not use real credentials, existing databases or bypass platform permissions.
 
+## Observed actual-agent experiments (reported evidence, not reproduced by the public tests)
+
+The following are anonymized operator observations from 2026-12-26. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
+
+| Observation | Result | Qualification |
+| --- | --- | --- |
+| Earlier isolated workflow, two actual subagents | 4/4 stages completed; parent mid-work instructions 0; resends 0 | Fixed test workflow, already-started participants; initial parent invocation was required. |
+| Isolated actual-agent restart workflow, 20:07 JST | 4/4 stages, 4/4 replies and receipts; parent mid-work instructions 0; resends 0; saved receipt 1→1 through explicit host close/reopen in a different process | Before the approval extension; two actual participants, synthetic test tasks/stores, fixed dependency driver. Earlier failed run 2/4 retained; no physical termination or authenticated platform identity proven. |
+| Same restart workflow, ACK → actual reply event | 18.680, 11.117, 13.047, 22.006 seconds; mean 16.21 seconds | Includes agent answer time; not pure network speed or cold-wake latency. |
+| Isolated actual-agent single-request integration, 21:59 JST | 1/1 successful after a separate failed attempt (1/2 across both attempts), receipt3 and one saved reply; mid-work parent instructions 0 | Scoped fixture, ordinary follow-up plus authorized local execution; no existing production seats. |
+| Earlier independent core before approval extension | 19/19 synthetic tests | This is not an actual-agent result. Current public core has 26 synthetic unit/history/restart/approval tests plus fixed goal tests. |
+| Later limited local operator pilot, 23:33 JST | Request delivered to B, actual actor TCP connection timed out; 0/1 saved, held and stopped | No resends; no old roster or production changes. |
+| Later actual archival QA pilot, 23:46 JST | Actual actor claimed in 4 seconds and generated the correct answer, but 0/1 canonical saved replies at 30-second deadline; held/stopped. Ordinary app route answered correctly in 6 seconds in a nearby, overlapping one-question trial. | Different route/time boundaries, model equivalence and full production comparison unproved; 30 seconds was a timeout, **not** task completion. No speedup claim. This exposes a need to separate delivery and actual work deadlines. |
+
+These observations demonstrate a bounded ability for actual running subagents to handle a fixed workflow in isolated, authorized tests, including a normal host restart. They do not establish successful cold wake, permanent native identity, deployed third-party usability, production integration, long jobs, or lower token/quota consumption. The public tests and these observations have different scopes and must not be added together as a single acceptance count.
+
+日本語：実AI2名・隔離の4工程4/4と、再起動前後で受領記録1→1、親の途中指示0等は限定条件の観測です。後続の実資料1件では受領4秒に成功しましたが30秒の期限内に正式返信を保存できず、失敗を残しています。通常アプリの回答6秒と比べても、現時点でBの高速化は証明できません。公開物の合成再現試験、本物のAIによる隔離観測、本番受入を区別しています。
+
 ## Scope
 Bounded isolated actual-agent observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full production integration, long-running operation, physical termination or actual token/quota reduction.
 
