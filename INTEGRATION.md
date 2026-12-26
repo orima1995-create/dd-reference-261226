@@ -1,0 +1,62 @@
+# How to use B with an existing agent harness / 既存ハーネスへの組み込み方
+
+## 最初に：何があれば役立つのか
+
+既にAI担当を呼び出したり指名したりできる、自分のアプリ・ハーネス・CLIを持っている人向けです。Bはそのハーネスの「仕事を渡して、受領・返信・保留を確実に記録する部分」に入ります。
+
+たとえば、調査担当が稼働中で、検証担当にも正規の指示を送れる環境なら、次の流れを組めます。
+
+```text
+本人 → 既存ハーネス：調査を依頼
+  ↓
+B：依頼を保存し、依頼IDを通知
+  ↓
+調査担当：自分で受領し、依頼本文を読む → 調査 → 返信保存
+  ↓
+既存ハーネス：確定済み返信を確認、依存関係・権限を判定
+  ↓
+B：検証担当の依頼を保存し、IDを通知
+  ↓
+検証担当：自分で受領 → 独立査読 → 返信保存
+```
+
+新しい親AIの推論を毎回はさまず、ハーネスが事前の条件に従って次の依頼を発行できる構成です。担当同士が正式に許可された経路で仕事を渡したり、結果を引き続き処理したりする土台になります。ただし、公開Bのローカル参照ホストでは送信はowner権限の操作であり、workerを出自不明の自由な送信者に昇格させる機能はありません。担当からの次の依頼の発行は、利用側が正規の権限・工程ルールを検証して行います。
+
+**既存ハーネスで、実AIへの配送・指名・再開が既に可能なら**、その機能を再利用できます。Bだけを入れてもDotsの完全休眠中のAIを起こしたり、非公開仕様を開通させたりすることはできません。
+
+## まず動かす：追加ライブラリ不要
+
+Python 3.12以上で、次の2つをそれぞれリポジトリ直下から実行してください。
+
+```sh
+python -B examples/local_harness_example.py
+python -B reproduce.py
+```
+
+最初の例は、ownerが1件を送信、workerがIDを受領して本文を読み、回答し、保存済みになるまでをローカルの使い捨てDBで確認します。出力は `notification: {request_id: ...}`、`claimed: true`、`saved: true`、`state: REPLIED` です。AIの回答部分は固定の合成例です。実際のDots、アカウント、資格情報には接続しません。
+
+次は正常4工程・障害分離の再現テストです。依存関係は [harness/goal_driver.py](harness/goal_driver.py) が決め、Bが仕事の受け渡しを扱います。Dが失敗しても独立Eが完了し、D/E両方に依存するZは開始しないことを検証します。ここで使う直接DBセットアップ等は試験fixtureのための操作で、本番登録手順ではありません。
+
+## 自分の仕組みのどこへ組み込むか
+
+| 既存ハーネスにある役割 | Bに対応する操作・ソース |
+| --- | --- |
+| 依頼発行と担当割当 | `Direct.send(cap, scope, rid, body, now, ttl)` |
+| 配送通知 | `Port.emit(payload)`（依頼IDのみ） |
+| 担当側の正規受領 | `Direct.next_hint` / `Direct.claim(cap, scope, rid, payload, now, lease)` |
+| 回答の正式保存 | `Direct.reply(cap, scope, rid, reply_id, attempt, body, now)` |
+| 状態確認・不明保留 | `Direct.observation` / `Direct.status` |
+| 次工程の判定・最終成果の合否 | 既存ハーネスの仕事。公開Bは自動配員・最終判断をしない |
+| 各操作の認可と原子的永続化 | 自分の正規ホストが `Port.transact(...)` を実装 |
+
+実物の型とメソッドは [engine/direct_core.py](engine/direct_core.py) にあり、[engine/host_cli.py](engine/host_cli.py) はローカルfixture専用の参考実装です。owner/worker権限の分離、正しい担当への紐付け、承認、期限、原子的保存、信頼できる時刻、履歴・停止を利用側の正式なインターフェースに合わせて実装/検証してください。公開fixtureのガードを外したり、実サービスの非公開APIを推測して接続したりしないでください。
+
+導入の順序は (1) 依頼を1件、(2) 正式なworker受領と返信、(3) 依存関係のある2工程以上、(4) 停止・再起動時の記録、(5) 普段の方式との同一案件比較。Bが受領・保存・不明を区別できたからといって、AIが本当に正しい答えを出した、またはユーザーが最終承認したとは数えません。
+
+## English summary
+
+If your harness already has an authorized dispatcher, addressable workers and a rule for releasing dependent work, B can be integrated at the request/receipt/state layer: issue an ID, let the chosen worker claim and read the body, store its response, and let your harness release eligible next work once the response is committed. It does not replace authentication, worker startup, scheduling or final acceptance. The runnable example is a disposable synthetic fixture, not a production adapter. The host-neutral API is in `engine/direct_core.py`; the fixture host and goal driver demonstrate the contract without external credentials or services. Do not repurpose fixture authorization as production authorization or assume cold-wake support.
+
+## 現時点の境界
+
+この参照版は、論理席と記録の契約を示すものです。実際のDotsへの導入・安全な長期稼働・高速化・利用枠節約は、実際の利用環境で別々に検証が必要です。READMEの観測ログを参照してください。
