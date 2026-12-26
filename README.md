@@ -56,6 +56,8 @@ python -B reproduce.py
 
 No additional pip packages, Linux machine or separate app are required. The local runner verifies source hashes and executes 26 core tests, a normal four-stage synthetic workflow, and two intentional branch-failure tests (2/4 completed with the dependent final step held). It does not connect to an actual platform or use production data. All examples use disposable synthetic fixtures. Do not use real credentials, existing databases or bypass platform permissions.
 
+For practical failure diagnosis and GPT-assisted integration, see [Troubleshooting / 組み込みでつまずいたら](TROUBLESHOOTING.md).
+
 ## Observed actual-agent experiments (reported evidence, not reproduced by the public tests)
 
 The following are anonymized operator observations from 2026-12-26. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
@@ -69,6 +71,8 @@ The following are anonymized operator observations from 2026-12-26. The public `
 | Earlier independent core before approval extension | 19/19 synthetic tests | This is not an actual-agent result. Current public core has 26 synthetic unit/history/restart/approval tests plus fixed goal tests. |
 | Later limited local operator pilot, 23:33 JST | Request delivered to B, actual actor TCP connection timed out; 0/1 saved, held and stopped | No resends; no old roster or production changes. |
 | Later actual archival QA pilot, 23:46 JST | Actual actor claimed in 4 seconds and generated the correct answer, but 0/1 canonical saved replies at 30-second deadline; held/stopped. Ordinary app route answered correctly in 6 seconds in a nearby, overlapping one-question trial. | Different route/time boundaries, model equivalence and full production comparison unproved; 30 seconds was a timeout, **not** task completion. No speedup claim. This exposes a need to separate delivery and actual work deadlines. |
+
+| Later isolated actual archival QA pilot, 2026-12-27 00:23 JST | 1/1 saved canonical reply; delivery → claim 4 s; delivery → committed reply 32 s (28 s after claim); 3 receipts; STOP/cleanup verified; no resend or parent body relay | Separate delivery/work deadlines were exercised in a private, authorized reference integration. Normal Dots route answered the same question in about 6 s in a nearby, overlapping trial; not a matched production benchmark. No speedup claim. The prior attempt did not dispatch any work owing to a closed terminal input, and is retained as a failure of operator setup. |
 
 These observations demonstrate a bounded ability for actual running subagents to handle a fixed workflow in isolated, authorized tests, including a normal host restart. They do not establish successful cold wake, permanent native identity, deployed third-party usability, production integration, long jobs, or lower token/quota consumption. The public tests and these observations have different scopes and must not be added together as a single acceptance count.
 
