@@ -2,6 +2,21 @@
 
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
+## Start here / 最初に：どちらの立場ですか？
+
+| You are... / 利用者 | What you can do now / 現在できること |
+| --- | --- |
+| Using Dots only / Dotsだけを利用 | Read the examples. This repository is not a ready-to-install Dots connector or a working replacement for your current app. / 単体では実Dotsに接続できません。 |
+| Building your own authorized harness / 自分のハーネスを持つ開発者 | Evaluate the independent request/receipt/state engine using the local demo and integration guide. You supply the actual authorized dispatcher, identity and orchestration. / 正規の接続・指名・工程管理は利用側。 |
+
+```text
+Your authorized harness → B request/receipt ledger → authorized worker
+                                  ↓ validated result
+                          your harness releases next work
+```
+
+The repository itself is an evaluation reference; **public source availability is not a grant of rights to reuse, redistribute or deploy it**. A redistribution licence has not been specified. / 公開閲覧・評価用のソースです。ライセンスの許諾条件は未指定です。
+
 ## The problems that motivated this project
 
 This project started from concrete problems encountered while delegating real work to ChatGPT Dots subagents, not from a generic desire to build another message queue:
@@ -71,12 +86,20 @@ The following are anonymized operator observations from 2026-12-26. The public `
 | Earlier independent core before approval extension | 19/19 synthetic tests | This is not an actual-agent result. Current public core has 26 synthetic unit/history/restart/approval tests plus fixed goal tests. |
 | Later limited local operator pilot, 23:33 JST | Request delivered to B, actual actor TCP connection timed out; 0/1 saved, held and stopped | No resends; no old roster or production changes. |
 | Later actual archival QA pilot, 23:46 JST | Actual actor claimed in 4 seconds and generated the correct answer, but 0/1 canonical saved replies at 30-second deadline; held/stopped. Ordinary app route answered correctly in 6 seconds in a nearby, overlapping one-question trial. | Different route/time boundaries, model equivalence and full production comparison unproved; 30 seconds was a timeout, **not** task completion. No speedup claim. This exposes a need to separate delivery and actual work deadlines. |
-
-| Later isolated actual archival QA pilot, 2026-12-27 00:23 JST | 1/1 saved canonical reply; delivery → claim 4 s; delivery → committed reply 32 s (28 s after claim); 3 receipts; STOP/cleanup verified; no resend or parent body relay | Separate delivery/work deadlines were exercised in a private, authorized reference integration. Normal Dots route answered the same question in about 6 s in a nearby, overlapping trial; not a matched production benchmark. No speedup claim. The prior attempt did not dispatch any work owing to a closed terminal input, and is retained as a failure of operator setup. |
+| Later isolated actual archival QA pilot, 2026-12-27 00:23 JST | 1/1 saved canonical reply; delivery → claim 4 s; delivery → committed reply 32 s (28 s after claim); 3 receipts; STOP/cleanup verified; no resend or parent body relay | Separate delivery/work deadlines were exercised in a **different private, authorized reference integration**; the published core's single maximum 30-second deadline cannot reproduce a 32-second saved reply. Normal Dots route answered the same question in about 6 s in a nearby, overlapping trial; not a matched production benchmark. No speedup claim. The prior attempt did not dispatch any work owing to a closed terminal input, and is retained as a failure of operator setup. |
 
 These observations demonstrate a bounded ability for actual running subagents to handle a fixed workflow in isolated, authorized tests, including a normal host restart. They do not establish successful cold wake, permanent native identity, deployed third-party usability, production integration, long jobs, or lower token/quota consumption. The public tests and these observations have different scopes and must not be added together as a single acceptance count.
 
 日本語：実AI2名・隔離の4工程4/4と、再起動前後で受領記録1→1、親の途中指示0等は限定条件の観測です。後続の実資料1件では受領4秒に成功しましたが30秒の期限内に正式返信を保存できず、失敗を残しています。通常アプリの回答6秒と比べても、現時点でBの高速化は証明できません。公開物の合成再現試験、本物のAIによる隔離観測、本番受入を区別しています。
+
+## Limits of the published core (current version) / 公開版の制約
+
+- A request has a single TTL of 1–30 seconds from send; a claim lease is also bounded by that expiry. Independent delivery/work deadlines exercised in the later private integration are **not** included here. The 32-second observed reply is not reproducible with this published core as-is.
+- Request and reply bodies are at most 4,000 characters; request IDs are 2–80 characters (`A–Z`, `a–z`, digits, `_`, `-`). The same logical seat/generation can have at most one ACTIVE request; eligible pending work is FIFO.
+- STOP is a logical state/control, not proof of physical AI termination. Unknown or held work is not silently retried or released; the reference does not expose a general production HOLD-resolution workflow.
+- A supported host must supply authorization, trusted time, durable atomic storage and actual delivery/worker execution. The fixture host is not safe as a drop-in production authentication or launcher.
+
+日本語：公開版の送信から返信までの共通上限は30秒。後続の非公開実験用統合版では配達期限と作業期限を分離して32秒の返信を保存したが、現在の公開ソースでは未搭載。公開版と実験版を混同しないこと。
 
 ## Scope
 Bounded isolated actual-agent observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full production integration, long-running operation, physical termination or actual token/quota reduction.
