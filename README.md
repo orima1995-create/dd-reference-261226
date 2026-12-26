@@ -41,6 +41,12 @@ B is the reusable communication component of that effort, intentionally decouple
 
 Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
 
+## Try it and integrate it
+
+If you already have an authorized agent harness, [the integration guide](INTEGRATION.md) explains where B fits, the exact request/claim/reply interface and how eligible downstream work can continue. The [runnable local example](examples/local_harness_example.py) demonstrates one request end to end with disposable synthetic credentials, without installing anything or calling an AI service. This is not an actual Dots connector.
+
+日本語：[既存ハーネスへの組み込み方](INTEGRATION.md) と [1件の受け渡し実行例](examples/local_harness_example.py)。Bの受領・応答・状態が何に役立つか、どこに自前の接続が必要かを示します。
+
 ## Reproduce
 Use Python 3.12+ with standard-library SQLite and a writable temporary directory. From the repository root run:
 
