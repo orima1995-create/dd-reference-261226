@@ -2,6 +2,14 @@
 
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
+## Why this exists: ChatGPT Dots subagents
+
+Dots Direct is an unofficial, independent project motivated by a specific practical limitation of ChatGPT Dots: a person or a collaborating Dots subagent should be able to send a work request to a designated subagent and obtain its recorded response without requiring the parent Dot to relay every message, and the team should be able to continue toward the original goal rather than stop after an intermediate step. Retaining logical seats and history across work, handling an unavailable individual explicitly, and reducing unnecessary wake/intermediary work are part of that goal.
+
+B is the reusable communication component of that effort, intentionally decoupled from the AI Company interface/orchestrator. It provides durable request/receipt/state semantics; a host or external harness supplies the actual authorized agent connection, dispatch and dependency policy. This reference alone does **not** install a Dots adapter, start sleeping agents, guarantee permanent native identity, or remove platform limits. Those integration questions are distinct from the core tests. No paid API is needed to run the local reproduction; this is not a promise about any subscription or quota.
+
+日本語：ChatGPT Dotsのサブエージェントへ人間から直接指示し、担当者同士も親Dotに逐一取り次がせず連携して、途中の工程で止まらず最終目的まで進む仕組みを作るのが出発点です。既存担当・論理席・履歴を保全し、障害時も確認済みの独立工程を継続することを目指します。Bはそのための通信部品で、画面・配員・工程判断とは独立させています。公開版単体で実Dotsへの本番統合・完全休眠からの直接起床・永続本人性が実現しているわけではありません。
+
 ## What is included
 - `engine/`: local queue, ID-only readiness events, receipts, reply and history persistence, bounded state and approval metadata, duplicate prevention and restart/stop handling.
 - `harness/`: finite synthetic goal test (normal workflow and branch failure isolation). Its deterministic actors and goal driver are test tools, not the production agent launcher or a universal orchestrator.
