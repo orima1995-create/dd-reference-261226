@@ -1,18 +1,25 @@
-# Direct B — independent local reference and activity observer
+# Dots Direct B — independent reference
 
-Unofficial personal-development reference, not an OpenAI product, not endorsed by any platform. Evaluation source only, not a production setup, platform authentication, or access-control solution. No public redistribution licence has been specified; the availability of these files does not grant a redistribution licence.
+Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
-## What this contains
-- B-release/: neutral local queue/receipt contract, reference SQLite host, scoped ID-only events, approval metadata, synthetic tests and finite goal harness. The harness's deterministic actors are test-only; they are not an actual agent launcher.
-- Pacing/: independent metadata measurement engine; optional manual official-remaining display anchors and synthetic examples.
-- pacing_observer.py: optional metadata-only consumer observing authorized B results after the operation returns. Default OFF. Separate storage, never the actual B database; no automatic stop, pause, approval or sending. An unknown condition stays unknown. A real app must supply its own actual caller/worker authentication, authorized runtime and trusted observation.
-- UI/: static synthetic display and generation/browser test. Open activity.html locally. This is not a production dashboard. No real inference token or usage count is included. Thresholds are provisional, calibration not performed. Red/yellow are advisory only.
+## What is included
+- `engine/`: local queue, ID-only readiness events, receipts, reply and history persistence, bounded state and approval metadata, duplicate prevention and restart/stop handling.
+- `harness/`: finite synthetic goal test (normal workflow and branch failure isolation). Its deterministic actors and goal driver are test tools, not the production agent launcher or a universal orchestrator.
+- `tests/` and `STAGING_SHA256.json`: core acceptance tests and source integrity checks.
 
-## Reproduce locally
-Use Python 3.12+ with standard-library SQLite, a writable disposable directory and subprocess support. Extract into a fresh folder. Run:
-    python -B reproduce_combined.py
-The runner verifies the package hashes before/after, runs synthetic tests for the observer (12), pacing producer (21), B local host/history/restart/offline/approval (26), goal normal 4/4 and two intentionally contained failures 2/4 each, and checks generated UI data exactly. The synthetic observer demo contains no real data or credentials. Optional local browser test requires a compatible Node runtime, Playwright and Edge installed by the evaluator; set PW_PATH to Playwright's module path and EDGE_PATH to the browser executable, then run node browser_activity.js from UI/. No browser test is required for Python reproduction.
+Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
 
-## Evidence and limitations
-Separate authorized isolated acceptance with actual native participants completed a bounded 4-step workflow in synthetic stores; another isolated one-worker integration completed a synthetic request. These historical observations are not reproduced here and do not prove a genuinely authenticated production native identity, general cold wake, public API availability, physical termination, actual usage quota, continuous operation, production connection or performance. The downloadable material includes only synthetic reproduction, source and checksums, no individual runtime identities, private project data or internal logs. The observer and pacing extension were accepted through synthetic testing only; the extension is not installed in any real deployment.
-All example credentials are freshly generated synthetic fixture values at execution. Do not use real credentials or existing databases. Keep worker authorization independent from the reference, and never bypass platform permissions. Missing evidence, ambiguous execution or an expired scope must remain held; no automatic retry or replacement is provided.
+## Reproduce
+Use Python 3.12+ with standard-library SQLite and a writable temporary directory. From the repository root run:
+
+```sh
+python -B reproduce.py
+```
+
+No additional pip packages, Linux machine or separate app are required. The local runner verifies source hashes and executes 26 core tests, a normal four-stage synthetic workflow, and two intentional branch-failure tests (2/4 completed with the dependent final step held). It does not connect to an actual platform or use production data. All examples use disposable synthetic fixtures. Do not use real credentials, existing databases or bypass platform permissions.
+
+## Scope
+Bounded isolated actual-agent observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full production integration, long-running operation, physical termination or actual token/quota reduction.
+
+## 日本語
+この公開版は通信・受領・応答・履歴・承認・再起動／停止の独立参照エンジンに限定します。利用量計測・効率評価・可視化は別部品で、本体の必須条件ではありません。再現試験と実AIの本番接続は別です。
