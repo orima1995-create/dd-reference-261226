@@ -8,6 +8,25 @@
 
 本候補は発想の転換：**DD独自通信への置き換えを先に求めず、すでに正当に使える通信・共有保管へ記録部品を合わせる。** そのため現在の純データ部品、固定役割の設計、未解決点を別包にしました。
 
+## なぜこの新方式が生まれたのか / How this direction emerged
+
+最初から「GitHubでAIを管理する仕組み」を作りたかったわけではありません。個人開発者はChatGPT Dotsを使い、時計研究や内製開発を複数の担当AIに任せていました。しかし親AIが依頼を要約し、途中の成果を完成と扱い、待機や失敗のたびに人間へ判断を戻すことがありました。解決したかったのは、既存の契約と正規の通信手段の範囲で、この取次ぎ・手戻り・途中放棄を減らすことです。
+
+|段階|試したこと・観測されたこと|次の設計判断|
+|---|---|---|
+|1. 通信を親の思考から分ける|前身Bを、宛先、依頼、明示受領、正式返信、履歴、不明状態、障害分離を扱う小さなエンジンにした。固定条件での合成試験26/26。|人間や親AIの毎回の判断に頼らず、記録の状態を確認できるようにする。|
+|2. 実担当で確認する|隔離環境で起動済み実担当2名が固定4工程を4/4完遂、途中親指示0と報告。別試行2/4の失敗もあった。|限定的な成功であり、任意の相手、未知の作業、既存の本番環境、長期実行の証明にはしない。|
+|3. 本番へつなぐ|受領4秒でも30秒以内の正式保存に失敗した試行、後に限定本番1件の正式保存26.676秒成功、さらに後続本番は登録形式不一致で送信前に失敗したと報告。|通信エンジンの合成合格と実接続の成立は別。本番接続の未達を残し、単発成功から速度・継続を断定しない。|
+|4. 接続境界を小さくする|前身ではハーネスが拾える最小信号を分離した。受信済みJSONの表示だけを扱い、組織・画面・判断を通信コアへ取り込まない。|利用先に合わせてDD全体を改変するより、共通の情報の境界を整える方が再利用しやすいという仮説。|
+|5. 前提を反転する|開発者の提案：既存の正規通信で実担当同士が連絡し、共有の場所に資料と結果を残せるなら、DD独自通信への置換を必須にする必要はない。通常の担当間通信＋私有GitHubで複数工程、独立査読、差戻しまで完遂したと報告。|従来Bを残し、既存の通信・保存先へ合わせられる純データ記録と信号を先に独立させる。新方式での通信そのものを前身Bの実績に足さない。|
+|6. まだ人間の催促で止まる|新方式の候補を整理・検収したあと、残工程があるのに親が次へ移行せず、利用者から追加指示を受けた。|通信が成立するだけでは完遂能力を保証しない。そこで固定の進行監査役ソクラテス×マジカルを設計。工程の代替、必要なゴール再定義の提案、有限の終了条件を明示する。|
+
+上の実担当・本番・実務観測は開発者側の報告で、生ログは非公開です。前身の公開記録は [Observed actual-agent experiments](https://github.com/orima1995-create/dd-reference-261226/blob/46e94595b0f5cfcb224eee0500d87162e47e727f/README.md#observed-actual-agent-experiments-reported-evidence-not-reproduced-by-the-public-tests)、[最小信号表示の公開部品](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f/optional_stages/signal_view)。原点、実験、失敗、設計変更と仮説を混同しないでください。
+
+**新方式は前身の失敗をなかったことにするものではありません。** 前身Bが保持する通信・受領・履歴・不明状態の考え方は維持する。変えたのは、既存の正規通信を使えるなら独自通信へ置換することを必須にせず、ハーネスが取得できる情報境界を先に整理すること。追加した固定の進行監査役は、通常の通信では解決しきれなかった早期停止に対する仮説です。いずれも実環境との連続接続や人間の負担削減は未証明。
+
+**English:** The original problem was practical reliance on a parent Dot that could reinterpret work, relay messages, or stop at an intermediate result. B separated request/receipt/reply, persisted history and failure state. Synthetic core tests passed, and bounded actual-agent tests were reported, but a four-step test also failed, a received request missed the save deadline, and a later one-request production success did not establish repeatability. The next production attempt failed before dispatch. The former signal-view stage already explored a smaller display-only boundary. The developer then proposed a reversal: if authorized native agent communication and shared storage already work, do not require replacing them before using B's recording ideas. Reported native+GitHub research work and review/correction supported investigating this path, not a claim of B transport success. A further observed premature halt, even in the new workflow, motivated the one fixed review role, Socrates × Magical. This is a proposed way to review alternatives, goal revisions and finite termination. It is not a new autonomous execution or wake mechanism. Neither practical improvement nor complete integration has yet been established.
+
 ## 何がDDで、何がハーネスか / Boundary
 
 ```text
