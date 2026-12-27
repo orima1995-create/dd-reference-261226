@@ -67,6 +67,28 @@ python -B reproduce.py
 
 導入の順序は (1) 依頼を1件、(2) 正式なworker受領と返信、(3) 依存関係のある2工程以上、(4) 停止・再起動時の記録、(5) 普段の方式との同一案件比較。Bが受領・保存・不明を区別できたからといって、AIが本当に正しい答えを出した、またはユーザーが最終承認したとは数えません。
 
+## AとBの接続境界 / Management signals and intervention
+
+A（AI COMPANY）と既存ハーネスは、Bの共通通信基盤を使う別々の利用側です。BにAの配員・UI・工程判断を移植する必要はありません。
+
+| 利用側が必要とする情報・操作 | 現行公開版の接続点 | 境界 |
+| --- | --- | --- |
+| 指名依頼・受領・正式返信保存 | Direct.send / claim / reply、Scope | 実担当への正規配送・認証は利用側 |
+| 通信状態・返信保存通知・不明状態 | Direct.observation / status、LocalPort.events の REPLY_COMMITTED / DELIVERY_UNKNOWN / WORK_UNKNOWN | 返信本文・障害の業務上の理由・進捗率は含まない |
+| 依頼発行前の承認待ち | LocalPort.approval_wait、approval_status、events | ownerが登録するfixture機能。既に発行済みの依頼には登録できない |
+| 承認/拒否後の処理 | approval_confirm / approval_reject、guarded_send | 別の承認権限が必要。承認だけで自動送信しない |
+| 作業中の担当本人からの相談・障害報告・追加承認要求・進捗 | 汎用イベント発行APIは未搭載 | 利用側で正規の報告経路を提供するか、今後の契約拡張が必要 |
+| 影響範囲・独立工程の選択・最終採否 | harness/goal_driver.py と承認試験に固定例 | 本番の任意DAG・進捗判定・UIは利用側 |
+| 人間からの個別返信・指示 | 指名依頼の契約を再利用する候補 | 実担当への接続、正本返信本文読取、相談との相関は別途必要 |
+
+参照：[ホスト実装](engine/host_cli.py#L130-L221)、[承認試験](tests/test_approval.py)、[承認scope試験](tests/test_approval_scope.py)、[工程試験](harness/goal_driver.py)。承認イベントには gate_id、request_id、cause、event_utc、expires_utc、scope、event_id、cursor がある。通常のIDイベントには業務内容・任意の進捗フラグはない。承認登録はowner権限、承認/拒否は別の承認権限、送信はowner権限。試験は合成で、実運用の承認権限やworker発の要求を保証しない。
+
+### 将来または利用側の報告契約（設計例・未実装）
+
+担当者からの個別相談を接続する場合は、案件・工程・担当/世代・要求/イベント識別子、状態種別（障害、相談、判断待ち、承認要求、進捗など）、理由・根拠、必要な判断、影響範囲、再開条件を関連付ける。これは現行BのAPIやイベント名ではない。担当者の報告と利用側が検証した事実、通信状態と業務進捗、承認要求と正式承認を区別する。利用側は依存関係・権限を検証し、必要な工程だけを保留して独立した仕事を継続し、必要な箇所だけ人間に通知する。安全・権限・品質上の全体停止は優先する。既存Bで扱える通信・承認メタデータを再利用し、Aの管理機能や専用UIをBの必須依存にしない。
+
+This is a management-layer integration boundary, not a claim that every signal is already exposed by B. The existing fixture provides transport state, scoped ID events and owner-registered pre-dispatch approval gates. Worker-originated in-flight consultation and progress require a separate reporting contract; the harness validates dependencies, authority and acceptance. An adopter can implement this in their own UI rather than adopt AI COMPANY.
+
 ## English summary
 
 If your harness already has an authorized dispatcher, addressable workers and a rule for releasing dependent work, B can be integrated at the request/receipt/state layer: issue an ID, let the chosen worker claim and read the body, store its response, and let your harness release eligible next work once the response is committed. It does not replace authentication, worker startup, scheduling or final acceptance. The public API stores replies and exposes state/ID events, but does not expose a requester-side authorized canonical reply-body retrieval API; the consuming harness must supply that authorized contract, not read the fixture database as a production shortcut. The runnable example is a disposable synthetic fixture, not a production adapter. The host-neutral API is in `engine/direct_core.py`; the fixture host and goal driver demonstrate the contract without external credentials or services. Do not repurpose fixture authorization as production authorization or assume cold-wake support.
