@@ -69,13 +69,39 @@ B is the independent communication and state component of a broader effort to im
 
 ## AとBの相乗効果：必要な判断だけを人間に届ける / Combining B with a management harness
 
-案件全体を見渡すA（AI COMPANY）や利用者自身のハーネスは、Bから通信状態・返信保存通知・承認待ちイベントを受け取り、担当ごとの状況、必要な判断、次に進める工程を管理する構成を目指します。例えば、ある担当が資料取得の承認を必要とする場合、その仕事だけを待機させ、他の独立した仕事を継続する。人間が判断したら、その担当に個別に回答・指示する、という使い方です。Aの専用UIは必須ではありません。
+**人間が介入できることと、人間が介在し続けなければ仕事が進まないことは違います。** この違いを解消するため、組織・工程・判断を管理するAと、担当者への通信・記録・状態を支えるBを分離しました。
 
-**すでにある接続の土台：** 公開コアの依頼・受領・返信保存・状態と、ローカル参照ホストのIDイベント、承認要求/承認/拒否イベントおよび承認メタデータ。公開試験には承認待ちの間に別の仕事を完了し、正規承認後に残りを進める合成例があります。工程の依存関係と完成判断は利用側の責務です。
+例えば、複数の担当が研究を進めている途中で、広告調査担当は資料が見つからず、特許調査担当は有料資料の取得について承認を求め、別の担当は分析方法について相談したいとします。問題のない仕事はそのまま進め、必要な箇所だけを人間に知らせます。人間は該当担当に直接指示や回答を返し、担当は必要な条件が整ったら再開します。全体の完成条件を満たすまでは案件を完了扱いしません。
 
-**まだ不足している接続：** 現行の承認登録はownerが依頼発行前に行うもので、作業中のworker自身が自由に相談・承認要求・障害理由・進捗・影響範囲を出力する一般的なイベントAPIではありません。そうした業務上の信号は、公開Bの通信状態とは別に、利用側の正規の接続・報告契約または今後の拡張が必要です。実AI接続と依頼者側の認可済み返信本文取得も未完成です。詳しくは[組み込みガイドの接続境界](INTEGRATION.md#aとbの接続境界--management-signals-and-intervention)を参照してください。
+```text
+担当本人 → 障害・相談・承認要求・進捗の報告
+                         ↓
+                 通信・状態の接続基盤 B
+                         ↓
+       A（AI COMPANY）または利用者自身のハーネス
+            ├─ 問題と影響範囲を担当・工程別に表示
+            ├─ 必要な判断だけ人間に提示
+            └─ 依存しない仕事は継続
+                         ↓
+       人間の回答・指示を該当担当へ返す
+```
 
-A or an adopter's own harness can consume B's request/reply state, ID events and fixture approval notifications, and supply project policy, dependency tracking and the user's intervention interface. The public fixture demonstrates pre-dispatch owner approval gating and continued independent work. It does not implement a general worker-originated in-flight consultation, blocker, progress or approval-request event API. Those application-level signals require a separately authorized reporting contract or a future extension, along with the actual agent adapter and authorized requester-side reply retrieval. A's UI is optional, not a dependency.
+この図は目標とする接続構造です。**Aの専用UIや組織制度を導入しなくても、自分のハーネスに必要な機能を接続できる設計**を目指しています。Bは画面や配員・進捗率の算出・工程の採否を決める製品ではなく、管理側がそれらを実装するための交換可能な通信部品です。
+
+| 利用者が必要とする接続 | 現行公開版の範囲 |
+| --- | --- |
+| 指定担当への依頼・受領・返信保存・状態確認 | 公開コアに実装済み（ローカル合成環境） |
+| 返信保存・配送不明・作業不明の通知 | ローカル参照ホストにIDイベントあり |
+| 承認待ち・承認・拒否の通知 | ローカル参照ホストに実装済み。管理側が依頼発行前に登録し、別の承認権限で判定する |
+| 一部工程の保留と独立工程の継続 | 公開の外部工程ドライバ・承認試験に合成例あり。工程判断は利用側 |
+| 作業中の担当本人からの相談・障害理由・追加承認要求・進捗への影響の通知 | 汎用の担当発イベント契約は公開版に未搭載 |
+| 依頼者による認可済み返信本文取得・実担当との接続 | 公開版単体には未搭載。利用側の正規接続・読取契約が必要 |
+
+**すでに通信・状態・承認の接続の土台はあります。** ただし、上の目標を実用として完結するためには、担当発の業務報告、認可済み返信本文取得、実AI接続などの不足部分を整備する必要があります。非公開で実装済みの機能がある場合は公開版の不足と区別し、まだないものは改修し、独立検証後に公開可能な部分を還元する方針です。現時点で将来の実装や公開時期を保証するものではありません。詳しくは[組み込みガイドの接続境界](INTEGRATION.md#aとbの接続境界--management-signals-and-intervention)を参照してください。
+
+The goal is to let users intervene without having to supervise every step. A (AI COMPANY) or an adopter's own management harness should receive individual workers' blocker, consultation, approval and progress reports, display the affected work, request only necessary human decisions, and continue independent tasks. Replies and instructions should go back to the relevant worker. Project completion remains subject to its original acceptance conditions. A's UI and organizational policy are optional; B is the reusable communication and state foundation.
+
+The public reference already implements request/claim/reply persistence and state, scoped ID-event retrieval and pre-dispatch owner-registered approval gates in the local fixture. The synthetic workflow and approval tests demonstrate independent work continuing while another branch is held. General worker-originated in-flight business signals, authorized requester-side canonical reply retrieval and a complete actual-agent adapter are not included. These are integration boundaries and development targets, not claims of finished features. Where possible, validated improvements from the private development will be separated and returned to the public reference without importing A's private UI or environment. Release depends on verification and suitability for publication.
 
 ## 結論：この公開版だけでできること・できないこと
 
