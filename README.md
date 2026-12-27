@@ -2,6 +2,47 @@
 
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
+## なぜDotsを最適化したいのか / Why optimize Dots?
+
+**出発点は、AI組織を一から作ることではなく、すでに利用しているChatGPT Dotsを、実際の研究や開発にもっと使えるようにすることでした。**
+
+開発者は、通常のChatGPTを継続的な調査・資料整理・制作・内製開発に利用する中で、利用枠が足りなくなるという問題に直面しました。そこで、仕事を複数のサブエージェントへ委任できるDotsを活用するようになりました。利用中の契約と利用可能な資源の範囲で、十分な品質の仕事を続けたいという理由です。
+
+しかし、開発者の利用環境では、親Dotに判断・委任・連絡・終了判断が集中することで、別の問題が生じました。Dots全体やすべてのモデルに共通する欠陥という主張ではなく、この開発を始めた利用者の実体験と問題設定です。
+
+| Dotsで困ったこと | なぜ問題なのか |
+| --- | --- |
+| 指定したサブエージェント本人に直接話しかけにくい | 細かい追加指示や質問も親の判断・取り次ぎに依存し、原意が変わることがある。 |
+| 担当の回答や作業内容が見えにくい | 親の要約だけでは、何を確認し、何を見落としたか判断できない。 |
+| 親が途中で案件を終わらせてしまう | 最終成果Zを依頼したのに、中間工程Cを終えただけで完了と判断され、後続の仕事が始まらない。 |
+| 親の判断・成果品質が期待に届かない場合がある | 開発者自身が調査漏れや誤った完了判断を発見し、再調査・修正・検査を指示し直す必要がある。 |
+| 担当間の相談・引き継ぎが円滑に続かない | 稼働中の直接連絡が可能な場合もあるが、担当の状態や利用可能な正規機能に依存する。人間や親の追加手番が必要になることがある。 |
+| 毎回の起動・催促・取り次ぎに負担がある | 研究そのものではなく、AIを動かし続ける管理に人間の時間と限られた利用枠を使ってしまう。 |
+
+例えば、資料を調査して記事を完成させる仕事を依頼したとします。資料の収集だけ終わった段階で親が案件を完了扱いすると、利用者は再び「原本を確認して」「別の担当に検査させて」「修正して公開可能な記事まで完成させて」と指示することになります。これは問題を説明するための模式例であり、特定の会話の引用ではありません。
+
+**目標は、人間が介入できる自由を残しながら、人間が介在し続けなければならない状態を減らすことです。** 担当本人への原文指示、担当間の直接連携、独立検査と差し戻し、最終目的までの継続、必要な場面での人間の判断を組み合わせたい。単にAIの人数を増やすことや、応答時間だけを短縮することが目的ではありません。
+
+The project began with a practical problem in the developer's own use of ChatGPT Dots, not a desire to invent another multi-agent framework. Ordinary ChatGPT was useful for sustained research and development, but its available usage capacity became a constraint. Dots offered delegated work through subagents within the developer's available resources. In practice, however, the parent Dot could become a bottleneck: addressing a particular worker directly was difficult, instructions and results could be reinterpreted or summarized, an intermediate step could be mistaken for the final goal, and the user repeatedly had to correct, relay and restart work. These are reported user experiences, not universal claims about Dots or a controlled comparison of underlying model quality.
+
+The objective is to retain the user's ability to intervene while reducing the need for constant intervention: specialists should receive the intended request, coordinate and check each other's work, and continue toward the original goal under an appropriate acceptance policy. Time, cost, quality and usage capacity all matter; improvements in these measures have not yet been established by matched benchmarks.
+
+## その課題から、なぜBが生まれたのか / From the problem to the component
+
+最初の問いは、親に毎回取り次がせずに担当本人とやり取りできないか、というものでした。そこから、通信と仕事の記録を分離し、担当の待機・終了・正規再開を区別し、受領した仕事と完了した仕事を取り違えない設計へ発展しました。さらに、不要な起動や管理を減らす研究、担当間での検査・修正を継続する組織運営の研究につながりました。これらは研究全体の方向性であり、この公開版がすべてを実装済みという意味ではありません。
+
+| 区分 | 責務 |
+| --- | --- |
+| AI COMPANY (A) | 個人用の組織・配員・進捗・品質管理・判断・介入の環境。非公開。 |
+| DOTS DIRECT (B) | 指定担当への通信、依頼・受領・返信・状態・履歴の管理を支える独立部品。このリポジトリはその評価用参照実装。 |
+| 利用者の既存ハーネス | 正規の担当接続、認可された返信取得、配員、工程依存関係、成果の採否を担当。Aを導入する必要はない。 |
+
+直接通信は手段です。人間による伝言・催促・修正仲介を減らし、既存のAIをより使いやすくすることが目的です。B単体が親の判断能力を高めたり、案件を自律的に完了させたりするわけではありません。工程管理や独立検査と組み合わせるための部品です。
+
+公開の主な対象は、すでにDotsや複数AIを活用し、コーディングエージェントや既存ハーネスを使える人、同じ問題を自分の環境で解決したい開発者です。開発者の個人用UIや組織制度を押し付けず、再現可能な部分、設計上の知見、成功条件と失敗条件を共有することを目指します。既存の通信・ワークフロー技術の新規発明や世界初を主張するものではありません。
+
+B is the independent communication and state component of a broader effort to improve Dots in the developer's own environment. The private AI COMPANY (A) handles organizational policy, staffing, progress, inspection and intervention; an adopter may use their own authorized harness instead. B does not itself make the parent smarter, determine final task completion or provide a complete production Dots adapter. Its intended audience is experienced AI users and harness developers who encounter similar problems and want to evaluate or adapt the relevant component without adopting an entire private application. Sharing a reproducible reference and its limitations is the goal, not claiming to have invented messaging or workflow management.
+
 ## 結論：この公開版だけでできること・できないこと
 
 **使い捨てローカルDBで、依頼→ID通知→担当受領→返信保存→保存状態を確認する通信契約を再現できます。** 旧参照14ファイルの整合、旧コア26/26、任意期限分離stage12/12の合成試験は合格。実Dotsを接続する完成アプリではありません。現行公開APIは返信を正本へ保存しますが、依頼側がその返信本文を正式認可で取得するAPIは未搭載です。利用するハーネスが、正規の担当接続に加えて正本返信本文の認可済み読取契約を供給し、取得・相関・品質確認後に次工程へ進める必要があります。実本番の限定1件は別の認可済み統合で成功後STOP/HOLD、継続接続は未完成です。
@@ -24,26 +65,6 @@ Your authorized harness → B request/receipt ledger → authorized worker
 ```
 
 The repository itself is an evaluation reference; **public source availability is not a grant of rights to reuse, redistribute or deploy it**. A redistribution licence has not been specified. / 公開閲覧・評価用のソースです。ライセンスの許諾条件は未指定です。
-
-## The problems that motivated this project
-
-This project started from concrete problems encountered while delegating real work to ChatGPT Dots subagents, not from a generic desire to build another message queue:
-
-- **Instructions change in transit.** A person asks a particular specialist to do something, but the parent Dot may interpret, shorten or delay the request instead of passing it through as intended.
-- **The result is hard to see.** The parent may summarize work so aggressively that the person cannot tell what the subagent actually did, what is unfinished or why a conclusion was reached.
-- **The work stops too early.** The requested end goal is Z, but an intermediate step C is treated as completion. The person keeps asking for continuation or setting periodic nudges rather than getting the finished work.
-- **Direct conversation and continuation are missing from the workflow.** The desired experience is to talk to a named subagent normally, allow specialists to coordinate directly and start eligible next steps as soon as a result arrives, while asking the person only for decisions that genuinely need them.
-- **Effort has a cost.** Repeated relay, unnecessary wake-ups and repeated context loading can consume time and scarce usage capacity. Actual token/usage savings need separate measurement, not assumptions.
-
-日本語：発端は、Dotsのサブエージェントへ指示したいのに親が取次ぎで判断・要約してしまい、担当自身の実行結果が見えづらく、依頼したゴールの途中で止まることでした。人間が繰り返し催促するのではなく、担当本人と普通に会話し、担当間で連携して返事が来たら次の着手可能な工程へ進む形を目指します。Bはその基盤となる通信・受領・状態を扱い、案件全体の判断は利用側の制御機構と分担します。
-
-## Why this exists: ChatGPT Dots subagents
-
-Dots Direct is an unofficial, independent project motivated by a specific practical limitation of ChatGPT Dots: a person or a collaborating Dots subagent should be able to send a work request to a designated subagent and obtain its recorded response without requiring the parent Dot to relay every message, and the team should be able to continue toward the original goal rather than stop after an intermediate step. Retaining logical seats and history across work, handling an unavailable individual explicitly, and reducing unnecessary wake/intermediary work are part of that goal.
-
-B is the reusable communication component of that effort, intentionally decoupled from the AI Company interface/orchestrator. It provides durable request/receipt/state semantics; a host or external harness supplies the actual authorized agent connection, dispatch and dependency policy. This reference alone does **not** install a Dots adapter, start sleeping agents, guarantee permanent native identity, or remove platform limits. Those integration questions are distinct from the core tests. No paid API is needed to run the local reproduction; this is not a promise about any subscription or quota.
-
-日本語：ChatGPT Dotsのサブエージェントへ人間から直接指示し、担当者同士も親Dotに逐一取り次がせず連携して、途中の工程で止まらず最終目的まで進む仕組みを作るのが出発点です。既存担当・論理席・履歴を保全し、障害時も確認済みの独立工程を継続することを目指します。Bはそのための通信部品で、画面・配員・工程判断とは独立させています。公開版単体で実Dotsへの本番統合・完全休眠からの直接起床・永続本人性が実現しているわけではありません。
 
 ## Three communication routes (plain language)
 
