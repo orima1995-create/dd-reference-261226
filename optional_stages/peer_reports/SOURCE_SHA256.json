@@ -1,0 +1,20 @@
+{
+  "canonical_reply.py": "fd7128fe64ec6df0c2740a3854765aaa4148070179043902a8065b77f424d9ca",
+  "direct_core.py": "ef4ee8f0d3a4cf2523029416b55c78987a45ff565b37458e02d78316ad18121d",
+  "host_cli.py": "1b7e781b087a1782a5c12066b97219e7545f02ede2f519b01c5443490f582410",
+  "host_daemon.py": "cc6cd4eb16154353ffadc69370982355f57c428f9d5db11a55de413e240ba5bb",
+  "peer_signals.py": "c08ef6fbfa5ab4e62e77846e1938b430d21df3a2cb3c05993295adce62b07040",
+  "README.md": "1d4dd82d3cf4df1e46b3b69d0cee349d7b2dc774d8c3ad1de986f382f26a6305",
+  "reproduce.py": "a0d067e8318976e4cd6efc911b5062a8d73150dd796a8611d47a0b65bfc667bc",
+  "test_approval_scope.py": "c4b7e3a2d9f4d47ceb2367050716e4b1ea8531541a2fe5a0043ccf39f7f92a28",
+  "test_approval.py": "d4adc97d52cfce5b22bdc3f930e297cbff7df0e6b6bd9991c03e30a65f84085b",
+  "test_canonical_reply.py": "93d37926c75e80d091aa5c66a043fa317205fe9d78e6f99cab1f849853e7f0c1",
+  "test_common_v2.py": "9fc60605590547b530aa98719c20811e99d7e5e9123118b838a4ddd23e46b517",
+  "test_history.py": "15dd8261b8ee447ac3247dbd4ba9a81d1dc86aa3b73c979a1beb9c26f2bd0a3a",
+  "test_local_host.py": "5d9943812b7433ac8afca10b275e3837b1eecbad60ba67349ef0e0cf72f5588c",
+  "test_managed_epoch_v3.py": "fe340320f8c9f1203ef14303f41d0eef67ea66ef810b9884d437fb5b1bdf9111",
+  "test_managed_registry_v4.py": "a864807d53ae6eba62566403cf8416d1bb4d4fb01f8a644bb927c23e90a23382",
+  "test_offline.py": "d5da0f0d3eb8711178d81f08663b12dd29ff6120f8b015e41ab1a8af350a64e2",
+  "test_peer_signals.py": "f5f7aee57d45cc81440a82ef9b2c73596f47c466d3b935b2a08f1e743efb46c3",
+  "test_restart.py": "2aef2c39c54b01872845fe401710e73b5aadb6d8fa084cf25c884c136d55e082"
+}

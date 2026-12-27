@@ -93,15 +93,15 @@ Aの画面や組織制度は必須ではありません。特許調査担当か�
 | 外部への状態通知 | 返信保存・配送不明・作業不明のIDイベント |
 | 承認の通知・判定 | 管理側が依頼発行前に登録する承認待ち/承認/拒否、別の承認権限 |
 | 部分保留・独立枝継続 | 外部工程ドライバと承認試験による固定合成例 |
-| 任意の担当間直通・作業中の担当発相談/障害/進捗影響/追加承認 | 汎用の発信・取得契約は公開版未搭載。現行fixtureの送信はowner権限 |
-| 依頼者による認可済み正本返信本文取得・実AI接続 | 公開版単体には未搭載 |
+| 担当間直通・作業中の担当発相談/障害/進捗影響/追加承認 | 基本コアはowner送信。任意の追加stageで、明示許可した合成2席の発信・取得を再現 |
+| 依頼者による認可済み正本返信本文取得・実AI接続 | 追加stageで認可済みローカル原文回収を再現。実AI接続は未搭載 |
 | 実AIでの反復・継続運用 | 別の非公開環境に限定成功・失敗の報告あり。公開版での再現、連続実務は未証明 |
 
 非公開の実担当間往復、Dots標準の担当間再開、固定の外部ドライバを用いた実AI4工程試験、公開Bの合成試験は異なる証拠です。親の途中追加指示0回や限定1件の本番成功を、公開B単体の任意の担当間会話・継続運用の完成とは扱いません。非公開の既存資産を照合し、足りない部分だけを改修し、独立検証後に公開可能な部分を還元する方針です。Aの固有UI/私用環境を強制せず、公開時期も保証しません。詳細は[組み込みガイド](INTEGRATION.md#aとbの接続境界--management-signals-and-intervention)と以下の検証記録を参照してください。
 
 **何をもって改善とするか：** 通信の成功と成果の品質は別です。同等以上の品質で最終目的を達成できることを条件に、親の取り次ぎ・人間の催促/再指示・手戻り・不要な停止・所要時間・利用可能な資源の消費と、新たな通信/待機/保守負担を比較します。必要な推論や独立検査を削ることは目的ではありません。速度・品質・利用枠や費用の優位性は同条件比較で未証明です。
 
-**English:** The public reference provides request/claim/reply persistence, scoped state and ID events, and pre-dispatch owner-registered approval gates in a local fixture. Fixed synthetic workflows illustrate independent work continuing while dependent work is held. Owner-only dispatch is not a general authenticated worker-originated peer interface. General in-flight worker reports and authorized retrieval, canonical reply-body retrieval, actual-agent adapters and repeated production operation remain incomplete in the public reference. Separate private observations, native collaboration, fixed-driver actual-agent experiments and public synthetic tests must not be conflated. Validated, publishable improvements should be extracted from existing private assets or developed where missing; no release date is promised. Success means attaining the original goal at equal or better quality with less unnecessary human supervision, parent relay, rework and resource use, accounting for additional communication, waiting and maintenance costs. These benefits are not yet established by matched comparisons.
+**English:** The public reference provides request/claim/reply persistence, scoped state and ID events, and pre-dispatch owner-registered approval gates in a local fixture. Fixed synthetic workflows illustrate independent work continuing while dependent work is held. Owner-only dispatch is not a general authenticated worker-originated peer interface. The unchanged base core does not expose general peer reports or canonical body retrieval. An optional local stage now demonstrates these contracts with disposable actors. Actual-agent adapters and repeated production operation remain incomplete. Separate private observations, native collaboration, fixed-driver actual-agent experiments and public synthetic tests must not be conflated. Validated, publishable improvements should be extracted from existing private assets or developed where missing; no release date is promised. Success means attaining the original goal at equal or better quality with less unnecessary human supervision, parent relay, rework and resource use, accounting for additional communication, waiting and maintenance costs. These benefits are not yet established by matched comparisons.
 
 ### 開発そのものに現れた検査・修正の循環 / A review-and-revision loop in the development itself
 
@@ -117,7 +117,7 @@ flowchart TD
     D["再検証 / Retest<br/>独立試験 36/36"]
     E["追加改修 v3 / Refine<br/>独立試験 75/75・別途2反例"]
     F["修正 v4 / Revise<br/>重点独立受入 9/9"]
-    G["採否 / Acceptance<br/>全回帰・実接続は未確認"]
+    G["隔離部品 / Local stage<br/>独立66/66・実接続未確認"]
     A --> B --> C --> D --> E --> F --> G
     G -. "未解決なら検査へ / if unresolved" .-> B
 ```
@@ -127,17 +127,24 @@ flowchart TD
 | v1 | 作者の合成試験53/53。別担当が反例を発見し採用保留。 / Author's synthetic tests: 53/53; reviewer counterexamples prevent acceptance. |
 | v2 | 6反例を再現・修正、独立試験36/36。残る境界を追加検討。 / Six counterexamples addressed; 36/36 independent checks. |
 | v3 | 固有試験75/75を独立確認。ただし別途2反例を発見。 / 75/75 independent checks; two further counterexamples found. |
-| v4 | 反例への修正と通常経路を含む重点独立受入9/9。全試験の独立再実行・実接続の受入は未確認。 / 9/9 focused independent checks; full independent regression and live acceptance not established. |
+| v4 | 反例への修正と通常経路を含む重点独立受入9/9。後続の公開候補stageで独立全66/66、実接続は未確認。 / 9/9 focused independent checks; subsequent optional local stage independently passed 66/66; live acceptance not established. |
 
-**重要なのは試験数の増加ではなく、合格後も別の担当が疑い、問題を戻し、修正と再検証を続けたことです。** これは目指す仕事の進め方の具体例です。版ごとに試験集合が異なり、合計や成功率の比較はできません。非公開の隔離開発に関する運営者報告であり、公開版の再現試験に含まれず、原記録・候補コードは未公開です。この循環が公開Bによる担当間直接通信だけで成立したこと、親や人間の追加介在がゼロだったこと、実務品質・速度・利用枠の改善は証明していません。
+**重要なのは試験数の増加ではなく、合格後も別の担当が疑い、問題を戻し、修正と再検証を続けたことです。** これは目指す仕事の進め方の具体例です。版ごとに試験集合が異なり、合計や成功率の比較はできません。非公開の隔離開発に関する運営者報告であり、原記録は非公開です。検証済み追加stageのコード・合成試験を独立して公開しますが、私有の開発過程そのものを再現するものではありません。この循環が公開Bによる担当間直接通信だけで成立したこと、親や人間の追加介在がゼロだったこと、実務品質・速度・利用枠の改善は証明していません。
 
 The significance is the observed review/revision process, not the number of passing tests: an implementation agent's passing result did not end the work, and a separate review role returned counterexamples for correction and retesting. These are operator-reported observations of private isolated development, not independently reproducible public evidence that B itself enabled autonomous collaboration. Test sets differ by version; the counts must not be added or treated as comparable success rates. The diagram records the reported stages and a conditional review loop, not an assertion of final acceptance, zero supervisor/human intervention, live deployment, or measured efficiency gains.
 
 ## 結論：この公開版だけでできること・できないこと
 
-**使い捨てローカルDBで、依頼→ID通知→担当受領→返信保存→保存状態を確認する通信契約を再現できます。** 旧参照14ファイルの整合、旧コア26/26、任意期限分離stage12/12の合成試験は合格。実Dotsを接続する完成アプリではありません。現行公開APIは返信を正本へ保存しますが、依頼側がその返信本文を正式認可で取得するAPIは未搭載です。利用するハーネスが、正規の担当接続に加えて正本返信本文の認可済み読取契約を供給し、取得・相関・品質確認後に次工程へ進める必要があります。実本番の限定1件は別の認可済み統合で成功後STOP/HOLD、継続接続は未完成です。
+**使い捨てローカルDBで、依頼→ID通知→担当受領→返信保存→保存状態を確認する通信契約を再現できます。** 旧参照14ファイルの整合、旧コア26/26、任意期限分離stage12/12の合成試験は合格。実Dotsを接続する完成アプリではありません。基本コアは返信を正本へ保存するだけですが、新しい任意追加stageでは合成2席の担当間通信・報告・認可済み正本返信本文取得を独立再現できます。実運用では利用するハーネスが正規の担当接続・実認証・工程や品質判断を供給する必要があります。実本番の限定1件は別の認可済み統合で成功後STOP/HOLD、継続接続は未完成です。
 
-**In brief:** the local synthetic fixture demonstrates request, ID notification, claim, reply storage and state confirmation. It does not provide a requester-side authorized canonical reply-body retrieval API, a complete production adapter, or repeated live integration.
+**In brief:** the local synthetic fixture demonstrates request, ID notification, claim, reply storage and state confirmation. The unchanged base fixture does not provide a requester-side canonical reply-body read API; the new optional local stage demonstrates that contract and typed peer reports. Neither ships a complete production adapter or proves repeated live integration.
+
+
+### New optional stage / 新しい任意追加stage（2026-12-27）
+
+[Peer communication, canonical reply retrieval and typed reports](optional_stages/peer_reports/README.md) separates the new locally reproducible contract from the unchanged B core. A disposable two-actor fixture exercises direct request/reply, consultation, failure, approval-needed and progress signals, independent receipt, scoped original-body retrieval and explicit managed-session renewal. Author and independent clean-directory reproduction: **66/66 tests** across 11 suites (26 baseline + 40 new), manifest 18/18; do not add these counts to the original core's tests. From the optional stage directory, run `python -B reproduce.py` (Python 3.12+, standard library). No actual AI, paid API, network, credentials or production database required. The stage is separate: do not merge it into an existing production store. Real authenticated platform connection, activation, repeated live acceptance, licensing and measured efficiency remain separate.
+
+日本語：[担当間通信・正本返信取得・担当発報告の任意追加stage](optional_stages/peer_reports/README.md)。旧コアは変更せず、使い捨てローカル合成2席で依頼/返信・相談・障害・承認要求・進捗の信号、明示受領、認可範囲の原文回収、明示再登録を再現。作者・独立の新規ディレクトリ実行66/66、manifest18/18。追加stage内で `python -B reproduce.py`。実Dotsコネクタ・本番認証・起床・継続実務・資源削減・ライセンス許諾は別の未達関門。
 
 ## Start here / 最初に：どちらの立場ですか？
 
@@ -176,7 +183,7 @@ The repository itself is an evaluation reference; **public source availability i
 
 Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
 
-**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. This public API does not fetch the canonical reply body for the requester. A real harness must provide an explicitly authorized read interface that returns only the correctly scoped canonical reply, checks correlation with the committed request/result, and applies its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
+**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. The unchanged base API does not fetch the canonical reply body for the requester. The separate optional peer/report stage below includes an authorized local fixture retrieval contract. A real harness must provide an explicitly authorized read interface that returns only the correctly scoped canonical reply, checks correlation with the committed request/result, and applies its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
 
 ## Try it and integrate it
 
