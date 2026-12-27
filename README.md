@@ -176,6 +176,8 @@ The repository itself is an evaluation reference; **public source availability i
 日本語：①親経由は統括が逐一取り次ぐ、②Dots標準の担当間直接連絡は起きている担当同士が直接話す、③B経由は私たちが作った通信エンジンに仕事・受領・応答を記録しながら渡す。②の実測結果を③の効果と数えない。B単体は配員・案件完了を自動決定する仕組みではない。
 
 ## What is included
+
+- [optional_stages/peer_reports/](optional_stages/peer_reports/README.md): separate local stage for peer messages, authorized canonical reply retrieval and typed reports.
 - `engine/`: local queue, ID-only readiness events, receipts, reply and history persistence, bounded state and approval metadata, duplicate prevention and restart/stop handling.
 - `harness/`: finite synthetic goal test (normal workflow and branch failure isolation). Its deterministic actors and goal driver are test tools, not the production agent launcher or a universal orchestrator.
 - `tests/` and `STAGING_SHA256.json`: core acceptance tests and source integrity checks.
@@ -183,9 +185,11 @@ The repository itself is an evaluation reference; **public source availability i
 
 Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
 
-**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. The unchanged base API does not fetch the canonical reply body for the requester. The separate optional peer/report stage below includes an authorized local fixture retrieval contract. A real harness must provide an explicitly authorized read interface that returns only the correctly scoped canonical reply, checks correlation with the committed request/result, and applies its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
+**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. The unchanged base API does not fetch the canonical reply body for the requester. The separate optional peer/report stage below includes an authorized local fixture retrieval contract. The optional peer/report stage already provides a local requester-side retrieval contract; a real harness must authenticate actual participants, bind the authorized storage to that contract, and apply its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
 
 ## Try it and integrate it
+
+[Concrete existing-harness example / 既存ハーネスへの具体例](PEER_REPORTS_INTEGRATION.md) — five focused synthetic tests showing direct request/reply, explicit receipt, typed reports, no automatic approval and canonical body retrieval.
 
 If you already have an authorized agent harness, [the integration guide](INTEGRATION.md) explains where B fits, the exact request/claim/reply interface and how eligible downstream work can continue. The [runnable local example](examples/local_harness_example.py) demonstrates one request end to end with disposable synthetic credentials, without installing anything or calling an AI service. This is not an actual Dots connector.
 
@@ -275,7 +279,7 @@ The later private harness update was deployed with its existing authorized web i
 ## Limits of the published core (current version) / 公開版の制約
 
 - The unchanged base `engine/direct_core.py` has a single TTL of 1–30 seconds from send; a claim lease is also bounded by that expiry. Independent delivery/work deadlines are **not included in that core**. The optional [`stages/work_deadline/`](stages/work_deadline/README.md) is a separate synthetic-only contract extension, not the private actual-agent integration or a default replacement. The 32-second actual observed reply is not reproducible with the base core as-is.
-- Request and reply bodies are at most 4,000 characters; request IDs are 2–80 characters (`A–Z`, `a–z`, digits, `_`, `-`). The same logical seat/generation can have at most one ACTIVE request; eligible pending work is FIFO.
+- In the unchanged base core, request and reply bodies are at most 4,000 characters; request IDs are 2–80 characters (`A–Z`, `a–z`, digits, `_`, `-`). The same logical seat/generation can have at most one ACTIVE request; eligible pending work is FIFO.
 - STOP is a logical state/control, not proof of physical AI termination. Unknown or held work is not silently retried or released; the reference does not expose a general production HOLD-resolution workflow.
 - A supported host must supply authorization, trusted time, durable atomic storage and actual delivery/worker execution. The fixture host is not safe as a drop-in production authentication or launcher.
 
@@ -287,4 +291,4 @@ The later private harness update was deployed with its existing authorized web i
 Bounded isolated actual-agent and single-request production observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full or repeated production integration, long-running operation, physical termination or actual token/quota reduction.
 
 ## 日本語
-この公開版は通信・受領・応答・履歴・承認・再起動／停止の独立参照エンジンに限定します。利用量計測・効率評価・可視化は別部品で、本体の必須条件ではありません。再現試験と実AIの本番接続は別です。
+この公開版は通信・受領・応答・履歴・承認・再起動／停止の独立参照エンジンと、担当間通信・正本返信取得・担当発報告の任意合成stageに限定します。利用量計測・効率評価・可視化は別部品で、本体の必須条件ではありません。再現試験と実AIの本番接続は別です。

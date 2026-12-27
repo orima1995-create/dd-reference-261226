@@ -11,6 +11,8 @@
 | 担当間通信・報告・正本返信 / Optional peer stage | `python -B optional_stages/peer_reports/reproduce.py` (66 cases, includes 26 baseline) |
 | 実Dots接続 / Live Dots | 非同梱・実環境で正規接続と本人性/継続を別検証 / Not shipped; authorized real adapter and live verification needed |
 
+[具体的な既存ハーネス例 / Concrete harness example](PEER_REPORTS_INTEGRATION.md) — 5 focused local fixture tests.
+
 ## 最初に：何があれば役立つのか
 
 既にAI担当を呼び出したり指名したりできる、自分のアプリ・ハーネス・CLIを持っている人向けです。Bはそのハーネスの「仕事を渡して、受領・返信・保留を確実に記録する部分」に入ります。
