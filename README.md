@@ -2,13 +2,19 @@
 
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
-## なぜDotsを最適化したいのか / Why optimize Dots?
+## なぜ作ったのか：GPTの利用枠不足から、Dotsの親依存へ / Why this exists: from GPT usage constraints to the Dots parent bottleneck
 
-**出発点は、AI組織を一から作ることではなく、すでに利用しているChatGPT Dotsを、実際の研究や開発にもっと使えるようにすることでした。**
+**DOTS DIRECTは、一般的なAIチーム管理ツールを新しく作るために始まったのではありません。使い続けたいGPTの利用枠が足りなくなり、その代わりとして使い始めたDotsでも、期待する品質で仕事を最後まで進められなかったことが出発点です。**
 
-開発者は、通常のChatGPTを継続的な調査・資料整理・制作・内製開発に利用する中で、利用枠が足りなくなるという問題に直面しました。そこで、仕事を複数のサブエージェントへ委任できるDotsを活用するようになりました。利用中の契約と利用可能な資源の範囲で、十分な品質の仕事を続けたいという理由です。
+1. **GPTを主力にしていた。** 開発者は時計の研究、資料調査、記事制作、プログラムの内製など、継続的で複雑な仕事をChatGPTに任せてきました。
+2. **従来の使い方を続けられなくなった。** 開発者の利用経験では、チャットとWorkの統合以降、調査・実行・検証を重ねると利用枠が短時間で尽き、十分な仕事量を確保できないことが問題になりました。
+3. **Dotsを活用するようになった。** 複数の担当AIへ仕事を委任できるDotsを使い、既存の契約と利用可能な資源の範囲で研究・開発を継続したいと考えました。新たな有料APIや別のAIサービスへの全面移行を前提としたいわけではありません。
+4. **しかし、今度は親Dotが障害になった。** 開発者の実務では、従来GPTに期待していた品質に届かない成果、親による指示の解釈違い、調査漏れ、誤った完了判断、途中の指示待ちが発生しました。担当者が仕事を進められる場合でも親の判断を待つことがあり、人間が再調査・修正・催促・伝言を行う必要が生じました。
+5. **だからDotsを使い続けられるように改善したい。** 親を毎回の伝言係にせず、担当同士が直接相談・検査・修正し、進められる仕事を継続する。統括は必要な判断と報告整理を担い、人間は必要な時だけ介入する。このための通信・状態・報告の基盤がDOTS DIRECTです。
 
-しかし、開発者の利用環境では、親Dotに判断・委任・連絡・終了判断が集中することで、別の問題が生じました。Dots全体やすべてのモデルに共通する欠陥という主張ではなく、この開発を始めた利用者の実体験と問題設定です。
+これはGPT/Dotsの利用上の具体的な痛点に対するペインキラーであり、Dotsを置き換える新しいAIサービスや一般的なマルチエージェント製品を作ることが第一目的ではありません。技術の選択はその目的から逆算します。既存のハーネスが使えるなら再利用し、Dotsの正規の担当接続、現在の利用条件、必要な品質と継続性を満たせるかを比較します。類似する通信・工程管理機能があるだけでは、この利用環境での問題が解決したことにはなりません。
+
+上記は開発者の実体験と設計動機です。ChatGPT/Work/Dotsの内部利用枠やトークン配分について公式な共用・独立を断定するものではなく、特定モデルの品質差を同条件で測定した結論でもありません。利用制限を回避することは目的ではなく、許可された利用範囲で不要な取り次ぎ・手戻りを減らすことが目標です。
 
 | Dotsで困ったこと | なぜ問題なのか |
 | --- | --- |
@@ -45,7 +51,9 @@ Unofficial personal-development reference; not an OpenAI product or endorsed by 
 
 **目標は、人間が介入できる自由を残しながら、人間が介在し続けなければならない状態を減らすことです。** 担当本人への原文指示、担当間の直接連携、独立検査と差し戻し、最終目的までの継続、必要な場面での人間の判断を組み合わせたい。単にAIの人数を増やすことや、応答時間だけを短縮することが目的ではありません。
 
-The project began with a practical problem in the developer's own use of ChatGPT Dots, not a desire to invent another multi-agent framework. Ordinary ChatGPT was useful for sustained research and development, but its available usage capacity became a constraint. Dots offered delegated work through subagents within the developer's available resources. In practice, however, the parent Dot could become a bottleneck: addressing a particular worker directly was difficult, instructions and results could be reinterpreted or summarized, the parent could wait for further instructions after an intermediate step or a blocked task, even when other work did not depend on it; it could also mistake an intermediate result for completion. The user repeatedly had to identify remaining work, correct, relay and restart it. These are reported user experiences, not universal claims about Dots or a controlled comparison of underlying model quality.
+**The pain that started this project is specific to the developer's use of ChatGPT and Dots.** ChatGPT had been the primary tool for sustained research, writing and software development. In the developer's experience, following the integration of chat and Work, available usage capacity ran out quickly during repeated research, execution and verification. Dots offered delegated work through subagents within the developer's existing subscription and available resources, so it became an alternative for continuing that work. But the developer then encountered a different bottleneck: the parent Dot's interpretation, decisions, incomplete results, premature completion and waits for further instructions could materially degrade the practical quality and continuity of the work. The user had to repeatedly correct, relay, supervise and restart tasks.
+
+The aim is therefore to make Dots more useful in the existing environment, rather than to invent another general multi-agent framework or replace Dots. Workers should collaborate and check each other's work directly while the supervisor focuses on necessary decisions and consolidated reporting. Existing frameworks are relevant if they can actually solve the same Dots-specific access, quality, continuity and resource constraints; similarity in orchestration features alone does not establish that. These are reported user experiences and design motivations, not verified claims about platform-wide quota accounting, controlled model-quality comparisons, or permission to bypass service limits.
 
 For example, if a historical advertisement cannot be obtained, independent patent research, physical-object analysis and organization of already available sources can continue. Only the blocked task and work that requires its result should be held, unless safety, authorization or quality requires a broader stop. A project remains incomplete until its original acceptance conditions are met. The consuming orchestrator determines dependencies and eligible work; B records requests, receipts, replies and states. The public synthetic tests demonstrate this distinction, not a measured improvement in real-world efficiency.
 
