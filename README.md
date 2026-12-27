@@ -67,6 +67,16 @@ The objective is to retain the user's ability to intervene while reducing the ne
 
 B is the independent communication and state component of a broader effort to improve Dots in the developer's own environment. The private AI COMPANY (A) handles organizational policy, staffing, progress, inspection and intervention; an adopter may use their own authorized harness instead. B does not itself make the parent smarter, determine final task completion or provide a complete production Dots adapter. Its intended audience is experienced AI users and harness developers who encounter similar problems and want to evaluate or adapt the relevant component without adopting an entire private application. Sharing a reproducible reference and its limitations is the goal, not claiming to have invented messaging or workflow management.
 
+## AとBの相乗効果：必要な判断だけを人間に届ける / Combining B with a management harness
+
+案件全体を見渡すA（AI COMPANY）や利用者自身のハーネスは、Bから通信状態・返信保存通知・承認待ちイベントを受け取り、担当ごとの状況、必要な判断、次に進める工程を管理する構成を目指します。例えば、ある担当が資料取得の承認を必要とする場合、その仕事だけを待機させ、他の独立した仕事を継続する。人間が判断したら、その担当に個別に回答・指示する、という使い方です。Aの専用UIは必須ではありません。
+
+**すでにある接続の土台：** 公開コアの依頼・受領・返信保存・状態と、ローカル参照ホストのIDイベント、承認要求/承認/拒否イベントおよび承認メタデータ。公開試験には承認待ちの間に別の仕事を完了し、正規承認後に残りを進める合成例があります。工程の依存関係と完成判断は利用側の責務です。
+
+**まだ不足している接続：** 現行の承認登録はownerが依頼発行前に行うもので、作業中のworker自身が自由に相談・承認要求・障害理由・進捗・影響範囲を出力する一般的なイベントAPIではありません。そうした業務上の信号は、公開Bの通信状態とは別に、利用側の正規の接続・報告契約または今後の拡張が必要です。実AI接続と依頼者側の認可済み返信本文取得も未完成です。詳しくは[組み込みガイドの接続境界](INTEGRATION.md#aとbの接続境界--management-signals-and-intervention)を参照してください。
+
+A or an adopter's own harness can consume B's request/reply state, ID events and fixture approval notifications, and supply project policy, dependency tracking and the user's intervention interface. The public fixture demonstrates pre-dispatch owner approval gating and continued independent work. It does not implement a general worker-originated in-flight consultation, blocker, progress or approval-request event API. Those application-level signals require a separately authorized reporting contract or a future extension, along with the actual agent adapter and authorized requester-side reply retrieval. A's UI is optional, not a dependency.
+
 ## 結論：この公開版だけでできること・できないこと
 
 **使い捨てローカルDBで、依頼→ID通知→担当受領→返信保存→保存状態を確認する通信契約を再現できます。** 旧参照14ファイルの整合、旧コア26/26、任意期限分離stage12/12の合成試験は合格。実Dotsを接続する完成アプリではありません。現行公開APIは返信を正本へ保存しますが、依頼側がその返信本文を正式認可で取得するAPIは未搭載です。利用するハーネスが、正規の担当接続に加えて正本返信本文の認可済み読取契約を供給し、取得・相関・品質確認後に次工程へ進める必要があります。実本番の限定1件は別の認可済み統合で成功後STOP/HOLD、継続接続は未完成です。
