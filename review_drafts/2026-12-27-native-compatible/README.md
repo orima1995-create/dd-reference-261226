@@ -84,3 +84,11 @@ One real authorized private GitHub text comment was reportedly written/read back
 Please read the [predecessor](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f), this candidate and [known gaps / review agenda](REVIEW.md). Be critical: what is already useful, what remains missing, what should be accepted, held or rejected, and what changes would make the next authorized practical test meaningful? Distinguish public reproducibility, reported observations and hypotheses. Do not assume any support for private platform interfaces, unattended wake, or bypassing access restrictions.
 
 This is a separate public review artifact, not a release of the previous engine or a production product. No new license, platform authentication, or execution rights are provided.
+
+## 20:57 追加設計・既存ハーネスとの接合差分 / Integration check
+
+開発者の次の提案は、GitHubへの書き込みと読み取りを、DDが利用する任意の保存先の入出力境界として整理することです。利用者にとっては一本の入口ですが、GitHubを必須にはしません。既存の認可済み接続を利用できることが前提で、DD自身がプラットフォームの認可・起床・利用上限を肩代わりするものではありません。本文、画像参照、状態、受領などを実際の取得結果と区別し、取得に失敗した場合は不明・保留と記録します。
+
+最新の実機上の既存ハーネス候補ソースとの読取照合では、以前の信号表示部品は従来の信号ビュー構造を必要とし、新方式の表示封筒をそのまま渡すと不明・保留となりました。旧部品の既存単体試験は合格しています。これは既存画面全体の失敗ではなく、表示用のデータ契約が異なることを示します。実ハーネス本番の接続・表示・操作は未検証。次の候補は既存画面用の純データ表示変換を追加し、実際のGitHub記録（認可済み経路で読み取ったもの）との整合を確認することです。新しい実行・起床経路ではありません。
+
+**English:** The next proposed abstraction is a user-authorized storage input/output boundary: GitHub is one possible provider, not a required service. A read-only check of existing harness candidate code found that its previous signal-view schema does not directly accept the new display envelope; the earlier unit test passed and the new-format projection was held as incomplete. This is a format mismatch, not proof of production integration or a new connection. Read-only adaptation and separately authorized practical acceptance remain to be evaluated.
