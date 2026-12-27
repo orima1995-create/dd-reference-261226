@@ -14,16 +14,40 @@ Unofficial personal-development reference; not an OpenAI product or endorsed by 
 | --- | --- |
 | 指定したサブエージェント本人に直接話しかけにくい | 細かい追加指示や質問も親の判断・取り次ぎに依存し、原意が変わることがある。 |
 | 担当の回答や作業内容が見えにくい | 親の要約だけでは、何を確認し、何を見落としたか判断できない。 |
-| 親が途中で案件を終わらせてしまう | 最終成果Zを依頼したのに、中間工程Cを終えただけで完了と判断され、後続の仕事が始まらない。 |
+| 一部の作業でつまずくと、案件全体が止まってしまう | 親が途中で指示待ちになったり、ある作業が進められなくなったりすると、問題のない別の作業まで止まることがある。人間が残りの仕事を確認し、進め直すよう指示しなければならない。 |
 | 親の判断・成果品質が期待に届かない場合がある | 開発者自身が調査漏れや誤った完了判断を発見し、再調査・修正・検査を指示し直す必要がある。 |
 | 担当間の相談・引き継ぎが円滑に続かない | 稼働中の直接連絡が可能な場合もあるが、担当の状態や利用可能な正規機能に依存する。人間や親の追加手番が必要になることがある。 |
 | 毎回の起動・催促・取り次ぎに負担がある | 研究そのものではなく、AIを動かし続ける管理に人間の時間と限られた利用枠を使ってしまう。 |
 
-例えば、資料を調査して記事を完成させる仕事を依頼したとします。資料の収集だけ終わった段階で親が案件を完了扱いすると、利用者は再び「原本を確認して」「別の担当に検査させて」「修正して公開可能な記事まで完成させて」と指示することになります。これは問題を説明するための模式例であり、特定の会話の引用ではありません。
+### 一つの作業が止まっても、残りの仕事まで止める必要はない
+
+例えば、古い時計について資料を調査し、記事を完成させる仕事を依頼したとします。途中で当時の広告が入手できなくなったとしても、特許の調査、実物の観察、すでに入手した資料の整理などは、その広告がなくても進められる場合があります。
+
+従来の利用環境では、こうした場面で親Dotが追加指示を待つ状態になり、残りの仕事も止まってしまうことがありました。また、資料の収集だけを終えて、記事の完成という当初の目的まで進まずに案件を完了扱いすることも問題でした。利用者が毎回、何が残っているのか、どの仕事なら進められるのかを判断して指示し直す必要があります。
+
+そこで目指すのは、次のような進め方です。
+
+```text
+目的：根拠のある記事を完成させる
+  ├─ 当時の広告を調べる     → 入手できず保留
+  ├─ 特許を調べる           → 継続
+  ├─ 実物を確認する         → 継続
+  └─ 入手済み資料を整理する → 継続
+
+広告を必要とする記述だけは保留。
+独立した仕事は進め、必要な情報がそろったら
+残りの工程へ進む。完成条件を満たすまで案件は未完了。
+```
+
+**止めるべきなのは、問題が起きた作業と、その結果を必要とする作業だけです。** 他の仕事は進め、必要な判断や解決できない障害だけを人間に伝えます。人間の追加指示を待ってすべての作業が止まる時間を減らすことが狙いです。ただし、安全・権限・品質上の理由で全体の停止が必要な場合は、その停止を優先します。
+
+これは工程の依存関係を説明する模式例です。どの工程を進めるかは利用側の工程管理が判断し、Bは依頼・受領・返信・保留などの状態を正確に伝える基盤を提供します。公開版の正常・障害系の合成試験では、独立工程の継続と、必要な結果が不足した最終工程の保留を検証しています。実務での時間短縮は未測定です。
 
 **目標は、人間が介入できる自由を残しながら、人間が介在し続けなければならない状態を減らすことです。** 担当本人への原文指示、担当間の直接連携、独立検査と差し戻し、最終目的までの継続、必要な場面での人間の判断を組み合わせたい。単にAIの人数を増やすことや、応答時間だけを短縮することが目的ではありません。
 
-The project began with a practical problem in the developer's own use of ChatGPT Dots, not a desire to invent another multi-agent framework. Ordinary ChatGPT was useful for sustained research and development, but its available usage capacity became a constraint. Dots offered delegated work through subagents within the developer's available resources. In practice, however, the parent Dot could become a bottleneck: addressing a particular worker directly was difficult, instructions and results could be reinterpreted or summarized, an intermediate step could be mistaken for the final goal, and the user repeatedly had to correct, relay and restart work. These are reported user experiences, not universal claims about Dots or a controlled comparison of underlying model quality.
+The project began with a practical problem in the developer's own use of ChatGPT Dots, not a desire to invent another multi-agent framework. Ordinary ChatGPT was useful for sustained research and development, but its available usage capacity became a constraint. Dots offered delegated work through subagents within the developer's available resources. In practice, however, the parent Dot could become a bottleneck: addressing a particular worker directly was difficult, instructions and results could be reinterpreted or summarized, the parent could wait for further instructions after an intermediate step or a blocked task, even when other work did not depend on it; it could also mistake an intermediate result for completion. The user repeatedly had to identify remaining work, correct, relay and restart it. These are reported user experiences, not universal claims about Dots or a controlled comparison of underlying model quality.
+
+For example, if a historical advertisement cannot be obtained, independent patent research, physical-object analysis and organization of already available sources can continue. Only the blocked task and work that requires its result should be held, unless safety, authorization or quality requires a broader stop. A project remains incomplete until its original acceptance conditions are met. The consuming orchestrator determines dependencies and eligible work; B records requests, receipts, replies and states. The public synthetic tests demonstrate this distinction, not a measured improvement in real-world efficiency.
 
 The objective is to retain the user's ability to intervene while reducing the need for constant intervention: specialists should receive the intended request, coordinate and check each other's work, and continue toward the original goal under an appropriate acceptance policy. Time, cost, quality and usage capacity all matter; improvements in these measures have not yet been established by matched benchmarks.
 
