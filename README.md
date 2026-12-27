@@ -67,6 +67,31 @@ The objective is to retain the user's ability to intervene while reducing the ne
 
 B is the independent communication and state component of a broader effort to improve Dots in the developer's own environment. The private AI COMPANY (A) handles organizational policy, staffing, progress, inspection and intervention; an adopter may use their own authorized harness instead. B does not itself make the parent smarter, determine final task completion or provide a complete production Dots adapter. Its intended audience is experienced AI users and harness developers who encounter similar problems and want to evaluate or adapt the relevant component without adopting an entire private application. Sharing a reproducible reference and its limitations is the goal, not claiming to have invented messaging or workflow management.
 
+## B単品で何を変えるのか / Direct collaboration before adding a management UI
+
+**Bの第一の目的は、担当者同士が統括AIに毎回取り次がせずに相談・依頼・引き継ぎ・検査・修正を進められるようにすることです。** 統括AIは必要な初期配員・起動、重要な判断、成果や状況の取りまとめを担当し、通常の通信のたびに推論して指示を出す伝言係にはしません。これはAの画面を接続して初めて成立する機能ではなく、DOTS DIRECTの独立した研究要件です。
+
+```text
+統括AI：初期配員・必要な起動・重要判断・報告整理
+          （通常の担当間通信には逐一介在しない）
+調査担当 ⇄ 実装担当 ⇄ 検査担当
+  └──────── 直接相談・差し戻し ────────┘
+
+Aまたは利用者のハーネスを追加：
+  全体進捗・各担当の状況を観測
+  人間は通常時は見守り、必要な判断を行う
+  障害の有無にかかわらず、介入したい担当には
+  許可された範囲で個別に指示・返信できる
+```
+
+現時点の区別：別の非公開環境では、実担当同士の親本文中継なしの往復や、既存のDots協働機能を使った担当間の再開が限定条件で観測されています。後述の実AI4工程試験は、固定の外部工程ドライバを用いた実験で、親の途中追加指示が不要だったという結果です。これらは公開Bエンジンだけで任意の担当間会話・自律的な配員・継続運用が完成していることを意味しません。
+
+公開Bには依頼・受領・返信保存・状態・イベントの土台がありますが、現行ローカル参照ホストの送信はowner権限です。担当本人を発信者として認証し、相手を指定して相談や依頼を発行し、返信を相関・取得する汎用の担当間接続契約は公開版単体では未完成です。利用側の正規ハーネスが権限・宛先・工程条件を確認して依頼を発行することは、統括AIや人間が毎回本文を読んで取り次ぐこととは異なります。既存の正規接続を再利用し、不足を非公開側で検証した上で、公開可能な共通部分を還元する方針です。
+
+B's primary objective is direct collaboration between workers: routine consultation, handoffs, review and corrections should not require the supervising AI to interpret and relay each message. The supervisor can perform initial staffing/activation, exceptional decisions and report consolidation. The intended worker-to-worker capability does not depend on A's UI. Adding A or an adopter's own harness gives the user an overview of project and individual progress and the option to intervene directly with a chosen worker, including during otherwise normal work. The user should not have to provide routine instructions for work to continue.
+
+Limited private observations of native worker-to-worker communication and resumption are distinct from the fixed-driver actual-agent workflow tests and from the public synthetic engine. The public fixture's send operation requires owner authorization; it does not expose a general authenticated worker-originated peer messaging and reply-reading interface. A trusted harness can dispatch under authorized policy without a new parent AI inference or a human click on each handoff. Actual worker-originated connections, authorized reply retrieval, and sustained operation remain development and acceptance boundaries.
+
 ## AとBの相乗効果：必要な判断だけを人間に届ける / Combining B with a management harness
 
 **人間が介入できることと、人間が介在し続けなければ仕事が進まないことは違います。** この違いを解消するため、組織・工程・判断を管理するAと、担当者への通信・記録・状態を支えるBを分離しました。
