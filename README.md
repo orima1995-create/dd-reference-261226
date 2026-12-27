@@ -113,6 +113,26 @@ Limited private observations of native worker-to-worker communication and resump
 
 この図は目標とする接続構造です。**Aの専用UIや組織制度を導入しなくても、自分のハーネスに必要な機能を接続できる設計**を目指しています。Bは画面や配員・進捗率の算出・工程の採否を決める製品ではなく、管理側がそれらを実装するための交換可能な通信部品です。
 
+### Bだけで、管理側が情報を拾えるところまで用意する / B owns the output boundary
+
+**Bの完成条件には、担当同士の直接連携だけでなく、Aや第三者のハーネスが必要な情報を取得できる共通の出力・取得契約まで含みます。** Aが未接続でも、担当の通信や許可された作業は継続し、必要な報告・状態・相談要求をB側で記録し、認可された管理側が後から接続して取得できる構造を目指します。管理画面がないことと、情報が出力されていないことは別です。
+
+例えば、担当が「資料が見つからずこの工程は保留」「別の担当と相談したい」「人間の判断が必要」「障害により後続工程に影響がある」と報告した場合、その発信者・宛先または判断先・案件・工程・理由・影響・状態を関連付けて保持し、利用側が取得できるようにします。担当本人の明示的な要求と、観測から推定された異常は区別します。報告の取得や画面表示は承認・受領・実行許可を意味しません。
+
+```text
+B単体：担当間の直接通信 ＋ 報告・状態・要求の出力/保持
+                     ↓ 認可された取得・接続
+A または既存ハーネス：一覧・通知・進捗・依存関係・判断・個別介入
+                     ↓ 必要な場合だけ
+人間：全体を観測し、任意の担当へ指示・回答
+```
+
+BにA専用の画面、組織制度、進捗率計算や工程判断を組み込む必要はありません。既存ハーネスを持つ利用者は、公開する接続仕様と再現例をコーディングエージェント等に読み込ませ、自分の正規接続環境へ組み込める形を目指します。発信・保存・認可済み取得・履歴/未読相関・個別返信の接続点はB側の提供責務であり、利用者に信号の生成方法を一から作らせることを完成条件とはしません。Aはそれをどう表示し、判断し、次工程へつなげるかを担当します。
+
+**現行公開版との区別：** 現在も通信状態、返信保存・配送不明・作業不明のIDイベント、依頼発行前の承認要求・承認・拒否とそのメタデータを、ローカル参照ホストの認可済みイベント取得で拾えます。一方、作業中の担当本人が発する相談・障害理由・追加承認要求・進捗影響などを網羅する汎用の発信/取得契約、依頼者による正本返信本文取得、実AI接続は未完成です。これらはBの完成要件として、不足を非公開実装で照合・改修し、検証済みの公開可能な部分を還元する対象です。通信不明を業務障害と断定せず、未取得の状態は不明とします。現在の公開コードを読み込ませるだけですべてが動くという保証ではありません。
+
+**B must own the producer and retrieval boundary, not merely expect a management harness to invent it.** Even without A connected, authorized worker collaboration and work should continue where possible, with scoped reports, state and requests retained for authorized consumers. The intended contract covers explicit requests for peer consultation or human decisions, blockers, progress impact, and correlated replies, distinguishing worker reports from inferred anomalies. An adopter's harness consumes these signals and supplies its own display, notification, dependency and decision policies; A is not required. Published interfaces and reproducible examples should enable a coding agent to integrate the component into an existing authorized environment. The current public fixture already exposes communication state, ID events and pre-dispatch approval metadata; the general worker-originated signal/retrieval contract, authorized reply-body retrieval and actual-agent adapter remain incomplete. These are B-side development and acceptance targets, not claims that the current public source already provides all of them.
+
 | 利用者が必要とする接続 | 現行公開版の範囲 |
 | --- | --- |
 | 指定担当への依頼・受領・返信保存・状態確認 | 公開コアに実装済み（ローカル合成環境） |
