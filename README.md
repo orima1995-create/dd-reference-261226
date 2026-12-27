@@ -146,6 +146,12 @@ The significance is the observed review/revision process, not the number of pass
 
 日本語：[担当間通信・正本返信取得・担当発報告の任意追加stage](optional_stages/peer_reports/README.md)。旧コアは変更せず、使い捨てローカル合成2席で依頼/返信・相談・障害・承認要求・進捗の信号、明示受領、認可範囲の原文回収、明示再登録を再現。作者・独立の新規ディレクトリ実行66/66、manifest18/18。追加stage内で `python -B reproduce.py`。実Dotsコネクタ・本番認証・起床・継続実務・資源削減・ライセンス許諾は別の未達関門。
 
+### Optional offline signal view / 任意追加・オフライン信号表示
+
+[Offline signal view](optional_stages/signal_view/README.md) is a separate, read-only projection of already received JSON into body-free signal rows. It does not fetch, authenticate, route, wake, send or approve anything. The existing authorized harness still supplies actual connection, original-body review, instructions and approval. Author and independent synthetic reproduction: 8/8 tests, plus the existing fixture rehearsal (4 input pages, 18 rows, 11 kinds, 7 repeated observations); nine additional independent view checks passed. DUPLICATE describes the projected signal only, not original-body equality or input authenticity.
+
+日本語：[最小信号表示](optional_stages/signal_view/README.md)は、既に受信済みのJSONを本文なしの表示にする任意部品です。取得・実認証・発送・起床・承認はしません。作者・独立の合成8/8＋既存fixtureの4ページ→18行（11種類、7再読）、独立追加9/9。再読判定は表示上の同一信号であり原文の同一性や真正性は保証しません。正常時でも人間が希望する担当に追加指示できる要求は維持し、原文確認・指示・返答・正式承認は別の正規操作です。実AIへの任意介入・実接続は未証明です。
+
 ## Start here / 最初に：どちらの立場ですか？
 
 | You are... / 利用者 | What you can do now / 現在できること |
@@ -154,11 +160,21 @@ The significance is the observed review/revision process, not the number of pass
 | Building your own authorized harness / 自分のハーネスを持つ開発者 | Evaluate the independent request/receipt/state engine using the local demo and integration guide. You supply the actual authorized dispatcher, identity and orchestration. / 正規の接続・指名・工程管理は利用側。 |
 
 ```text
-Your authorized harness → B request/receipt ledger → authorized worker
-                                  ↓ committed-reply status/ID
-                    your harness retrieves the canonical reply
-                    via its authorized read contract, validates it,
-                          and releases eligible next work
+[Base core / 基本コア]
+Request → ID notice → claim → saved reply → state / ID
+基本コアは保存と状態・IDまで。依頼者の原文読取APIはない。
+
+[Optional peer/report stage / 任意追加の通信・報告stage]
+Peer messages + typed reports + authorized local original-body retrieval
+ローカルの合成試験。実AIへの接続は別。
+
+[Optional signal view / 任意追加の表示部品]
+Already received JSON → body-free signals for your harness (read-only)
+受信済み信号の表示のみ。指示・承認・起床なし。
+
+Real harness / 実際の利用側:
+Authorized agent connection, identity, workflow decisions, optional human
+instruction/response and formal approval (separate acceptance).
 ```
 
 The repository itself is an evaluation reference; **public source availability is not a grant of rights to reuse, redistribute or deploy it**. A redistribution licence has not been specified. / 公開閲覧・評価用のソースです。ライセンスの許諾条件は未指定です。
@@ -177,17 +193,20 @@ The repository itself is an evaluation reference; **public source availability i
 
 ## What is included
 
+- [optional_stages/signal_view/](optional_stages/signal_view/README.md): optional read-only display projection for already received local signal JSON.
 - [optional_stages/peer_reports/](optional_stages/peer_reports/README.md): separate local stage for peer messages, authorized canonical reply retrieval and typed reports.
 - `engine/`: local queue, ID-only readiness events, receipts, reply and history persistence, bounded state and approval metadata, duplicate prevention and restart/stop handling.
 - `harness/`: finite synthetic goal test (normal workflow and branch failure isolation). Its deterministic actors and goal driver are test tools, not the production agent launcher or a universal orchestrator.
 - `tests/` and `STAGING_SHA256.json`: core acceptance tests and source integrity checks.
 - [`stages/work_deadline/`](stages/work_deadline/README.md): optional, synthetic-only extension with separate delivery and finite work deadlines; the original engine and its 14-file integrity set remain unchanged.
 
-Optional activity measurement, utilization tuning and visualization are independent add-ons, not included or required by this release. The communication engine does not depend on them.
+Optional activity measurement, utilization tuning and a full management dashboard remain independent add-ons, not included or required by this release. The optional signal view is a small, read-only projection, not a usage meter or dashboard.
 
-**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. The unchanged base API does not fetch the canonical reply body for the requester. The separate optional peer/report stage below includes an authorized local fixture retrieval contract. The optional peer/report stage already provides a local requester-side retrieval contract; a real harness must authenticate actual participants, bind the authorized storage to that contract, and apply its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
+**Requester-side read boundary / 返信を読む契約:** `Direct.reply(...)` persists a reply. `Direct.observation(...)` and `Direct.status(...)` expose state, and the fixture event stream exposes request/reply event IDs, not the committed reply body. The unchanged base API does not fetch the canonical reply body for the requester. The optional peer/report stage already provides a local requester-side retrieval contract; a real harness must authenticate actual participants, bind the authorized storage to that contract, and apply its acceptance rules. For example, [`goal_driver.py` lines 33–35 and 46–59](harness/goal_driver.py#L33-L59) query disposable fixture records directly to validate the test outcome. The local example uses the worker's own computed result and saved-state response, not a demonstrated authorized owner-side reply-body retrieval. These are fixture verification, not an integration recipe or authorization mechanism. The single authorized production observation used a separate private integration; repeated connection is still unproved.
 
 ## Try it and integrate it
+
+[Offline signal view / 受信済み信号の表示](optional_stages/signal_view/README.md) — read-only JSON projection for a generic harness, independent of live connections.
 
 [Concrete existing-harness example / 既存ハーネスへの具体例](PEER_REPORTS_INTEGRATION.md) — five focused synthetic tests showing direct request/reply, explicit receipt, typed reports, no automatic approval and canonical body retrieval.
 
@@ -291,4 +310,4 @@ The later private harness update was deployed with its existing authorized web i
 Bounded isolated actual-agent and single-request production observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full or repeated production integration, long-running operation, physical termination or actual token/quota reduction.
 
 ## 日本語
-この公開版は通信・受領・応答・履歴・承認・再起動／停止の独立参照エンジンと、担当間通信・正本返信取得・担当発報告の任意合成stageに限定します。利用量計測・効率評価・可視化は別部品で、本体の必須条件ではありません。再現試験と実AIの本番接続は別です。
+この公開版は通信・受領・応答・履歴・承認・再起動／停止の独立参照エンジンと、担当間通信・正本返信取得・担当発報告の任意合成stageに限定します。利用量計測・効率評価・包括的管理画面は別部品です。任意追加の最小信号表示は受信済みJSONの読み取り専用変換で、実接続や操作を担いません。再現試験と実AIの本番接続は別です。
