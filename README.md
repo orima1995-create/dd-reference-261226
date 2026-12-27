@@ -4,157 +4,104 @@ Unofficial personal-development reference; not an OpenAI product or endorsed by 
 
 ## なぜ作ったのか：GPTの利用枠不足から、Dotsの親依存へ / Why this exists: from GPT usage constraints to the Dots parent bottleneck
 
-**DOTS DIRECTは、一般的なAIチーム管理ツールを新しく作るために始まったのではありません。使い続けたいGPTの利用枠が足りなくなり、その代わりとして使い始めたDotsでも、期待する品質で仕事を最後まで進められなかったことが出発点です。**
+**GPTを使い続けたい。しかし利用枠が足りない。Dotsを使えば仕事は続けられると思ったが、今度は親Dotが品質と継続性の障害になった。DOTS DIRECTは、この具体的な利用上の痛点を解消するための個人開発です。**
 
-1. **GPTを主力にしていた。** 開発者は時計の研究、資料調査、記事制作、プログラムの内製など、継続的で複雑な仕事をChatGPTに任せてきました。
-2. **従来の使い方を続けられなくなった。** 開発者の利用経験では、チャットとWorkの統合以降、調査・実行・検証を重ねると利用枠が短時間で尽き、十分な仕事量を確保できないことが問題になりました。
-3. **Dotsを活用するようになった。** 複数の担当AIへ仕事を委任できるDotsを使い、既存の契約と利用可能な資源の範囲で研究・開発を継続したいと考えました。新たな有料APIや別のAIサービスへの全面移行を前提としたいわけではありません。
-4. **しかし、今度は親Dotが障害になった。** 開発者の実務では、従来GPTに期待していた品質に届かない成果、親による指示の解釈違い、調査漏れ、誤った完了判断、途中の指示待ちが発生しました。担当者が仕事を進められる場合でも親の判断を待つことがあり、人間が再調査・修正・催促・伝言を行う必要が生じました。
-5. **だからDotsを使い続けられるように改善したい。** 親を毎回の伝言係にせず、担当同士が直接相談・検査・修正し、進められる仕事を継続する。統括は必要な判断と報告整理を担い、人間は必要な時だけ介入する。このための通信・状態・報告の基盤がDOTS DIRECTです。
+時計の研究、資料調査、記事制作、内製開発にChatGPTを使ってきた開発者は、チャットとWorkの統合以降、調査・実行・検証を重ねると短時間で利用枠が尽きることに困っていました。そこで既存の契約・利用可能な資源の範囲で仕事を続けるため、複数の担当AIに委任できるDotsを活用しました。しかし実務では次の問題が生じました。
 
-これはGPT/Dotsの利用上の具体的な痛点に対するペインキラーであり、Dotsを置き換える新しいAIサービスや一般的なマルチエージェント製品を作ることが第一目的ではありません。技術の選択はその目的から逆算します。既存のハーネスが使えるなら再利用し、Dotsの正規の担当接続、現在の利用条件、必要な品質と継続性を満たせるかを比較します。類似する通信・工程管理機能があるだけでは、この利用環境での問題が解決したことにはなりません。
-
-上記は開発者の実体験と設計動機です。ChatGPT/Work/Dotsの内部利用枠やトークン配分について公式な共用・独立を断定するものではなく、特定モデルの品質差を同条件で測定した結論でもありません。利用制限を回避することは目的ではなく、許可された利用範囲で不要な取り次ぎ・手戻りを減らすことが目標です。
-
-| Dotsで困ったこと | なぜ問題なのか |
+| Dotsで困ったこと | 実務への影響 |
 | --- | --- |
-| 指定したサブエージェント本人に直接話しかけにくい | 細かい追加指示や質問も親の判断・取り次ぎに依存し、原意が変わることがある。 |
-| 担当の回答や作業内容が見えにくい | 親の要約だけでは、何を確認し、何を見落としたか判断できない。 |
-| 一部の作業でつまずくと、案件全体が止まってしまう | 親が途中で指示待ちになったり、ある作業が進められなくなったりすると、問題のない別の作業まで止まることがある。人間が残りの仕事を確認し、進め直すよう指示しなければならない。 |
-| 親の判断・成果品質が期待に届かない場合がある | 開発者自身が調査漏れや誤った完了判断を発見し、再調査・修正・検査を指示し直す必要がある。 |
-| 担当間の相談・引き継ぎが円滑に続かない | 稼働中の直接連絡が可能な場合もあるが、担当の状態や利用可能な正規機能に依存する。人間や親の追加手番が必要になることがある。 |
-| 毎回の起動・催促・取り次ぎに負担がある | 研究そのものではなく、AIを動かし続ける管理に人間の時間と限られた利用枠を使ってしまう。 |
+| 担当本人に直接指示・相談しにくい | 親の解釈・取り次ぎによって指示が変わり、担当の原文や根拠も見えにくい |
+| 親の判断・成果品質が期待に届かない | 調査漏れや誤った結論を利用者が発見し、再調査・検査・修正を指示する必要がある |
+| 途中で指示待ち・完了扱いになる | 当初の目的が未達でも案件が止まり、残りを人間が確認して再指示する |
+| 担当間の連携や再開が続かない | 一部工程の障害が他の仕事にも波及し、追加の親手番・起動・催促が必要になる |
+| 人間がAIの世話をし続ける | 本来の仕事ではなく伝言・管理・手戻りに時間と限られた利用枠を費やす |
 
-### 一つの作業が止まっても、残りの仕事まで止める必要はない
+**第一目的はDotsを捨てることでも、新しいAIチーム管理製品を作ることでもなく、Dotsを実務で使い続けられる品質・継続性へ近づけること。** 新規の有料APIや他サービスへの全面移行は前提としません。既存技術は再利用し、同じDotsの正規接続・利用条件・品質・継続性を満たせるかで比較します。通信や工程管理の類似機能があるだけでは、この問題の解決を意味しません。
 
-例えば、古い時計について資料を調査し、記事を完成させる仕事を依頼したとします。途中で当時の広告が入手できなくなったとしても、特許の調査、実物の観察、すでに入手した資料の整理などは、その広告がなくても進められる場合があります。
+これは開発者の利用経験と設計動機です。内部のトークン配分、サービス間の利用枠の共用・独立、モデルの性能差を公式仕様や同条件実測として断定しません。利用制限の回避は目的ではありません。
 
-従来の利用環境では、こうした場面で親Dotが追加指示を待つ状態になり、残りの仕事も止まってしまうことがありました。また、資料の収集だけを終えて、記事の完成という当初の目的まで進まずに案件を完了扱いすることも問題でした。利用者が毎回、何が残っているのか、どの仕事なら進められるのかを判断して指示し直す必要があります。
-
-そこで目指すのは、次のような進め方です。
-
-```text
-目的：根拠のある記事を完成させる
-  ├─ 当時の広告を調べる     → 入手できず保留
-  ├─ 特許を調べる           → 継続
-  ├─ 実物を確認する         → 継続
-  └─ 入手済み資料を整理する → 継続
-
-広告を必要とする記述だけは保留。
-独立した仕事は進め、必要な情報がそろったら
-残りの工程へ進む。完成条件を満たすまで案件は未完了。
-```
-
-**止めるべきなのは、問題が起きた作業と、その結果を必要とする作業だけです。** 他の仕事は進め、必要な判断や解決できない障害だけを人間に伝えます。人間の追加指示を待ってすべての作業が止まる時間を減らすことが狙いです。ただし、安全・権限・品質上の理由で全体の停止が必要な場合は、その停止を優先します。
-
-これは工程の依存関係を説明する模式例です。どの工程を進めるかは利用側の工程管理が判断し、Bは依頼・受領・返信・保留などの状態を正確に伝える基盤を提供します。公開版の正常・障害系の合成試験では、独立工程の継続と、必要な結果が不足した最終工程の保留を検証しています。実務での時間短縮は未測定です。
-
-**目標は、人間が介入できる自由を残しながら、人間が介在し続けなければならない状態を減らすことです。** 担当本人への原文指示、担当間の直接連携、独立検査と差し戻し、最終目的までの継続、必要な場面での人間の判断を組み合わせたい。単にAIの人数を増やすことや、応答時間だけを短縮することが目的ではありません。
-
-**The pain that started this project is specific to the developer's use of ChatGPT and Dots.** ChatGPT had been the primary tool for sustained research, writing and software development. In the developer's experience, following the integration of chat and Work, available usage capacity ran out quickly during repeated research, execution and verification. Dots offered delegated work through subagents within the developer's existing subscription and available resources, so it became an alternative for continuing that work. But the developer then encountered a different bottleneck: the parent Dot's interpretation, decisions, incomplete results, premature completion and waits for further instructions could materially degrade the practical quality and continuity of the work. The user had to repeatedly correct, relay, supervise and restart tasks.
-
-The aim is therefore to make Dots more useful in the existing environment, rather than to invent another general multi-agent framework or replace Dots. Workers should collaborate and check each other's work directly while the supervisor focuses on necessary decisions and consolidated reporting. Existing frameworks are relevant if they can actually solve the same Dots-specific access, quality, continuity and resource constraints; similarity in orchestration features alone does not establish that. These are reported user experiences and design motivations, not verified claims about platform-wide quota accounting, controlled model-quality comparisons, or permission to bypass service limits.
-
-For example, if a historical advertisement cannot be obtained, independent patent research, physical-object analysis and organization of already available sources can continue. Only the blocked task and work that requires its result should be held, unless safety, authorization or quality requires a broader stop. A project remains incomplete until its original acceptance conditions are met. The consuming orchestrator determines dependencies and eligible work; B records requests, receipts, replies and states. The public synthetic tests demonstrate this distinction, not a measured improvement in real-world efficiency.
-
-The objective is to retain the user's ability to intervene while reducing the need for constant intervention: specialists should receive the intended request, coordinate and check each other's work, and continue toward the original goal under an appropriate acceptance policy. Time, cost, quality and usage capacity all matter; improvements in these measures have not yet been established by matched benchmarks.
-
-## その課題から、なぜBが生まれたのか / From the problem to the component
-
-最初の問いは、親に毎回取り次がせずに担当本人とやり取りできないか、というものでした。そこから、通信と仕事の記録を分離し、担当の待機・終了・正規再開を区別し、受領した仕事と完了した仕事を取り違えない設計へ発展しました。さらに、不要な起動や管理を減らす研究、担当間での検査・修正を継続する組織運営の研究につながりました。これらは研究全体の方向性であり、この公開版がすべてを実装済みという意味ではありません。
-
-| 区分 | 責務 |
-| --- | --- |
-| AI COMPANY (A) | 個人用の組織・配員・進捗・品質管理・判断・介入の環境。非公開。 |
-| DOTS DIRECT (B) | 指定担当への通信、依頼・受領・返信・状態・履歴の管理を支える独立部品。このリポジトリはその評価用参照実装。 |
-| 利用者の既存ハーネス | 正規の担当接続、認可された返信取得、配員、工程依存関係、成果の採否を担当。Aを導入する必要はない。 |
-
-直接通信は手段です。人間による伝言・催促・修正仲介を減らし、既存のAIをより使いやすくすることが目的です。B単体が親の判断能力を高めたり、案件を自律的に完了させたりするわけではありません。工程管理や独立検査と組み合わせるための部品です。
-
-公開の主な対象は、すでにDotsや複数AIを活用し、コーディングエージェントや既存ハーネスを使える人、同じ問題を自分の環境で解決したい開発者です。開発者の個人用UIや組織制度を押し付けず、再現可能な部分、設計上の知見、成功条件と失敗条件を共有することを目指します。既存の通信・ワークフロー技術の新規発明や世界初を主張するものではありません。
-
-B is the independent communication and state component of a broader effort to improve Dots in the developer's own environment. The private AI COMPANY (A) handles organizational policy, staffing, progress, inspection and intervention; an adopter may use their own authorized harness instead. B does not itself make the parent smarter, determine final task completion or provide a complete production Dots adapter. Its intended audience is experienced AI users and harness developers who encounter similar problems and want to evaluate or adapt the relevant component without adopting an entire private application. Sharing a reproducible reference and its limitations is the goal, not claiming to have invented messaging or workflow management.
+**English:** ChatGPT was the developer's main tool for research, writing and software development. In the developer's experience, available usage capacity began to run out quickly following the integration of chat and Work. Dots offered delegated work within existing resources, but dependence on the parent Dot introduced a different problem: degraded practical quality, reinterpreted instructions, missing evidence, premature completion and waits for further instructions. The user repeatedly had to relay, correct and restart work. DOTS DIRECT is a painkiller for this specific GPT/Dots workflow, not an attempt to replace Dots or invent another general-purpose framework. Existing tools are welcome if they solve the same authorized Dots access, quality, continuity and resource constraints. These are user-reported experiences, not independently measured quota accounting or model-quality comparisons, and not an attempt to bypass limits.
 
 ## B単品で何を変えるのか / Direct collaboration before adding a management UI
 
-**Bの第一の目的は、担当者同士が統括AIに毎回取り次がせずに相談・依頼・引き継ぎ・検査・修正を進められるようにすることです。** 統括AIは必要な初期配員・起動、重要な判断、成果や状況の取りまとめを担当し、通常の通信のたびに推論して指示を出す伝言係にはしません。これはAの画面を接続して初めて成立する機能ではなく、DOTS DIRECTの独立した研究要件です。
+**担当同士は直接仕事を進め、統括は初期配員・必要な起動・重要判断・報告の取りまとめに専念する。** 人間も親AIも通常の相談・依頼・検査・差し戻し・引き継ぎのたびに介在しなくてよい構造を目指します。これはAの画面がなくても成立させるBの研究要件です。認可された非AIプログラムによる機械的な配送は、親AIが本文を解釈・中継することとは異なります。
 
 ```text
 統括AI：初期配員・必要な起動・重要判断・報告整理
           （通常の担当間通信には逐一介在しない）
 調査担当 ⇄ 実装担当 ⇄ 検査担当
   └──────── 直接相談・差し戻し ────────┘
-
-Aまたは利用者のハーネスを追加：
-  全体進捗・各担当の状況を観測
-  人間は通常時は見守り、必要な判断を行う
-  障害の有無にかかわらず、介入したい担当には
-  許可された範囲で個別に指示・返信できる
 ```
 
-現時点の区別：別の非公開環境では、実担当同士の親本文中継なしの往復や、既存のDots協働機能を使った担当間の再開が限定条件で観測されています。後述の実AI4工程試験は、固定の外部工程ドライバを用いた実験で、親の途中追加指示が不要だったという結果です。これらは公開Bエンジンだけで任意の担当間会話・自律的な配員・継続運用が完成していることを意味しません。
+### 一つの作業が止まっても、残りの仕事まで止める必要はない
 
-公開Bには依頼・受領・返信保存・状態・イベントの土台がありますが、現行ローカル参照ホストの送信はowner権限です。担当本人を発信者として認証し、相手を指定して相談や依頼を発行し、返信を相関・取得する汎用の担当間接続契約は公開版単体では未完成です。利用側の正規ハーネスが権限・宛先・工程条件を確認して依頼を発行することは、統括AIや人間が毎回本文を読んで取り次ぐこととは異なります。既存の正規接続を再利用し、不足を非公開側で検証した上で、公開可能な共通部分を還元する方針です。
+例えば、古い時計の記事を作る際に、当時の広告が入手できなくても、独立した特許調査・実物の観察・入手済み資料の整理は進められます。広告を必要とする記述だけ保留し、障害を解決できる方法を検討しつつ、他の仕事を継続する。資料収集が終わっただけで記事全体を完成扱いにはしません。
 
-B's primary objective is direct collaboration between workers: routine consultation, handoffs, review and corrections should not require the supervising AI to interpret and relay each message. The supervisor can perform initial staffing/activation, exceptional decisions and report consolidation. The intended worker-to-worker capability does not depend on A's UI. Adding A or an adopter's own harness gives the user an overview of project and individual progress and the option to intervene directly with a chosen worker, including during otherwise normal work. The user should not have to provide routine instructions for work to continue.
-
-Limited private observations of native worker-to-worker communication and resumption are distinct from the fixed-driver actual-agent workflow tests and from the public synthetic engine. The public fixture's send operation requires owner authorization; it does not expose a general authenticated worker-originated peer messaging and reply-reading interface. A trusted harness can dispatch under authorized policy without a new parent AI inference or a human click on each handoff. Actual worker-originated connections, authorized reply retrieval, and sustained operation remain development and acceptance boundaries.
-
-## AとBの相乗効果：必要な判断だけを人間に届ける / Combining B with a management harness
-
-**人間が介入できることと、人間が介在し続けなければ仕事が進まないことは違います。** この違いを解消するため、組織・工程・判断を管理するAと、担当者への通信・記録・状態を支えるBを分離しました。
-
-例えば、複数の担当が研究を進めている途中で、広告調査担当は資料が見つからず、特許調査担当は有料資料の取得について承認を求め、別の担当は分析方法について相談したいとします。問題のない仕事はそのまま進め、必要な箇所だけを人間に知らせます。人間は該当担当に直接指示や回答を返し、担当は必要な条件が整ったら再開します。全体の完成条件を満たすまでは案件を完了扱いしません。
-
-```text
-担当本人 → 障害・相談・承認要求・進捗の報告
-                         ↓
-                 通信・状態の接続基盤 B
-                         ↓
-       A（AI COMPANY）または利用者自身のハーネス
-            ├─ 問題と影響範囲を担当・工程別に表示
-            ├─ 必要な判断だけ人間に提示
-            └─ 依存しない仕事は継続
-                         ↓
-       人間の回答・指示を該当担当へ返す
-```
-
-この図は目標とする接続構造です。**Aの専用UIや組織制度を導入しなくても、自分のハーネスに必要な機能を接続できる設計**を目指しています。Bは画面や配員・進捗率の算出・工程の採否を決める製品ではなく、管理側がそれらを実装するための交換可能な通信部品です。
+安全・権限・品質上の理由で全体停止が必要なら優先します。依存関係と完成条件の判定は工程管理側、通信・受領・返信・状態の記録はB側です。公開合成試験には独立枝継続・依存工程保留の例がありますが、実務での効率改善は未測定です。
 
 ### Bだけで、管理側が情報を拾えるところまで用意する / B owns the output boundary
 
-**Bの完成条件には、担当同士の直接連携だけでなく、Aや第三者のハーネスが必要な情報を取得できる共通の出力・取得契約まで含みます。** Aが未接続でも、担当の通信や許可された作業は継続し、必要な報告・状態・相談要求をB側で記録し、認可された管理側が後から接続して取得できる構造を目指します。管理画面がないことと、情報が出力されていないことは別です。
+**Bは担当間通信に加え、外部ハーネスが必要な情報を取得できるところまで提供することを完成要件とします。**
 
-例えば、担当が「資料が見つからずこの工程は保留」「別の担当と相談したい」「人間の判断が必要」「障害により後続工程に影響がある」と報告した場合、その発信者・宛先または判断先・案件・工程・理由・影響・状態を関連付けて保持し、利用側が取得できるようにします。担当本人の明示的な要求と、観測から推定された異常は区別します。報告の取得や画面表示は承認・受領・実行許可を意味しません。
+| Bが発信・保持し、認可された管理側が取得する情報（完成目標） | 例 |
+| --- | --- |
+| 担当・案件・工程・現在の状態 | 調査中、返信済み、保留、状態不明 |
+| 担当からの相談・依頼 | 別の担当と相談したい、分析方法を確認したい |
+| 障害・人間の判断・追加承認要求 | 資料が入手できない、有料資料取得の判断が必要 |
+| 進捗への影響・再開条件 | 広告に依存する記述のみ保留、代替資料が必要 |
+| 成果・原文・履歴・返信 | 発信者・宛先・案件・工程・世代・相関ID・時刻・理由・根拠を関連付ける |
+
+Aが未接続でも許可内の仕事を続け、報告をB側で記録し、後から接続した管理側が認可された取得契約で回収できる設計を目指します。明示的な担当報告と観測による推定、通信状態と業務進捗、承認要求と正式承認は別です。取得・表示自体は実行許可や成果の採用を意味しません。待機・終了・正規再開を区別し、無期限稼働は保証しません。
+
+利用者に信号生成・保存・認可済み取得・履歴/未読相関・個別返信の入口まで一から作らせることを完成とはしません。公開仕様と再現例をコーディングエージェント等に読ませ、既存の正規接続環境に組み込めることが目標です。
+
+**English:** B's target is direct worker-to-worker consultation, handoffs, review and corrections without routine supervisor inference, plus the producer/retrieval boundary for external management. Initial activation, necessary decisions and consolidated reporting can remain with the supervisor. A trusted non-AI transport is not a parent-AI relay. If a historical advertisement cannot be obtained, independent patent research, object analysis and source organization may continue; dependent writing remains held until the acceptance conditions are met. Broader safety, authorization or quality stops take precedence. B must retain scoped state, consultation requests, blockers, approval requests, progress impact and correlated original replies for authorized consumers even if A is not connected. A worker report, inferred anomaly, transport state, approval and accepted result are distinct. The harness owns workflow decisions; B owns the signal boundary. This is the completion target, not a claim of current production readiness.
+
+## AとBの相乗効果：必要な判断だけを人間に届ける / Combining B with a management harness
+
+**人間が介入できることと、人間が介在し続けなければ仕事が進まないことは違います。**
 
 ```text
-B単体：担当間の直接通信 ＋ 報告・状態・要求の出力/保持
-                     ↓ 認可された取得・接続
-A または既存ハーネス：一覧・通知・進捗・依存関係・判断・個別介入
-                     ↓ 必要な場合だけ
-人間：全体を観測し、任意の担当へ指示・回答
+担当同士 ⇄ 直接相談・検査・修正・引き継ぎ
+                    ↓
+ B：通信・報告・状態・履歴・個別返信の接続基盤
+                    ⇅ 任意接続
+ A（AI COMPANY）または利用者自身のハーネス
+  ├─ 案件全体・担当別の進捗と状況を観測
+  ├─ 障害・相談・承認を必要な箇所だけ通知
+  ├─ 独立工程の継続・完成判断を管理
+  └─ 人間は通常時も障害時も任意の担当へ個別介入
 ```
 
-BにA専用の画面、組織制度、進捗率計算や工程判断を組み込む必要はありません。既存ハーネスを持つ利用者は、公開する接続仕様と再現例をコーディングエージェント等に読み込ませ、自分の正規接続環境へ組み込める形を目指します。発信・保存・認可済み取得・履歴/未読相関・個別返信の接続点はB側の提供責務であり、利用者に信号の生成方法を一から作らせることを完成条件とはしません。Aはそれをどう表示し、判断し、次工程へつなげるかを担当します。
-
-**現行公開版との区別：** 現在も通信状態、返信保存・配送不明・作業不明のIDイベント、依頼発行前の承認要求・承認・拒否とそのメタデータを、ローカル参照ホストの認可済みイベント取得で拾えます。一方、作業中の担当本人が発する相談・障害理由・追加承認要求・進捗影響などを網羅する汎用の発信/取得契約、依頼者による正本返信本文取得、実AI接続は未完成です。これらはBの完成要件として、不足を非公開実装で照合・改修し、検証済みの公開可能な部分を還元する対象です。通信不明を業務障害と断定せず、未取得の状態は不明とします。現在の公開コードを読み込ませるだけですべてが動くという保証ではありません。
-
-**B must own the producer and retrieval boundary, not merely expect a management harness to invent it.** Even without A connected, authorized worker collaboration and work should continue where possible, with scoped reports, state and requests retained for authorized consumers. The intended contract covers explicit requests for peer consultation or human decisions, blockers, progress impact, and correlated replies, distinguishing worker reports from inferred anomalies. An adopter's harness consumes these signals and supplies its own display, notification, dependency and decision policies; A is not required. Published interfaces and reproducible examples should enable a coding agent to integrate the component into an existing authorized environment. The current public fixture already exposes communication state, ID events and pre-dispatch approval metadata; the general worker-originated signal/retrieval contract, authorized reply-body retrieval and actual-agent adapter remain incomplete. These are B-side development and acceptance targets, not claims that the current public source already provides all of them.
-
-| 利用者が必要とする接続 | 現行公開版の範囲 |
+| 区分 | 責務 |
 | --- | --- |
-| 指定担当への依頼・受領・返信保存・状態確認 | 公開コアに実装済み（ローカル合成環境） |
-| 返信保存・配送不明・作業不明の通知 | ローカル参照ホストにIDイベントあり |
-| 承認待ち・承認・拒否の通知 | ローカル参照ホストに実装済み。管理側が依頼発行前に登録し、別の承認権限で判定する |
-| 一部工程の保留と独立工程の継続 | 公開の外部工程ドライバ・承認試験に合成例あり。工程判断は利用側 |
-| 作業中の担当本人からの相談・障害理由・追加承認要求・進捗への影響の通知 | 汎用の担当発イベント契約は公開版に未搭載 |
-| 依頼者による認可済み返信本文取得・実担当との接続 | 公開版単体には未搭載。利用側の正規接続・読取契約が必要 |
+| DOTS DIRECT (B) | 指名通信・担当間直通・受領・返信・状態・報告の発信/保存/認可済み取得・継続性の基盤 |
+| AI COMPANY (A、非公開) または既存ハーネス | 配員、工程・進捗・優先順位・品質/採否の判断、一覧、通知、個別介入 |
+| 人間・統括AI | 必要な判断・方針・報告整理。通常の作業を逐一取り次がない |
 
-**すでに通信・状態・承認の接続の土台はあります。** ただし、上の目標を実用として完結するためには、担当発の業務報告、認可済み返信本文取得、実AI接続などの不足部分を整備する必要があります。非公開で実装済みの機能がある場合は公開版の不足と区別し、まだないものは改修し、独立検証後に公開可能な部分を還元する方針です。現時点で将来の実装や公開時期を保証するものではありません。詳しくは[組み込みガイドの接続境界](INTEGRATION.md#aとbの接続境界--management-signals-and-intervention)を参照してください。
+Aの画面や組織制度は必須ではありません。特許調査担当から有料資料の取得承認が求められたら、該当作業だけを保留し、他の仕事は継続する。人間が望めば、障害がなくても任意の担当と直接やり取りできる。通常は全体を眺めて、必要な判断だけ行えることが完成像です。
 
-The goal is to let users intervene without having to supervise every step. A (AI COMPANY) or an adopter's own management harness should receive individual workers' blocker, consultation, approval and progress reports, display the affected work, request only necessary human decisions, and continue independent tasks. Replies and instructions should go back to the relevant worker. Project completion remains subject to its original acceptance conditions. A's UI and organizational policy are optional; B is the reusable communication and state foundation.
+公開対象はDotsの同じ痛点を抱え、コーディングエージェントや既存ハーネスを活用できる経験者・開発者です。Aを売るための導入前提ではなく、個人開発で得た再現可能な技術・設計知見・成功/失敗条件を還元するためにBを分離しています。世界初の通信技術や完成済み一般向け製品を主張しません。
 
-The public reference already implements request/claim/reply persistence and state, scoped ID-event retrieval and pre-dispatch owner-registered approval gates in the local fixture. The synthetic workflow and approval tests demonstrate independent work continuing while another branch is held. General worker-originated in-flight business signals, authorized requester-side canonical reply retrieval and a complete actual-agent adapter are not included. These are integration boundaries and development targets, not claims of finished features. Where possible, validated improvements from the private development will be separated and returned to the public reference without importing A's private UI or environment. Release depends on verification and suitability for publication.
+**English:** With B alone, workers should collaborate without routine parent relay and expose their state and reports. A (the private AI COMPANY) or an adopter's own harness adds project-wide and per-worker visibility, dependency tracking, quality and acceptance policy, notifications and optional direct human intervention even during normal work. It should not have to invent B's signal producer and authorized retrieval contract. The goal is to remove compulsory human supervision, not the freedom to intervene. A's UI and organizational policy are not prerequisites. The audience is experienced Dots users and harness developers with similar problems, not consumers seeking a finished app. The release shares a reproducible component and its limitations, rather than claiming a novel messaging algorithm or competing as a commercial management platform.
+
+## 現在地と残る課題 / Current evidence and remaining work
+
+| 完成要件 | 現行公開版で確認できる範囲 |
+| --- | --- |
+| 指名依頼・受領・返信保存・状態確認 | 公開コアのローカル合成環境 |
+| 外部への状態通知 | 返信保存・配送不明・作業不明のIDイベント |
+| 承認の通知・判定 | 管理側が依頼発行前に登録する承認待ち/承認/拒否、別の承認権限 |
+| 部分保留・独立枝継続 | 外部工程ドライバと承認試験による固定合成例 |
+| 任意の担当間直通・作業中の担当発相談/障害/進捗影響/追加承認 | 汎用の発信・取得契約は公開版未搭載。現行fixtureの送信はowner権限 |
+| 依頼者による認可済み正本返信本文取得・実AI接続 | 公開版単体には未搭載 |
+| 実AIでの反復・継続運用 | 別の非公開環境に限定成功・失敗の報告あり。公開版での再現、連続実務は未証明 |
+
+非公開の実担当間往復、Dots標準の担当間再開、固定の外部ドライバを用いた実AI4工程試験、公開Bの合成試験は異なる証拠です。親の途中追加指示0回や限定1件の本番成功を、公開B単体の任意の担当間会話・継続運用の完成とは扱いません。非公開の既存資産を照合し、足りない部分だけを改修し、独立検証後に公開可能な部分を還元する方針です。Aの固有UI/私用環境を強制せず、公開時期も保証しません。詳細は[組み込みガイド](INTEGRATION.md#aとbの接続境界--management-signals-and-intervention)と以下の検証記録を参照してください。
+
+**何をもって改善とするか：** 通信の成功と成果の品質は別です。同等以上の品質で最終目的を達成できることを条件に、親の取り次ぎ・人間の催促/再指示・手戻り・不要な停止・所要時間・利用可能な資源の消費と、新たな通信/待機/保守負担を比較します。必要な推論や独立検査を削ることは目的ではありません。速度・品質・利用枠や費用の優位性は同条件比較で未証明です。
+
+**English:** The public reference provides request/claim/reply persistence, scoped state and ID events, and pre-dispatch owner-registered approval gates in a local fixture. Fixed synthetic workflows illustrate independent work continuing while dependent work is held. Owner-only dispatch is not a general authenticated worker-originated peer interface. General in-flight worker reports and authorized retrieval, canonical reply-body retrieval, actual-agent adapters and repeated production operation remain incomplete in the public reference. Separate private observations, native collaboration, fixed-driver actual-agent experiments and public synthetic tests must not be conflated. Validated, publishable improvements should be extracted from existing private assets or developed where missing; no release date is promised. Success means attaining the original goal at equal or better quality with less unnecessary human supervision, parent relay, rework and resource use, accounting for additional communication, waiting and maintenance costs. These benefits are not yet established by matched comparisons.
 
 ## 結論：この公開版だけでできること・できないこと
 
