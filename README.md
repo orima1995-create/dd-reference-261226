@@ -103,6 +103,36 @@ Aの画面や組織制度は必須ではありません。特許調査担当か�
 
 **English:** The public reference provides request/claim/reply persistence, scoped state and ID events, and pre-dispatch owner-registered approval gates in a local fixture. Fixed synthetic workflows illustrate independent work continuing while dependent work is held. Owner-only dispatch is not a general authenticated worker-originated peer interface. General in-flight worker reports and authorized retrieval, canonical reply-body retrieval, actual-agent adapters and repeated production operation remain incomplete in the public reference. Separate private observations, native collaboration, fixed-driver actual-agent experiments and public synthetic tests must not be conflated. Validated, publishable improvements should be extracted from existing private assets or developed where missing; no release date is promised. Success means attaining the original goal at equal or better quality with less unnecessary human supervision, parent relay, rework and resource use, accounting for additional communication, waiting and maintenance costs. These benefits are not yet established by matched comparisons.
 
+### 開発そのものに現れた検査・修正の循環 / A review-and-revision loop in the development itself
+
+担当者を分ける価値は、仕事を並行できることだけではありません。実装担当の成功報告を別の検証担当がそのまま採用せず、反例を見つけて差し戻し、修正版を再検証することにもあります。
+
+2026-12-27の非公開開発では、B単体の担当間通信・報告・正式返信取得の候補に対して、次の循環が記録されました。
+
+```mermaid
+flowchart TD
+    A["実装 v1 / Implement<br/>作者試験 53/53"]
+    B["独立検査 / Review<br/>合格報告だけでは採用しない<br/>反例を発見し差し戻し"]
+    C["修正 v2 / Revise<br/>6反例に対処"]
+    D["再検証 / Retest<br/>独立試験 36/36"]
+    E["追加改修 v3 / Refine<br/>独立試験 75/75・別途2反例"]
+    F["修正 v4 / Revise<br/>重点独立受入 9/9"]
+    G["採否 / Acceptance<br/>全回帰・実接続は未確認"]
+    A --> B --> C --> D --> E --> F --> G
+    G -. "未解決なら検査へ / if unresolved" .-> B
+```
+
+| 段階 / Stage | 記録された結果 / Recorded result |
+| --- | --- |
+| v1 | 作者の合成試験53/53。別担当が反例を発見し採用保留。 / Author's synthetic tests: 53/53; reviewer counterexamples prevent acceptance. |
+| v2 | 6反例を再現・修正、独立試験36/36。残る境界を追加検討。 / Six counterexamples addressed; 36/36 independent checks. |
+| v3 | 固有試験75/75を独立確認。ただし別途2反例を発見。 / 75/75 independent checks; two further counterexamples found. |
+| v4 | 反例への修正と通常経路を含む重点独立受入9/9。全試験の独立再実行・実接続の受入は未確認。 / 9/9 focused independent checks; full independent regression and live acceptance not established. |
+
+**重要なのは試験数の増加ではなく、合格後も別の担当が疑い、問題を戻し、修正と再検証を続けたことです。** これは目指す仕事の進め方の具体例です。版ごとに試験集合が異なり、合計や成功率の比較はできません。非公開の隔離開発に関する運営者報告であり、公開版の再現試験に含まれず、原記録・候補コードは未公開です。この循環が公開Bによる担当間直接通信だけで成立したこと、親や人間の追加介在がゼロだったこと、実務品質・速度・利用枠の改善は証明していません。
+
+The significance is the observed review/revision process, not the number of passing tests: an implementation agent's passing result did not end the work, and a separate review role returned counterexamples for correction and retesting. These are operator-reported observations of private isolated development, not independently reproducible public evidence that B itself enabled autonomous collaboration. Test sets differ by version; the counts must not be added or treated as comparable success rates. The diagram records the reported stages and a conditional review loop, not an assertion of final acceptance, zero supervisor/human intervention, live deployment, or measured efficiency gains.
+
 ## 結論：この公開版だけでできること・できないこと
 
 **使い捨てローカルDBで、依頼→ID通知→担当受領→返信保存→保存状態を確認する通信契約を再現できます。** 旧参照14ファイルの整合、旧コア26/26、任意期限分離stage12/12の合成試験は合格。実Dotsを接続する完成アプリではありません。現行公開APIは返信を正本へ保存しますが、依頼側がその返信本文を正式認可で取得するAPIは未搭載です。利用するハーネスが、正規の担当接続に加えて正本返信本文の認可済み読取契約を供給し、取得・相関・品質確認後に次工程へ進める必要があります。実本番の限定1件は別の認可済み統合で成功後STOP/HOLD、継続接続は未完成です。
