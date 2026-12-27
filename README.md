@@ -306,6 +306,12 @@ The later private harness update was deployed with its existing authorized web i
 
 日本語：12月27日01:13、既存のWeb画面から独自B経由で実担当1件を正規受領・正式保存し、owner送信→表示26.676秒、ACK0.168秒。B整数秒記録では配達と受領が同一秒、正式返信保存は+25秒、担当自身の受領→返信完了24.057秒。既存データと未返信を保全し、STOP・期限付きアクセス削除を確認しました。通常の親仲介対照も同じ資料質問に正答（本人初回時計16:13:19 UTC→回答16:13:25 UTC、約6秒）しましたが開始差約10.657秒、親正式保存は非同期で同じ終了境界ではないため高速化は未証明です。本番の明示認可1件は成功、その後BをSTOPしHOLD。成功履歴を保持し、継続稼働や本番全面接続は未証明です。公開ソースだけで実際の接続が完結するわけではありません。
 
+## Logical seat continuity / 論理担当の継続
+
+**論理席IDと実担当本人性は別です。** 席ID・人数・役割は利用側の設定で、6席や特定の役割、単一SQLiteファイルはBの必須条件ではありません。公開合成fixtureは比較可能な2者の例を用い、同一論理席の正式記録と現在登録の明示更新を検証します。受付先や保存元が変わる場合の履歴継続、本人確認・正式交代、任意人数の実登録は正規adapterで別途検証が必要です。
+
+A logical seat ID does not establish the identity of an actual agent. Seat names, roster size, role labels and physical storage are harness choices, not a fixed six-seat requirement. The published local fixture evaluates a bounded pair, persisted records and explicit current-scope renewal. Continuity across actual endpoints or storage providers, real participant identity and authorized replacement require separate adapter acceptance; a reused ID alone is not proof.
+
 ## Scope
 Bounded isolated actual-agent and single-request production observations are separate from these reproducible synthetic tests. This reference does not prove cold wake, fixed-person identity, full or repeated production integration, long-running operation, physical termination or actual token/quota reduction.
 
