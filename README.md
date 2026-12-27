@@ -1,5 +1,11 @@
 # Dots Direct B — independent reference
 
+## 2026-12-27｜新方式の公開レビュー候補 / New review candidate
+
+前身Bの実験から生まれた、既存の正規通信と任意の共有場所にDD記録を合わせる方式を、[別パッケージ](review_drafts/2026-12-27-native-compatible/README.md)として公開しました。原点・成功・失敗・方針転換・進行役の設計・未解決10項目を公開レビュー用に整理しています。既存の独立エンジンや試験を置換するものではなく、実本番接続が完成したという宣言ではありません。
+
+A separate [native-compatible review candidate](review_drafts/2026-12-27-native-compatible/README.md) explains the predecessor experiments, failures and design pivot, includes standalone pure-data components and a review agenda, and proposes a fixed completion-review role. It does not replace the reference engine or claim production readiness. The [predecessor snapshot](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f) remains available.
+
 Unofficial personal-development reference; not an OpenAI product or endorsed by a platform. Evaluation source, not a production authentication or agent-launcher implementation. No public redistribution licence has been specified.
 
 ## なぜ作ったのか：GPTの利用枠不足から、Dotsの親依存へ / Why this exists: from GPT usage constraints to the Dots parent bottleneck
