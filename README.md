@@ -244,6 +244,10 @@ The additional stage was accepted for synthetic evaluation: 12/12 tests independ
 
 For practical failure diagnosis and GPT-assisted integration, see [Troubleshooting / 組み込みでつまずいたら](TROUBLESHOOTING.md).
 
+画面が開くこととB通信が動くことは別です。送信・停止が無効、表示が古い、返信が見えないときは、[利用者向けの状態切り分け](TROUBLESHOOTING.md#6-user-facing-check--利用者が確認すること)を確認してください。表示される状態は各ハーネスの実装に依存します。
+
+A reachable screen does not establish live B communication. If actions are disabled, the display is stale or a reply is missing, see [user-facing checks](TROUBLESHOOTING.md#6-user-facing-check--利用者が確認すること). Available indicators depend on your harness.
+
 ## Observed actual-agent experiments (reported evidence, not reproduced by the public tests)
 
 The following are anonymized operator-reported observations from 2026-12-26 to 2026-12-27; raw operational logs and independent third-party real-agent reproductions have not been published. The public `reproduce.py` runs **synthetic** tests; it cannot independently reproduce these actual ChatGPT Dots agent experiments. Actual Dots integration and the operator's authorization remain separate prerequisites. No platform identity or cold-wake guarantee is implied.
