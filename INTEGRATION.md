@@ -1,4 +1,6 @@
-# How to use B with an existing agent harness / 既存ハーネスへの組み込み方
+# How to use Original SD (B) with an existing agent harness / 旧SD・既存ハーネスへの組み込み方
+
+旧SD（Original SD、従来のDots Direct B）の組み込みガイドです。Bは旧SDの既存設計識別子として維持します。[新SD（通常互換方式）](review_drafts/2026-12-27-native-compatible/README.md)とは実証範囲を区別します。
 
 ## 結論：通信部品の導入可否を先に確認
 
