@@ -1,0 +1,13 @@
+{
+  "name": "new-sd-review-candidate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "New SD pure-data review package; no live transport",
+  "scripts": {
+    "test": "node record.test.mjs && node evidence-review.test.mjs && node bridge.test.mjs && node harness.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -8,6 +8,30 @@
 
 **評価対象は完成製品ではありません。** Dotsユーザーが、既存の担当間通信を利用して仕事を引き継ぎ、人間や親AIが逐一伝言・催促しなくても最終成果を得られるようにする個人研究です。OpenAIの公式製品ではありません。利用制限やアクセス制御の回避を目的としません。
 
+## 2026-12-28｜実務反映と汎用ハーネス入口 / Practical reflection and generic entry
+
+**Aは管理・観測するハーネス、Bは通信・記録の境界。SDは、親への伝言集中を減らし、仕事と知識を継続させる思想です。** 新SDは既存の正規通信を活かすため、特定のA、GitHub、人数、役割を必須にしません。
+
+```text
+authorized native agent communication + chosen storage
+                  ↓ existing records / provenance
+          New SD pure-data components
+                  ↓ display-only JSON / Markdown
+       any compatible host (A is one example)
+```
+
+- [汎用ハーネス接合ガイド / Harness quick start](HARNESS.md): executable JSON data entry (JavaScript API and stdin/stdout CLI), synthetic example and acceptance ladder.
+- [最新実証 / Evidence update](EVIDENCE.md): 8/8 practical PC readbacks, one post-to-PC observation of 47.12 s; owner-confirmed zero AI invocation for that reflection, runtime logs not independently reobtained. This is not an agent response-time benchmark.
+- [実行例 / Example](examples/render.json): no external service or credentials required.
+- [Package manifest](package.json): local tests, no dependencies, private npm package. No production or redistribution claim.
+
+```sh
+node harness-cli.mjs < examples/render.json
+npm test
+```
+
+The new generic entry only renders/reads data using the existing bridge. It does not provide agent launch, send/receive, authentication, storage connectors, polling, approval or live execution. User-to-worker-to-host round-trip acceptance is still open. The original modules, protocol marker, historical evidence and paths remain unchanged. The latest pure-adapter V8 check passed 24/24 synthetic tests; native CLI execution and independent review are not claimed.
+
 ## 前身 / Predecessor
 
 [従来B・固定版（46e94595）](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f) は通信・受領・正式返信記録・履歴・障害時の保留を切り出した独立参照実装です。既存コードや再現試験を置換しません。以前の実AI限定観測は、従来READMEの記述と再現可能な合成試験を分けて評価してください。
@@ -50,7 +74,7 @@
 |ユーザーの任意介入|依頼・回答・承認待ち等の信号を利用側が取得できること。操作や正式な認可はハーネス側。実一連試験未達。|
 |最終成果までの進行|固定1役[ソクラテス×マジカル](ROLE.md)を設計候補として同梱。実務効果未検証。他の配員や役割は利用側が選ぶ。|
 
-既存のBコアと保存先（GitHub、ローカル等）を独立に扱う。ここに自動投稿、取得、起床、自動承認、接続アダプタ、実行機構は付属していない。
+既存のBコアと保存先（GitHub、ローカル等）を独立に扱う。ここに自動投稿、取得、起床、自動承認、実通信接続アダプタ、実行機構は付属していない。今回追加の汎用入口は純データの入出力に限る。
 
 ## 同梱したもの / Included
 

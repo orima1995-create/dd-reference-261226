@@ -9,6 +9,14 @@
 | 旧SD / Original SD | 独自の通信・受領・返信保存・状態の独立参照 | このREADME、[組み込みガイド](INTEGRATION.md) |
 | 新SD / New SD | 正規の通常担当間通信＋任意共有記録、信号・進行監査 | [新SD公開レビュー候補](review_drafts/2026-12-27-native-compatible/README.md) |
 
+## 2026-12-28｜新SDの汎用入口 / New SD generic harness entrance
+
+既存ハーネス向けの純データJSON入口、最小導入例、最新の実務反映観測を追加しました。Aや特定の保存先を必須とせず、既存の認可済み通信を利用する構成です。実通信・認証・起床・正式承認の機能は同梱しません。
+
+[New SD README](review_drafts/2026-12-27-native-compatible/README.md) · [Harness integration](review_drafts/2026-12-27-native-compatible/HARNESS.md) · [Evidence update](review_drafts/2026-12-27-native-compatible/EVIDENCE.md)
+
+The existing Original SD engine and historical evidence are unchanged. New SD remains a review candidate.
+
 ## 2026-12-27｜新SDの公開レビュー候補 / New SD review candidate
 
 前身Bの実験から生まれた、既存の正規通信と任意の共有場所にSD記録を合わせる方式を、[新SDの別パッケージ](review_drafts/2026-12-27-native-compatible/README.md)として公開しました。原点・成功・失敗・方針転換・進行役の設計・未解決10項目を公開レビュー用に整理しています。既存の独立エンジンや試験を置換するものではなく、実本番接続が完成したという宣言ではありません。

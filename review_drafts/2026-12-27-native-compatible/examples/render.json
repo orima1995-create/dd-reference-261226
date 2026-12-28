@@ -1,0 +1,22 @@
+{
+  "schema": "new-sd-harness/1",
+  "op": "render",
+  "envelope": {
+    "event_id": "demo-event-1",
+    "case_id": "demo-case-1",
+    "kind": "message",
+    "state": "normal",
+    "title": "Research example / 調査例",
+    "blocks": [
+      {
+        "type": "text",
+        "text": "Three synthetic references were reviewed."
+      },
+      {
+        "type": "kv",
+        "key": "result",
+        "value": "candidate only"
+      }
+    ]
+  }
+}
