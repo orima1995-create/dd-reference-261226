@@ -12,24 +12,32 @@
 | 役割 | 責務 | やらないこと |
 |---|---|---|
 | A（管理画面・窓） | 宛先付き依頼の確定、状態表示、返信表示、承認操作 | 担当の実行そのもの |
-| ハーネス（B側） | 担当同士の直接連携、実務、成果の報告 | Aの表示・承認の代行 |
-| adapter | Aと配送チャネルの間を運ぶ。配送・受領・返信を台帳へ記録 | 本人到達・既読・本人受領の主張 |
+| 親AI（新SDに繋がったAI） | pullで依頼を受け、自分のサブエージェントへ配る。受領・返信を戻す | 他ハーネスの担当への代替配送 |
+| サブエージェント（担当） | 親から受けた実務、成果の報告 | Aの表示・承認の代行 |
+| adapter | 親AI側でAと親の間を運ぶ。配送・受領・返信を台帳へ記録 | 本人到達・既読・本人受領の主張 |
 | 人（owner） | 介入・承認・障害対応の最終判断 | 通常運転の伝言・中継 |
 
-通常の定型取得・反映ではプログラムが回り、その管理処理でAIや人が起きるのは承認・障害・介入の時だけ、
+**経路は 新SD(A窓) → 親AI → サブエージェント で固定する。**
+親AIは新SDに繋がったAIに依存する（Dotsが繋がればDots統括が親、
+Museが繋がればそのClaudeが親）。繋がっていない第三のAIが、
+他ハーネスの担当宛て依頼をメール等で代替配送してはいけない。
+親でない側は依頼をqueuedのまま残し、seen・配送済みの印も付けない。
+この経路固定は親を持つA接合のプロファイルに限る。既に認可された担当間の直接通信や表示専用利用を親経由に置換するものではない。A自体は任意の利用側ハーネスで代替可能。
+
+定型取得・反映の管理処理ではプログラムが回り、その管理のためにAIや人が起きるのは承認・障害・介入の時だけ、
 という形を目標にする。取得・差分判定・反映のような定型処理にAIを毎回
 起こさない。
 
 ## 口（エンドポイントの形）
 
-パス名は一例。意味が同じなら変えてよい。
+パス名は一例。意味が同じなら変えてよい。以下は意味契約であり、同梱JSのHTTPサーバーではない。別ディレクトリの任意Python参考実装もホストの認可済みルーティングが必要。参考のserver.py単体は別のローカル低層APIであり、以下の全経路を公開するものではない。
 
 | 口 | 意味 | 認証 |
 |---|---|---|
 | `POST /api/a-requests` | 宛先付き依頼を確定し、通知待ち（queued）にする | owner経路のみ |
 | `GET /api/a-requests` | 依頼一覧・状態・返信の表示用取得 | owner経路のみ |
-| `POST /api/a-requests/pull` | adapterが通知待ちを引く | adapter用トークン |
-| `POST /api/a-requests/report` | adapterが配送・失敗・受領・返信を記録する | adapter用トークン |
+| `POST /api/a-requests/pull` | adapterが通知待ちを引く | 親に限定された認可（署名または専用トークン等） |
+| `POST /api/a-requests/report` | adapterが配送・失敗・受領・返信を記録する | 親に限定された認可（署名または専用トークン等） |
 | `POST /api/a-requests/approval-request` | 返信後に承認を求める | owner経路のみ |
 | `POST /api/a-requests/decide` | 承認／却下 | owner経路のみ（本人確認＋CSRF等） |
 
@@ -39,9 +47,13 @@
 
 ## 依頼の形
 
+以下は確定後の概念レコードであり、createの入力JSONの厳密なスキーマではない。各実装の受入・出力を確認すること。
+
 ```json
 {
   "request_id": "req-...",
+  "case_id": "case-...",
+  "link_key": "case-...:seat-1:req-...",
   "recipient_id": "seat-1",
   "title": "...",
   "body": "...",
@@ -55,6 +67,23 @@
 - 宛先はallowlistで固定する。未知の宛先は送信せず保留し、人へ確認する。
 - 本文はSHA-256で束縛する。同じ `request_id` でも本文SHAが変われば別物として扱う。
 - 冪等keyで二重確定・二重配送を防ぐ。重複通知は抑制し、失敗時だけ再通知を許す。
+- `case_id` は案件の識別子。既存DM案件へ続ける場合は作成時に同じ
+  `case_id` を渡し、省略時は新規発行する。list/pullの全要素に
+  `case_id` と `link_key` (= `case_id:recipient_id:request_id`) を含め、
+  案件と担当を一意に紐付ける。題名・本文の一致で推測しない。
+  case_id未記録の既存台帳は再送せず `case-legacy-<接尾>` を決定的に導出する。
+  reportに `case_id` を付け、案件取り違えは拒否する。
+- 親AIの認可は公開鍵登録を推奨する。参考実装では親が自ホストで鍵ペアを生成し
+  (`parent_enroll.py keygen`)、公開鍵登録JSONとfingerprintだけを送る。
+  公開鍵は秘密ではないのでチャット・リポジトリへ貼ってよい。所有者は
+  fingerprintを目視確認してから登録し (`register
+  --expect-fingerprint ...`)、以後pull/reportはRSA署名
+  (`X-Parent-Key-Id/Timestamp/Nonce/Signature`、時刻窓300秒、nonce
+  再利用拒否) で認可され、登録recipients宛だけに限られる。秘密鍵は
+  親ホストから出ず、共有秘密の受け渡し自体が無くなる。失効は
+  `revoke --key-id ...`。共有トークン (`a_parent_token.txt`) は
+  予備経路として残るが、値の受け渡しが漏洩経路になる。表示反映用
+  トークンを親へ渡さない。
 
 ## 状態と順序
 
@@ -74,10 +103,10 @@
 
 ここが一番大事で、実装で担保する。
 
-- `queued` は永続化済み通知待ちまで。adapterによる取得・受理、本人到達・既読とは別。
+- `queued` は台帳・outboxに通知待ちが記録された段階まで。adapterによる取得・受理、本人到達・既読とは別。
 - 配送・受領・返信はadapter記録まで。本人性が検証できていない間は
   「本人受領」と言わない。自己申告の真偽値（文字列 `"false"` 等）で
-  格上げしない。本人検証フラグは正規の認証済み観測から導かれた厳密な真の場合だけ有効にする。
+  格上げしない。本人検証フラグは厳密に真の場合だけ有効にする。
 - 回答（自己申告）は「回答記録」まで。正式承認は、本人認証を持つ上位経路で、
   指定承認者の一致、scope束縛（依頼・宛先・題名・本文・期限・理由・選択肢・
   承認者のSHA）、期限内、が全部揃った場合だけ成立する。
@@ -86,17 +115,19 @@
 
 ## adapterの責務
 
-1. pullで通知待ちを引き、重複（既知の `request_id:body_sha256`）を除く。
-2. 宛先ごとの実チャネル（メール、チャット、台帳など）へ配送する。
-   チャネルの制約（既存スレッド返信のみ、添付禁止など）は宛先ごとに明記する。
+1. 親AI側adapterがpullで通知待ちを引き、重複（既知の `request_id:body_sha256`）を除く。
+2. 親AIが宛先サブエージェントへ配る。親でないAIは配送しない。
+   親本人宛ての既存チャネル（例: 既存スレッド返信のみ）を使う場合も、
+   それはA→親AIの配送であり、サブへの配布は親が行う。
 3. 結果をreportで台帳へ戻す。成功・失敗・受領・返信を区別する。
-4. 到達不可・失敗時は既存の通常運転を壊さず、静かに保留し、正規の再試行条件を満たす場合のみ再試行できる形にする。
+4. 到達不可・失敗時は既存の通常運転を壊さず、静かに保留して再試行できる形にする。
    失敗の連発で人を起こし続けない（抑制・backoff）。
 5. 承認・障害・期限など人の判断が要る時だけ、人へ連絡する。
 
 ## 接合の合格条件（受け取り側AIへの検収）
 
 - [ ] Aから宛先付き依頼を1件確定でき、queuedとして表示される
+- [ ] list/pullに `case_id` / `link_key` が入り、既存DMの案件・担当と一意に紐付く
 - [ ] adapterがpullし、実チャネルへ配送し、deliveredを記録できる
 - [ ] 担当の受領・返信がAに表示され、原文SHAと照合できる
 - [ ] 宛先不一致・工程飛ばし・期限切れが拒否される
@@ -114,19 +145,7 @@ This is the A-side interface contract for attaching any generic agent harness
 to a management window (A). Fix only the roles, states, hash bindings, and
 claim limits; choose your own language, delivery channel, and auth.
 Hand this document plus the package to your AI and ask it to wire the
-connection. `queued` means durably pending, not adapter acceptance or delivery to a person;
+connection. `queued` means a recorded pending notification, not adapter acceptance or delivery to a person;
 a self-reported answer is not a formal approval. Formal approval requires
 verified identity, the designated approver, a scope hash binding, and an
 unexpired request — all together.
-
-## 共通の受入境界 / Portable contract clarifications
-
-This is a semantic connection contract, not an installed HTTP server or a required transport. The endpoint names are illustrative. A is one possible host; a different UI or CLI can implement equivalent operations. The source package does not require A, GitHub, a fixed number of agents, or any named role.
-
-- `queued` is a durable pending record, not proof an adapter has fetched it; adapter acceptance, delivery, explicit receipt, original reply and display are distinct observations. An unknown observation remains unknown. `requires_approval=false` does not require the optional approval branch.
-- Bind case/owner scope, recipient, request ID, immutable revision, title, body and expiry at the host's authorized boundary. A content hash checks integrity, not identity or permission. A trusted verification result must originate from the host's authenticated evidence, not a client boolean, display payload or shared-account name.
-- Duplicate same-ID/same-content input is not new work; a changed body, scope or revision under the same ID is a conflict, not a retry. Durable idempotency is the host's responsibility; unknown delivery is not permission to resend. Respect expiry, cancellation, platform access restrictions and the host's documented retry policy.
-- Formal approval is a separate, explicitly authorized action. A reply, acknowledgement or display never grants it. The public data functions do not implement the live endpoints, identity validation, persistent queue, scheduling or actual dispatch.
-- Where the host does not already have an authorized communication route or cannot substantiate identity, leave that capability unavailable. Do not invent a platform interface or bypass access restrictions. Read-only reflection can remain useful independently.
-
-この仕様と同梱部品で接合開発を開始できる。個別環境への実配線・認可・実案件往復は利用側の検収で確かめる。

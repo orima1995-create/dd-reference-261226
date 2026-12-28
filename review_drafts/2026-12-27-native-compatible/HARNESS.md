@@ -4,7 +4,7 @@
 
 ## 接合口の仕様 / Host connection contract
 
-Start with [START.md](START.md). [A_INTERFACE.md](A_INTERFACE.md) is bundled in this directory and describes the semantic request, report and optional approval boundary; it is not an installed server. JavaScript hosts may import all pure-data functions from [index.mjs](index.mjs), including `toDisplayEvent(record)` and `compareRecords(previous,next)`. Request records contain exactly request_id, case_id, sender, recipient, version, body, recorded_at and source_ref (strings). The transform outputs a planned, unverified display envelope. Comparison is pairwise only, not a durable delivery or deduplication service. The existing generic CLI continues to support render/read only.
+Start with [START.md](START.md). If bidirectional request/report processing is needed, the separate [optional Python reference](https://github.com/orima1995-create/dd-reference-261226/tree/aea8b697c941e51cd6d4a15b2d03d6feea9c6936/optional_stages/a_interface) may help; it is not included in this pure-data folder or an installed server. [A_INTERFACE.md](A_INTERFACE.md) is bundled in this directory and describes the semantic request, report and optional approval boundary; it is not an installed server. JavaScript hosts may import all pure-data functions from [index.mjs](index.mjs), including `toDisplayEvent(record)` and `compareRecords(previous,next)`. Request records contain exactly request_id, case_id, sender, recipient, version, body, recorded_at and source_ref (strings). The transform outputs a planned, unverified display envelope. Comparison is pairwise only, not a durable delivery or deduplication service. The existing generic CLI continues to support render/read only.
 
 ## 最短の導入 / Quick start
 

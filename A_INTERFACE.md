@@ -15,28 +15,29 @@
 | 親AI（新SDに繋がったAI） | pullで依頼を受け、自分のサブエージェントへ配る。受領・返信を戻す | 他ハーネスの担当への代替配送 |
 | サブエージェント（担当） | 親から受けた実務、成果の報告 | Aの表示・承認の代行 |
 | adapter | 親AI側でAと親の間を運ぶ。配送・受領・返信を台帳へ記録 | 本人到達・既読・本人受領の主張 |
+| 人（owner） | 介入・承認・障害対応の最終判断 | 通常運転の伝言・中継 |
 
 **経路は 新SD(A窓) → 親AI → サブエージェント で固定する。**
 親AIは新SDに繋がったAIに依存する（Dotsが繋がればDots統括が親、
 Museが繋がればそのClaudeが親）。繋がっていない第三のAIが、
 他ハーネスの担当宛て依頼をメール等で代替配送してはいけない。
 親でない側は依頼をqueuedのまま残し、seen・配送済みの印も付けない。
-| 人（owner） | 介入・承認・障害対応の最終判断 | 通常運転の伝言・中継 |
+この経路固定は親を持つA接合のプロファイルに限る。既に認可された担当間の直接通信や表示専用利用を親経由に置換するものではない。A自体は任意の利用側ハーネスで代替可能。
 
-通常運転ではプログラムが回り、AIや人が起きるのは承認・障害・介入の時だけ、
+定型取得・反映の管理処理ではプログラムが回り、その管理のためにAIや人が起きるのは承認・障害・介入の時だけ、
 という形を目標にする。取得・差分判定・反映のような定型処理にAIを毎回
 起こさない。
 
 ## 口（エンドポイントの形）
 
-パス名は一例。意味が同じなら変えてよい。
+パス名は一例。意味が同じなら変えてよい。以下は意味契約であり、同梱JSのHTTPサーバーではない。別ディレクトリの任意Python参考実装もホストの認可済みルーティングが必要。参考のserver.py単体は別のローカル低層APIであり、以下の全経路を公開するものではない。
 
 | 口 | 意味 | 認証 |
 |---|---|---|
 | `POST /api/a-requests` | 宛先付き依頼を確定し、通知待ち（queued）にする | owner経路のみ |
 | `GET /api/a-requests` | 依頼一覧・状態・返信の表示用取得 | owner経路のみ |
-| `POST /api/a-requests/pull` | adapterが通知待ちを引く | adapter用トークン |
-| `POST /api/a-requests/report` | adapterが配送・失敗・受領・返信を記録する | adapter用トークン |
+| `POST /api/a-requests/pull` | adapterが通知待ちを引く | 親に限定された認可（署名または専用トークン等） |
+| `POST /api/a-requests/report` | adapterが配送・失敗・受領・返信を記録する | 親に限定された認可（署名または専用トークン等） |
 | `POST /api/a-requests/approval-request` | 返信後に承認を求める | owner経路のみ |
 | `POST /api/a-requests/decide` | 承認／却下 | owner経路のみ（本人確認＋CSRF等） |
 
@@ -45,6 +46,8 @@ Museが繋がればそのClaudeが親）。繋がっていない第三のAIが�
 明記し、承認や受領と混同しない。
 
 ## 依頼の形
+
+以下は確定後の概念レコードであり、createの入力JSONの厳密なスキーマではない。各実装の受入・出力を確認すること。
 
 ```json
 {
@@ -70,7 +73,7 @@ Museが繋がればそのClaudeが親）。繋がっていない第三のAIが�
   案件と担当を一意に紐付ける。題名・本文の一致で推測しない。
   case_id未記録の既存台帳は再送せず `case-legacy-<接尾>` を決定的に導出する。
   reportに `case_id` を付け、案件取り違えは拒否する。
-- 親AIの認可は公開鍵登録を推奨する。親が自ホストで鍵ペアを生成し
+- 親AIの認可は公開鍵登録を推奨する。参考実装では親が自ホストで鍵ペアを生成し
   (`parent_enroll.py keygen`)、公開鍵登録JSONとfingerprintだけを送る。
   公開鍵は秘密ではないのでチャット・リポジトリへ貼ってよい。所有者は
   fingerprintを目視確認してから登録し (`register
@@ -100,7 +103,7 @@ Museが繋がればそのClaudeが親）。繋がっていない第三のAIが�
 
 ここが一番大事で、実装で担保する。
 
-- `queued` はadapter受理まで。本人到達・既読ではない。
+- `queued` は台帳・outboxに通知待ちが記録された段階まで。adapterによる取得・受理、本人到達・既読とは別。
 - 配送・受領・返信はadapter記録まで。本人性が検証できていない間は
   「本人受領」と言わない。自己申告の真偽値（文字列 `"false"` 等）で
   格上げしない。本人検証フラグは厳密に真の場合だけ有効にする。
@@ -142,7 +145,7 @@ This is the A-side interface contract for attaching any generic agent harness
 to a management window (A). Fix only the roles, states, hash bindings, and
 claim limits; choose your own language, delivery channel, and auth.
 Hand this document plus the package to your AI and ask it to wire the
-connection. `queued` means adapter-accepted, not delivered to a person;
+connection. `queued` means a recorded pending notification, not adapter acceptance or delivery to a person;
 a self-reported answer is not a formal approval. Formal approval requires
 verified identity, the designated approver, a scope hash binding, and an
 unexpired request — all together.
