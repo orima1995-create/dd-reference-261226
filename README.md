@@ -1,8 +1,17 @@
-# Dots Direct B — independent reference
+# Subagent Direct (SD) — 旧SD / Original independent reference
 
-## 2026-12-27｜新方式の公開レビュー候補 / New review candidate
+> **名称変更 / Project rename (2026-12-28):** サブエージェント・ダイレクト（Subagent Direct、SD）へ名称を変更しました。従来の独自通信エンジン「Dots Direct B / DD」を **旧SD（B）**、既存の正規通信を利用する通常互換方式「B′」を **新SD（B′）** と呼びます。両者の目的は同じですが、通信方式・実装・実証範囲は別です。履歴、固定コミット、リポジトリURL、コード内の既存識別子は互換性と検証のため保持します。名称変更は実接続・機能追加・完成認定ではありません。
+>
+> The project is now named **Subagent Direct (SD)**. The original independent transport is **Original SD (旧SD, B)**; the native-compatible approach is **New SD (新SD, B′)**. Historical names, identifiers and fixed version links remain for provenance. This is a naming change, not a new implementation or production-readiness claim.
 
-前身Bの実験から生まれた、既存の正規通信と任意の共有場所にDD記録を合わせる方式を、[別パッケージ](review_drafts/2026-12-27-native-compatible/README.md)として公開しました。原点・成功・失敗・方針転換・進行役の設計・未解決10項目を公開レビュー用に整理しています。既存の独立エンジンや試験を置換するものではなく、実本番接続が完成したという宣言ではありません。
+| 方式 | 役割 | 入口 |
+| --- | --- | --- |
+| 旧SD / Original SD | 独自の通信・受領・返信保存・状態の独立参照 | このREADME、[組み込みガイド](INTEGRATION.md) |
+| 新SD / New SD | 正規の通常担当間通信＋任意共有記録、信号・進行監査 | [新SD公開レビュー候補](review_drafts/2026-12-27-native-compatible/README.md) |
+
+## 2026-12-27｜新SDの公開レビュー候補 / New SD review candidate
+
+前身Bの実験から生まれた、既存の正規通信と任意の共有場所にSD記録を合わせる方式を、[新SDの別パッケージ](review_drafts/2026-12-27-native-compatible/README.md)として公開しました。原点・成功・失敗・方針転換・進行役の設計・未解決10項目を公開レビュー用に整理しています。既存の独立エンジンや試験を置換するものではなく、実本番接続が完成したという宣言ではありません。
 
 A separate [native-compatible review candidate](review_drafts/2026-12-27-native-compatible/README.md) explains the predecessor experiments, failures and design pivot, includes standalone pure-data components and a review agenda, and proposes a fixed completion-review role. It does not replace the reference engine or claim production readiness. The [predecessor snapshot](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f) remains available.
 
@@ -10,7 +19,7 @@ Unofficial personal-development reference; not an OpenAI product or endorsed by 
 
 ## なぜ作ったのか：GPTの利用枠不足から、Dotsの親依存へ / Why this exists: from GPT usage constraints to the Dots parent bottleneck
 
-**GPTを使い続けたい。しかし利用枠が足りない。Dotsを使えば仕事は続けられると思ったが、今度は親Dotが品質と継続性の障害になった。DOTS DIRECTは、この具体的な利用上の痛点を解消するための個人開発です。**
+**GPTを使い続けたい。しかし利用枠が足りない。Dotsを使えば仕事は続けられると思ったが、今度は親Dotが品質と継続性の障害になった。SUBAGENT DIRECTは、この具体的な利用上の痛点を解消するための個人開発です。**
 
 時計の研究、資料調査、記事制作、内製開発にChatGPTを使ってきた開発者は、チャットとWorkの統合以降、調査・実行・検証を重ねると短時間で利用枠が尽きることに困っていました。そこで既存の契約・利用可能な資源の範囲で仕事を続けるため、複数の担当AIに委任できるDotsを活用しました。しかし実務では次の問題が生じました。
 
@@ -26,7 +35,7 @@ Unofficial personal-development reference; not an OpenAI product or endorsed by 
 
 これは開発者の利用経験と設計動機です。内部のトークン配分、サービス間の利用枠の共用・独立、モデルの性能差を公式仕様や同条件実測として断定しません。利用制限の回避は目的ではありません。
 
-**English:** ChatGPT was the developer's main tool for research, writing and software development. In the developer's experience, available usage capacity began to run out quickly following the integration of chat and Work. Dots offered delegated work within existing resources, but dependence on the parent Dot introduced a different problem: degraded practical quality, reinterpreted instructions, missing evidence, premature completion and waits for further instructions. The user repeatedly had to relay, correct and restart work. DOTS DIRECT is a painkiller for this specific GPT/Dots workflow, not an attempt to replace Dots or invent another general-purpose framework. Existing tools are welcome if they solve the same authorized Dots access, quality, continuity and resource constraints. These are user-reported experiences, not independently measured quota accounting or model-quality comparisons, and not an attempt to bypass limits.
+**English:** ChatGPT was the developer's main tool for research, writing and software development. In the developer's experience, available usage capacity began to run out quickly following the integration of chat and Work. Dots offered delegated work within existing resources, but dependence on the parent Dot introduced a different problem: degraded practical quality, reinterpreted instructions, missing evidence, premature completion and waits for further instructions. The user repeatedly had to relay, correct and restart work. SUBAGENT DIRECT is a painkiller for this specific GPT/Dots workflow, not an attempt to replace Dots or invent another general-purpose framework. Existing tools are welcome if they solve the same authorized Dots access, quality, continuity and resource constraints. These are user-reported experiences, not independently measured quota accounting or model-quality comparisons, and not an attempt to bypass limits.
 
 ## B単品で何を変えるのか / Direct collaboration before adding a management UI
 
@@ -81,7 +90,7 @@ Aが未接続でも許可内の仕事を続け、報告をB側で記録し、後
 
 | 区分 | 責務 |
 | --- | --- |
-| DOTS DIRECT (B) | 指名通信・担当間直通・受領・返信・状態・報告の発信/保存/認可済み取得・継続性の基盤 |
+| 旧SD / Original SD (B) | 指名通信・担当間直通・受領・返信・状態・報告の発信/保存/認可済み取得・継続性の基盤 |
 | AI COMPANY (A、非公開) または既存ハーネス | 配員、工程・進捗・優先順位・品質/採否の判断、一覧、通知、個別介入 |
 | 人間・統括AI | 必要な判断・方針・報告整理。通常の作業を逐一取り次がない |
 
@@ -191,7 +200,7 @@ The repository itself is an evaluation reference; **public source availability i
 | --- | --- | --- |
 | Parent relay / 親経由 | Worker A → parent Dot → Worker B | The parent carries the message. |
 | Native direct / Dots標準の担当間直接連絡 | Worker A → Worker B, using the available in-session collaboration mechanism | In observed active-agent tests, the parent need not relay the result; this is **not** the B engine. |
-| Dots Direct B / 独自エンジン経由 | Worker A → B's durable request/state/receipt store → Worker B via an authorized host adapter | The engine can track whether work was issued, claimed and replied to, and retain what happened. Real adapter integration is tested separately. |
+| Original SD (B) / 旧SD・独自エンジン経由 | Worker A → B's durable request/state/receipt store → Worker B via an authorized host adapter | The engine can track whether work was issued, claimed and replied to, and retain what happened. Real adapter integration is tested separately. |
 
 **Why build B if native direct communication exists?** Direct communication is useful when the participants are available, but a work ledger that survives process changes, handles missing/ambiguous results, limits authority and preserves a trace is a separate requirement. B aims to provide that missing component, not replace all native communication. Performance of one route is not evidence for another. An orchestrator still supplies task dependencies, final-goal acceptance and the handling of unavailable workers.
 
