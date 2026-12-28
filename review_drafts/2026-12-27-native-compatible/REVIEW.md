@@ -1,6 +1,6 @@
-# Review agenda / 監査・問題点の洗い出し
+# New SD review agenda / 新SDの監査・問題点の洗い出し
 
-This package is for critical review, not for deployment. Compare it with [the previous independent B reference](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f) and the original [README](https://github.com/orima1995-create/dd-reference-261226/blob/46e94595b0f5cfcb224eee0500d87162e47e727f/README.md). If a claim cannot be reproduced from public files, record it as reported or unknown, not verified.
+New SD (B′) is for critical review, not for deployment. Compare it with [Original SD (B), the previous independent reference](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f) and the original [README](https://github.com/orima1995-create/dd-reference-261226/blob/46e94595b0f5cfcb224eee0500d87162e47e727f/README.md). If a claim cannot be reproduced from public files, record it as reported or unknown, not verified.
 
 ## 現時点で見つけた未解決事項（優先順位）
 | 優先 | 問題 | なぜ困るか | 次に必要な証拠 |
