@@ -8,6 +8,12 @@
 
 **評価対象は完成製品ではありません。** Dotsユーザーが、既存の担当間通信を利用して仕事を引き継ぎ、人間や親AIが逐一伝言・催促しなくても最終成果を得られるようにする個人研究です。OpenAIの公式製品ではありません。利用制限やアクセス制御の回避を目的としません。
 
+## パッケージを渡すだけで接合開発を開始 / Portable integration
+
+**[START.md](START.md) から始める。** 接合先のAIへこのフォルダ一式を渡してください。[A_INTERFACE.md](A_INTERFACE.md) に接続口の仕様を同梱し、[index.mjs](index.mjs) で純データ部品をまとめて利用できます。Aや固定の役割・人数は不要です。実配送は既存の正規通信を利用側が接合します。接合先の機能や認可がない場合は未成立として扱います。
+
+The folder is now self-contained for **integration development**, not a plug-and-play live connector. The request-record transform and its eleven synthetic tests are included. Existing generic JSON CLI remains render/read only; the single JavaScript entry also exposes the other pure functions. See START.md for local packaging and the integration brief.
+
 ## 2026-12-28｜実務反映と汎用ハーネス入口 / Practical reflection and generic entry
 
 **Aは管理・観測するハーネス、Bは通信・記録の境界。SDは、親への伝言集中を減らし、仕事と知識を継続させる思想です。** 新SDは既存の正規通信を活かすため、特定のA、GitHub、人数、役割を必須にしません。

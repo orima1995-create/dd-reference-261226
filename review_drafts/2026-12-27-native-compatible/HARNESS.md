@@ -2,6 +2,10 @@
 
 **既存のハーネスを捨てずに接合する。** This is a data adapter, not an agent transport, authentication provider, scheduler, or replacement for a host.
 
+## 接合口の仕様 / Host connection contract
+
+Start with [START.md](START.md). [A_INTERFACE.md](A_INTERFACE.md) is bundled in this directory and describes the semantic request, report and optional approval boundary; it is not an installed server. JavaScript hosts may import all pure-data functions from [index.mjs](index.mjs), including `toDisplayEvent(record)` and `compareRecords(previous,next)`. Request records contain exactly request_id, case_id, sender, recipient, version, body, recorded_at and source_ref (strings). The transform outputs a planned, unverified display envelope. Comparison is pairwise only, not a durable delivery or deduplication service. The existing generic CLI continues to support render/read only.
+
 ## 最短の導入 / Quick start
 
 This folder is a public review source package, not a production release or an npm publication. Use a recent Node.js runtime (20+ recommended). No additional dependencies or platform account are needed for the synthetic demonstration.

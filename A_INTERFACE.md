@@ -16,7 +16,7 @@
 | adapter | Aと配送チャネルの間を運ぶ。配送・受領・返信を台帳へ記録 | 本人到達・既読・本人受領の主張 |
 | 人（owner） | 介入・承認・障害対応の最終判断 | 通常運転の伝言・中継 |
 
-通常運転ではプログラムが回り、AIや人が起きるのは承認・障害・介入の時だけ、
+通常の定型取得・反映ではプログラムが回り、その管理処理でAIや人が起きるのは承認・障害・介入の時だけ、
 という形を目標にする。取得・差分判定・反映のような定型処理にAIを毎回
 起こさない。
 
@@ -74,10 +74,10 @@
 
 ここが一番大事で、実装で担保する。
 
-- `queued` はadapter受理まで。本人到達・既読ではない。
+- `queued` は永続化済み通知待ちまで。adapterによる取得・受理、本人到達・既読とは別。
 - 配送・受領・返信はadapter記録まで。本人性が検証できていない間は
   「本人受領」と言わない。自己申告の真偽値（文字列 `"false"` 等）で
-  格上げしない。本人検証フラグは厳密に真の場合だけ有効にする。
+  格上げしない。本人検証フラグは正規の認証済み観測から導かれた厳密な真の場合だけ有効にする。
 - 回答（自己申告）は「回答記録」まで。正式承認は、本人認証を持つ上位経路で、
   指定承認者の一致、scope束縛（依頼・宛先・題名・本文・期限・理由・選択肢・
   承認者のSHA）、期限内、が全部揃った場合だけ成立する。
@@ -90,7 +90,7 @@
 2. 宛先ごとの実チャネル（メール、チャット、台帳など）へ配送する。
    チャネルの制約（既存スレッド返信のみ、添付禁止など）は宛先ごとに明記する。
 3. 結果をreportで台帳へ戻す。成功・失敗・受領・返信を区別する。
-4. 到達不可・失敗時は既存の通常運転を壊さず、静かに保留して再試行できる形にする。
+4. 到達不可・失敗時は既存の通常運転を壊さず、静かに保留し、正規の再試行条件を満たす場合のみ再試行できる形にする。
    失敗の連発で人を起こし続けない（抑制・backoff）。
 5. 承認・障害・期限など人の判断が要る時だけ、人へ連絡する。
 
@@ -114,7 +114,19 @@ This is the A-side interface contract for attaching any generic agent harness
 to a management window (A). Fix only the roles, states, hash bindings, and
 claim limits; choose your own language, delivery channel, and auth.
 Hand this document plus the package to your AI and ask it to wire the
-connection. `queued` means adapter-accepted, not delivered to a person;
+connection. `queued` means durably pending, not adapter acceptance or delivery to a person;
 a self-reported answer is not a formal approval. Formal approval requires
 verified identity, the designated approver, a scope hash binding, and an
 unexpired request — all together.
+
+## 共通の受入境界 / Portable contract clarifications
+
+This is a semantic connection contract, not an installed HTTP server or a required transport. The endpoint names are illustrative. A is one possible host; a different UI or CLI can implement equivalent operations. The source package does not require A, GitHub, a fixed number of agents, or any named role.
+
+- `queued` is a durable pending record, not proof an adapter has fetched it; adapter acceptance, delivery, explicit receipt, original reply and display are distinct observations. An unknown observation remains unknown. `requires_approval=false` does not require the optional approval branch.
+- Bind case/owner scope, recipient, request ID, immutable revision, title, body and expiry at the host's authorized boundary. A content hash checks integrity, not identity or permission. A trusted verification result must originate from the host's authenticated evidence, not a client boolean, display payload or shared-account name.
+- Duplicate same-ID/same-content input is not new work; a changed body, scope or revision under the same ID is a conflict, not a retry. Durable idempotency is the host's responsibility; unknown delivery is not permission to resend. Respect expiry, cancellation, platform access restrictions and the host's documented retry policy.
+- Formal approval is a separate, explicitly authorized action. A reply, acknowledgement or display never grants it. The public data functions do not implement the live endpoints, identity validation, persistent queue, scheduling or actual dispatch.
+- Where the host does not already have an authorized communication route or cannot substantiate identity, leave that capability unavailable. Do not invent a platform interface or bypass access restrictions. Read-only reflection can remain useful independently.
+
+この仕様と同梱部品で接合開発を開始できる。個別環境への実配線・認可・実案件往復は利用側の検収で確かめる。
