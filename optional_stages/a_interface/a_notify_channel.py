@@ -214,7 +214,9 @@ def decide(requests, state, now=None):
         if recipient not in WAKE_RECIPIENTS:
             # 親がこのlocal hostでない宛先は代替配送しない。seenも付けず
             # queuedのまま親AIのpullに残す (何度見てもheld)。
-            held.append({"request_id": rid, "recipient_id": recipient,
+            held.append({"request_id": rid, "case_id": r.get("case_id"),
+                         "link_key": r.get("link_key"),
+                         "recipient_id": recipient,
                          "parent": parent_for(recipient),
                          "route": "sd_to_parent_to_sub"})
             continue
@@ -226,7 +228,8 @@ def decide(requests, state, now=None):
         item["notify_channel"] = ch
         fresh.append(item)
         channel_map[recipient] = ch
-        known[k] = {"request_id": rid, "body_sha256": sha,
+        known[k] = {"request_id": rid, "case_id": r.get("case_id"),
+                    "link_key": r.get("link_key"), "body_sha256": sha,
                     "recipient_id": recipient, "status": "seen",
                     "first_seen_at": now.isoformat()}
     if not fresh:

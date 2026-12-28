@@ -90,6 +90,13 @@ class Service:
                            "request_id":rid,"state":"confirmed","history":[ev["seq"]],
                            "notification":None,"delivery":None,"ack":None,"reply":None,
                            "approval":{"status":"not_requested"},"answers":[]}
+                # case_id未記録の既存台帳も、再送せず一意に紐付けられるよう
+                # request_idから決定的に導出する (台帳は書き換えない)。
+                if not reqs[rid].get("case_id"):
+                    reqs[rid]["case_id"]="case-legacy-"+rid.removeprefix("req-")
+                    reqs[rid]["case_id_derived"]=True
+                else:
+                    reqs[rid]["case_id_derived"]=False
             elif rid in reqs:
                 r=reqs[rid]; r["history"].append(ev["seq"])
                 k=ev["kind"]
@@ -145,20 +152,28 @@ class Service:
                         case_id=None, ttl_seconds=86400, requires_approval=False,
                         idempotency_key=None):
         _check_id(recipient_id,"recipient_id"); _check_text(title,"title",300); _check_text(body,"body")
+        if case_id is not None: _check_id(case_id,"case_id")
         if not isinstance(ttl_seconds,int) or isinstance(ttl_seconds,bool) or not (60<=ttl_seconds<=30*86400):
             raise NAError("invalid ttl_seconds")
         fp=_sha(_canon([recipient_id,title,body,case_id,requires_approval]))
         if idempotency_key:
             _check_id(idempotency_key,"idempotency_key")
             hit=self._idem_check(idempotency_key,fp)
-            if hit: return hit
+            if hit:
+                if isinstance(hit,dict) and not hit.get("case_id"):
+                    hit={**hit,"case_id":self.get(hit["request_id"]).get("case_id")}
+                return hit
         rid="req-"+secrets.token_hex(8)
+        # case_id省略時は新規案件として発行する。既存DM案件へ続ける場合は
+        # 呼出側が同じcase_idを渡し、(case_id, recipient_id, request_id)で一意化する。
+        effective_case_id=case_id or ("case-"+secrets.token_hex(8))
         data={"recipient_id":recipient_id,"title":title,"body":body,
               "body_sha256":_sha(body),"sender_label":sender_label,
               "sender_label_is_declaration":True,"authenticity_proven":False,
-              "case_id":case_id,"requires_approval":bool(requires_approval),
+              "case_id":effective_case_id,"requires_approval":bool(requires_approval),
               "expires_at":_now()+ttl_seconds}
-        result={"request_id":rid,"state":"confirmed","body_sha256":data["body_sha256"],
+        result={"request_id":rid,"case_id":effective_case_id,"state":"confirmed",
+                "body_sha256":data["body_sha256"],
                 "recipient_id":recipient_id,"expires_at":data["expires_at"]}
         self._record("request_confirmed",rid,data,idempotency_key,fp,result)
         return result
@@ -179,7 +194,7 @@ class Service:
         elif r.get("expires_at") and _now()>=r["expires_at"]:
             raise Gone("request expired")
         # 既定adapter: outboxへ1ファイル書くプログラム配送。外部送信はしない。
-        msg={"request_id":rid,"recipient_id":r["recipient_id"],"title":r["title"],
+        msg={"request_id":rid,"case_id":r.get("case_id"),"recipient_id":r["recipient_id"],"title":r["title"],
              "body_sha256":r["body_sha256"],"channel":channel,"queued_at":_now(),
              "claim":"notification_queued_not_delivered"}
         path=self.outbox/f"{rid}.json"
@@ -212,14 +227,16 @@ class Service:
     def mark_delivered(self, rid, *, adapter, evidence_ref, identity_verified=False):
         r=self.get(rid); self._transition(r,"delivered")
         _check_text(adapter,"adapter",200); _check_text(evidence_ref,"evidence_ref",500)
-        data={"adapter":adapter,"evidence_ref":evidence_ref,
+        data={"case_id":r.get("case_id"),"adapter":adapter,"evidence_ref":evidence_ref,
               "identity_verified":identity_verified is True,
               "claim":"delivered_to_adapter" if not identity_verified else "delivered_identity_verified"}
         self._record("delivered",rid,data)
         return {"request_id":rid,"state":"delivered","identity_verified":identity_verified is True}
     def acknowledge(self, rid, *, recipient_id, evidence_ref, identity_verified=False,
-                    idempotency_key=None):
+                    idempotency_key=None, case_id=None):
         r=self.get(rid)
+        if case_id is not None and case_id!=r.get("case_id"):
+            raise Conflict("ack case_id does not match request case_id")
         if recipient_id!=r["recipient_id"]:
             raise Conflict("ack recipient does not match request recipient")
         fp=_sha(_canon([rid,recipient_id,evidence_ref]))
@@ -227,7 +244,7 @@ class Service:
             hit=self._idem_check(idempotency_key,fp)
             if hit: return hit
         self._transition(r,"acknowledged")
-        data={"recipient_id":recipient_id,"evidence_ref":evidence_ref,
+        data={"case_id":r.get("case_id"),"recipient_id":recipient_id,"evidence_ref":evidence_ref,
               "identity_verified":identity_verified is True,
               "claim":"ack_recorded" if not identity_verified else "ack_identity_verified"}
         result={"request_id":rid,"state":"acknowledged","identity_verified":identity_verified is True}
@@ -235,13 +252,16 @@ class Service:
         return result
 
     # ---- 5. 返信→A表示・原文照合 ----
-    def reply(self, rid, *, recipient_id, body, evidence_ref=None, identity_verified=False):
+    def reply(self, rid, *, recipient_id, body, evidence_ref=None, identity_verified=False,
+              case_id=None):
         r=self.get(rid)
+        if case_id is not None and case_id!=r.get("case_id"):
+            raise Conflict("reply case_id does not match request case_id")
         if recipient_id!=r["recipient_id"]:
             raise Conflict("reply recipient does not match request recipient")
         _check_text(body,"body")
         self._transition(r,"replied")
-        data={"recipient_id":recipient_id,"body":body,"body_sha256":_sha(body),
+        data={"case_id":r.get("case_id"),"recipient_id":recipient_id,"body":body,"body_sha256":_sha(body),
               "evidence_ref":evidence_ref,"identity_verified":identity_verified is True,
               "in_reply_to_body_sha256":r["body_sha256"]}
         self._record("replied",rid,data)
@@ -251,7 +271,7 @@ class Service:
     def request_approval(self, rid, *, reason, approver_id, options=("approve","reject")):
         r=self.get(rid); self._transition(r,"approval_pending"); _check_text(reason,"reason",1000)
         _check_id(approver_id,"approver_id")
-        scope=_sha(_canon([rid,r["recipient_id"],r["title"],r["body_sha256"],r["expires_at"],reason,list(options),approver_id]))
+        scope=_sha(_canon([rid,r.get("case_id"),r["recipient_id"],r["title"],r["body_sha256"],r["expires_at"],reason,list(options),approver_id]))
         data={"reason":reason,"options":list(options),"approver_id":approver_id,"scope_sha256":scope}
         self._record("approval_requested",rid,data)
         return {"request_id":rid,"state":"approval_pending","scope_sha256":scope}

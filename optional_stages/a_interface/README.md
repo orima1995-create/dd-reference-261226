@@ -21,7 +21,7 @@ seat requests: they stay `queued` for the parent to pull.
 | `a_notify_channel.py` | Parent-side pull/report CLI. Seat requests are `held_for_parent` (no wake, no seen mark); only `self`/`peer` wake the local AI. |
 | `dd_poll.py` | 60s program poller: fetch + diff decision by program; AI wakes only on diff/failure/deadline. Silent polls also pull A-requests. |
 | `dd_push.py` / `dd_receiver.py` | Program-only display reflect: POST view to receiver, token+SHA+schema verify, backup, atomic write, readback SHA. No AI in the loop. |
-| `test_*.py` | Tests (28). Run: `python3 -m unittest discover` in this directory. |
+| `test_*.py` | Tests (31). Run: `python3 -m unittest discover` in this directory. |
 
 ## Wiring checklist for the receiving AI
 
@@ -40,7 +40,19 @@ seat requests: they stay `queued` for the parent to pull.
    emitting the same JSON shape works.
 5. Optionally set `SD_POLL_DEADLINE` (ISO datetime) for a trial cutoff;
    unset means no deadline. No auto-extension.
-6. Rename recipients (`parent-coordinator`/`seat-*`/`peer`/`self`) to
+6. `case_id` identifies the case/thread: pass the existing DM's
+   `case_id` on create to continue it, or omit it to mint a new one.
+   list/pull always carry `case_id` and
+   `link_key = case_id:recipient_id:request_id`, so a case and a seat
+   bind uniquely; never guess from title/body. Legacy ledger rows
+   without `case_id` derive `case-legacy-<suffix>` deterministically,
+   without resending. Include `case_id` in report calls; a mismatch
+   is rejected.
+7. Optionally place `a_parent_token.txt` (owner-provisioned on both
+   sides, never committed) so the parent AI can pull/report only its
+   own seats (`parent-coordinator`/`seat-1..6`). Do not hand the
+   display-reflect token to the parent.
+8. Rename recipients (`parent-coordinator`/`seat-*`/`peer`/`self`) to
    your roster in `a_request_api.py` and `a_notify_channel.py` together.
 
 ## Claim limits (do not upgrade)
