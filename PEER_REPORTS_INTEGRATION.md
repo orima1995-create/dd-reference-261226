@@ -1,4 +1,6 @@
-# Existing harness + Dots Direct B: one concrete example / 既存ハーネスでの使い方
+# Existing harness + Original SD (B): one concrete example / 旧SD・既存ハーネスでの使い方
+
+旧SD（Original SD、従来のDots Direct B）の任意追加stageを説明します。旧SDと新SDの名称・入口は[README](README.md)を参照してください。コード内の識別子と証拠の範囲は変更していません。
 
 **Bを使うと何を作らずに済むのか。** 自前のハーネスで既に呼び出せる担当がいるなら、担当同士の依頼・原文・受領・返信・相談や障害を保存し、正しい相手が後から取り出す通信部品の参考実装を利用できます。Bだけで実Dotsに接続できるわけではありません。以下は公開済み[任意追加stage](optional_stages/peer_reports/README.md)を使った、実AIなしの再現例です。
 
