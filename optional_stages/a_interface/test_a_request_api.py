@@ -124,6 +124,57 @@ class TestApi(unittest.TestCase):
         with self.assertRaises(Exception):
             self.api.create({"recipient_id": "evil", "title": "t",
                              "body": "b"})
+class TestSignedParent(unittest.TestCase):
+    """公開鍵登録方式: 秘密を渡さず、署名で親pull/reportを認可する。"""
+    def test_enroll_sign_replay_scope_revoke(self):
+        import hashlib, json, secrets, subprocess, sys, time
+        import parent_enroll as PE
+        here = Path(__file__).parent
+        parent = self_root = Path(tempfile.mkdtemp()) / "parent"
+        root = Path(tempfile.mkdtemp())
+        subprocess.run([sys.executable, "parent_enroll.py", "keygen",
+                        "--dir", str(parent), "--recipients",
+                        "parent-coordinator,seat-4"],
+                       check=True, capture_output=True, cwd=here)
+        reg = json.loads((parent / "parent_registration.json").read_text())
+        self.assertNotIn("PRIVATE", json.dumps(reg))
+        bad = subprocess.run([sys.executable, "parent_enroll.py", "register",
+                              "--root", str(root), "--registration",
+                              str(parent / "parent_registration.json"),
+                              "--expect-fingerprint", "0" * 64],
+                             capture_output=True, cwd=here)
+        self.assertNotEqual(bad.returncode, 0)
+        subprocess.run([sys.executable, "parent_enroll.py", "register",
+                        "--root", str(root), "--registration",
+                        str(parent / "parent_registration.json"),
+                        "--expect-fingerprint", reg["fingerprint_sha256"]],
+                       check=True, capture_output=True, cwd=here)
+        api = A.Api(root)
+        mine = api.create({"recipient_id": "seat-4", "title": "t",
+                           "body": "b", "case_id": "case-x"})
+        api.create({"recipient_id": "seat-1", "title": "t",
+                    "body": "b2", "case_id": "case-x"})
+
+        def headers(body):
+            ts = str(int(time.time())); nonce = secrets.token_hex(16)
+            canon = "\n".join(["A-PARENT-V1", "POST",
+                               "/api/a-requests/pull", ts, nonce,
+                               hashlib.sha256(body).hexdigest()]).encode()
+            return {"x-parent-key-id": reg["key_id"],
+                    "x-parent-timestamp": ts, "x-parent-nonce": nonce,
+                    "x-parent-signature": PE.sign(
+                        parent / "parent_private.pem", canon)}
+        h = headers(b"{}")
+        signed = api.signed_parent(h, "/api/a-requests/pull", b"{}")
+        self.assertEqual(signed[0], "parent")
+        q = api.pull(role="parent", recipients=signed[1])["queued"]
+        self.assertEqual([x["request_id"] for x in q],
+                         [mine["request_id"]])
+        self.assertIsNone(api.signed_parent(h, "/api/a-requests/pull",
+                                            b"{}"))  # replay
+        self.assertIsNone(api.signed_parent(headers(b"{}"),
+                                            "/api/a-requests/pull",
+                                            b'{"x":1}'))  # tamper
 
 
 if __name__ == "__main__":

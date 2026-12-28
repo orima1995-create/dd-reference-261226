@@ -12,7 +12,12 @@ Trust model:
 - Recipients are an allowlist. Notification channel mapping lives on the
   local host side (a_notify_channel.py); this module only queues.
 """
+import base64
+import hashlib
 import hmac
+import json
+import re
+import time
 from pathlib import Path
 
 try:
@@ -35,6 +40,11 @@ TOKEN_NAME = "a_interface_token.txt"
 # 親AI専用トークン (任意)。置くと親は自担当宛のpull/reportだけ可能。
 # 値は所有者がPCと親AIの秘密保管へ直接登録し、GitHub/チャットへ載せない。
 PARENT_TOKEN_NAME = "a_parent_token.txt"
+# 親AI公開鍵登録 (推奨)。親が自ホストで鍵生成し公開鍵だけ登録するので、
+# 秘密をチャット/GitHub/メールで渡す必要がない。parent_enroll.py 参照。
+PARENT_KEYS_NAME = "a_parent_keys.json"
+PARENT_NONCES_NAME = "a_parent_nonces.json"
+PARENT_SIG_WINDOW = 300  # seconds
 PARENT_RECIPIENTS = {"parent-coordinator"} | {f"seat-{i}" for i in range(1, 7)}
 LEDGER_NAME = "a_request_ledger.jsonl"
 OUTBOX_NAME = "a_request_outbox"
@@ -87,6 +97,86 @@ class Api:
 
     def token_ok(self, header):
         return self.token_role(header) is not None
+
+    def signed_parent(self, headers, path, body):
+        """公開鍵登録済み親AIの署名検証。戻り値=(role, recipients) or None。
+
+        headers: 小文字キーdict。canonicalは parent_enroll.py と一致させる。
+        時刻窓300秒 + nonce再利用拒否。登録鍵のrecipientsは
+        PARENT_RECIPIENTS の部分集合でなければ使わない (登録側の誤りを
+        認可拡大にしない)。
+        """
+        try:
+            key_id = headers["x-parent-key-id"]
+            ts = int(headers["x-parent-timestamp"])
+            nonce = headers["x-parent-nonce"]
+            sig = base64.b64decode(headers["x-parent-signature"],
+                                   validate=True)
+        except Exception:
+            return None
+        if abs(time.time() - ts) > PARENT_SIG_WINDOW:
+            return None
+        if not re.fullmatch(r"[0-9a-f]{16,64}", nonce or ""):
+            return None
+        try:
+            data = json.loads((self.root / PARENT_KEYS_NAME).read_text(
+                encoding="utf-8"))
+        except Exception:
+            return None
+        entry = next((k for k in data.get("keys", [])
+                      if k.get("key_id") == key_id and k.get("enabled")),
+                     None)
+        if entry is None or entry.get("alg") != "rsa-sha256-pkcs1v15":
+            return None
+        recipients = set(entry.get("recipients") or [])
+        if not recipients or not recipients <= PARENT_RECIPIENTS:
+            return None
+        try:
+            n = int(entry["n_hex"], 16)
+            e = int(entry["e"])
+        except Exception:
+            return None
+        if n.bit_length() < 2048 or e < 3 or e % 2 == 0:
+            return None
+        canonical = "\n".join([
+            "A-PARENT-V1", "POST", path, str(ts), nonce,
+            hashlib.sha256(body).hexdigest()]).encode()
+        digest = hashlib.sha256(canonical).digest()
+        # RSASSA-PKCS1-v1_5 verify (stdlibのみ)
+        klen = (n.bit_length() + 7) // 8
+        if len(sig) != klen:
+            return None
+        em = pow(int.from_bytes(sig, "big"), e, n).to_bytes(klen, "big")
+        prefix = bytes.fromhex("3031300d060960864801650304020105000420")
+        expected_tail = b"\x00" + prefix + digest
+        if not em.startswith(b"\x00\x01") or \
+                not em.endswith(expected_tail):
+            return None
+        padding = em[2:-len(expected_tail)]
+        if len(padding) < 8 or padding != b"\xff" * len(padding):
+            return None
+        # nonce再利用拒否 (検証成功後にだけ記録し、窓の外は掃除)
+        nonce_path = self.root / PARENT_NONCES_NAME
+        try:
+            seen = json.loads(nonce_path.read_text(encoding="utf-8"))
+            if not isinstance(seen, dict):
+                seen = {}
+        except Exception:
+            seen = {}
+        now = int(time.time())
+        seen = {k: v for k, v in seen.items()
+                if isinstance(v, int) and now - v <= PARENT_SIG_WINDOW}
+        tag = f"{key_id}:{nonce}"
+        if tag in seen:
+            return None
+        seen[tag] = now
+        try:
+            tmp = nonce_path.with_suffix(".json.tmp")
+            tmp.write_text(json.dumps(seen), encoding="utf-8")
+            tmp.replace(nonce_path)
+        except OSError:
+            return None
+        return ("parent", recipients)
 
     # ---- owner routes (identity verified by caller) ----
     def create(self, data):
@@ -172,10 +262,11 @@ class Api:
             idempotency_key=data.get("idempotency_key"))
 
     # ---- program routes (token) ----
-    def pull(self, role="program"):
+    def pull(self, role="program", recipients=None):
         out = []
         for r in self.svc().list():
-            if role == "parent" and r["recipient_id"] not in PARENT_RECIPIENTS:
+            if role == "parent" and r["recipient_id"] not in \
+                    (recipients or PARENT_RECIPIENTS):
                 continue
             note = r.get("notification") or {}
             if note.get("status") == "queued" and r["state"] in (
@@ -195,7 +286,7 @@ class Api:
                 })
         return {"queued": out}
 
-    def report(self, data, role="program"):
+    def report(self, data, role="program", recipients=None):
         if not isinstance(data, dict):
             raise na.NAError("body must be object")
         svc = self.svc()
@@ -204,7 +295,8 @@ class Api:
         # case_idが来たら案件の取り違えをここで止める (省略時は従来互換)。
         current = svc.get(rid)
         if role == "parent" and \
-                current.get("recipient_id") not in PARENT_RECIPIENTS:
+                current.get("recipient_id") not in \
+                (recipients or PARENT_RECIPIENTS):
             raise na.Conflict("parent token cannot report other recipients")
         if data.get("case_id") is not None and \
                 data.get("case_id") != current.get("case_id"):

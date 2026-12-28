@@ -48,10 +48,18 @@ seat requests: they stay `queued` for the parent to pull.
    without `case_id` derive `case-legacy-<suffix>` deterministically,
    without resending. Include `case_id` in report calls; a mismatch
    is rejected.
-7. Optionally place `a_parent_token.txt` (owner-provisioned on both
-   sides, never committed) so the parent AI can pull/report only its
-   own seats (`parent-coordinator`/`seat-1..6`). Do not hand the
-   display-reflect token to the parent.
+7. Authorize the parent AI by public-key registration (recommended,
+   no secret ever changes hands): the parent runs
+   `parent_enroll.py keygen` on its own host, sends only
+   `parent_registration.json` (public key; safe to paste anywhere) plus
+   its fingerprint, and the owner registers it with
+   `parent_enroll.py register --root <a-window data dir> --registration parent_registration.json --expect-fingerprint <fingerprint>`
+   after eyeballing the fingerprint. Pull/report then carry an RSA
+   signature (`X-Parent-*` headers, 300s window, nonce replay guard)
+   scoped to the registered recipients. The receiving server must pass the raw body and `X-Parent-*` headers to `Api.signed_parent(headers, path, raw_body)` before routing pull/report, and forward the returned recipients to `pull`/`report`. A shared
+   `a_parent_token.txt` still works as a fallback, but provisioning it
+   means moving a secret; never commit either secret, and never hand
+   the display-reflect token to the parent.
 8. Rename recipients (`parent-coordinator`/`seat-*`/`peer`/`self`) to
    your roster in `a_request_api.py` and `a_notify_channel.py` together.
 

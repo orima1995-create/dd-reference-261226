@@ -70,10 +70,17 @@ Museが繋がればそのClaudeが親）。繋がっていない第三のAIが�
   案件と担当を一意に紐付ける。題名・本文の一致で推測しない。
   case_id未記録の既存台帳は再送せず `case-legacy-<接尾>` を決定的に導出する。
   reportに `case_id` を付け、案件取り違えは拒否する。
-- 親AI専用トークン (`a_parent_token.txt`) を置くと、親は自担当宛の
-  pull/reportだけができる。他宛はpullに出ずreportも拒否される。
-  表示反映用トークンを親へ渡さない。値は所有者が両側の秘密保管へ
-  直接登録し、リポジトリ・チャットへ載せない。
+- 親AIの認可は公開鍵登録を推奨する。親が自ホストで鍵ペアを生成し
+  (`parent_enroll.py keygen`)、公開鍵登録JSONとfingerprintだけを送る。
+  公開鍵は秘密ではないのでチャット・リポジトリへ貼ってよい。所有者は
+  fingerprintを目視確認してから登録し (`register
+  --expect-fingerprint ...`)、以後pull/reportはRSA署名
+  (`X-Parent-Key-Id/Timestamp/Nonce/Signature`、時刻窓300秒、nonce
+  再利用拒否) で認可され、登録recipients宛だけに限られる。秘密鍵は
+  親ホストから出ず、共有秘密の受け渡し自体が無くなる。失効は
+  `revoke --key-id ...`。共有トークン (`a_parent_token.txt`) は
+  予備経路として残るが、値の受け渡しが漏洩経路になる。表示反映用
+  トークンを親へ渡さない。
 
 ## 状態と順序
 
