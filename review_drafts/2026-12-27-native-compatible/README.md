@@ -1,4 +1,10 @@
-# Dots Direct B｜通常互換・公開レビュー候補 / Native-compatible review candidate (2026-12-27)
+# Subagent Direct (SD)｜新SD・通常互換レビュー候補 / New SD (2026-12-27)
+
+> **名称変更 / Project rename (2026-12-28):** Subagent Direct（サブエージェント・ダイレクト、SD）の **新SD（B′）** です。前身の「Dots Direct B / DD」は **旧SD（B）** と呼びます。新SDは既存の正規通信を活用する方式で、旧SDの独自通信エンジンとは別の実績として評価します。歴史記録・固定コミット・コード識別子・URLは保持します。改名は機能追加・実接続済みの宣言ではありません。
+>
+> This native-compatible review candidate is **New SD**, formerly B′. Its predecessor is **Original SD (旧SD, B)**. Existing evidence boundaries and release limitations remain unchanged.
+
+[旧SD・共通入口 / Original SD and project overview](../../README.md)
 
 **評価対象は完成製品ではありません。** Dotsユーザーが、既存の担当間通信を利用して仕事を引き継ぎ、人間や親AIが逐一伝言・催促しなくても最終成果を得られるようにする個人研究です。OpenAIの公式製品ではありません。利用制限やアクセス制御の回避を目的としません。
 
@@ -6,7 +12,7 @@
 
 [従来B・固定版（46e94595）](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f) は通信・受領・正式返信記録・履歴・障害時の保留を切り出した独立参照実装です。既存コードや再現試験を置換しません。以前の実AI限定観測は、従来READMEの記述と再現可能な合成試験を分けて評価してください。
 
-本候補は発想の転換：**DD独自通信への置き換えを先に求めず、すでに正当に使える通信・共有保管へ記録部品を合わせる。** そのため現在の純データ部品、固定役割の設計、未解決点を別包にしました。
+本候補は発想の転換：**旧SD独自通信への置き換えを先に求めず、すでに正当に使える通信・共有保管へ記録部品を合わせる。** そのため現在の純データ部品、固定役割の設計、未解決点を別包にしました。
 
 ## なぜこの新方式が生まれたのか / How this direction emerged
 
@@ -17,8 +23,8 @@
 |1. 通信を親の思考から分ける|前身Bを、宛先、依頼、明示受領、正式返信、履歴、不明状態、障害分離を扱う小さなエンジンにした。固定条件での合成試験26/26。|人間や親AIの毎回の判断に頼らず、記録の状態を確認できるようにする。|
 |2. 実担当で確認する|隔離環境で起動済み実担当2名が固定4工程を4/4完遂、途中親指示0と報告。別試行2/4の失敗もあった。|限定的な成功であり、任意の相手、未知の作業、既存の本番環境、長期実行の証明にはしない。|
 |3. 本番へつなぐ|受領4秒でも30秒以内の正式保存に失敗した試行、後に限定本番1件の正式保存26.676秒成功、さらに後続本番は登録形式不一致で送信前に失敗したと報告。|通信エンジンの合成合格と実接続の成立は別。本番接続の未達を残し、単発成功から速度・継続を断定しない。|
-|4. 接続境界を小さくする|前身ではハーネスが拾える最小信号を分離した。受信済みJSONの表示だけを扱い、組織・画面・判断を通信コアへ取り込まない。|利用先に合わせてDD全体を改変するより、共通の情報の境界を整える方が再利用しやすいという仮説。|
-|5. 前提を反転する|開発者の提案：既存の正規通信で実担当同士が連絡し、共有の場所に資料と結果を残せるなら、DD独自通信への置換を必須にする必要はない。通常の担当間通信＋私有GitHubで複数工程、独立査読、差戻しまで完遂したと報告。|従来Bを残し、既存の通信・保存先へ合わせられる純データ記録と信号を先に独立させる。新方式での通信そのものを前身Bの実績に足さない。|
+|4. 接続境界を小さくする|前身ではハーネスが拾える最小信号を分離した。受信済みJSONの表示だけを扱い、組織・画面・判断を通信コアへ取り込まない。|利用先に合わせてSD全体を改変するより、共通の情報の境界を整える方が再利用しやすいという仮説。|
+|5. 前提を反転する|開発者の提案：既存の正規通信で実担当同士が連絡し、共有の場所に資料と結果を残せるなら、旧SD独自通信への置換を必須にする必要はない。通常の担当間通信＋私有GitHubで複数工程、独立査読、差戻しまで完遂したと報告。|従来Bを残し、既存の通信・保存先へ合わせられる純データ記録と信号を先に独立させる。新方式での通信そのものを前身Bの実績に足さない。|
 |6. まだ人間の催促で止まる|新方式の候補を整理・検収したあと、残工程があるのに親が次へ移行せず、利用者から追加指示を受けた。|通信が成立するだけでは完遂能力を保証しない。そこで固定の進行監査役ソクラテス×マジカルを設計。工程の代替、必要なゴール再定義の提案、有限の終了条件を明示する。|
 
 上の実担当・本番・実務観測は開発者側の報告で、生ログは非公開です。前身の公開記録は [Observed actual-agent experiments](https://github.com/orima1995-create/dd-reference-261226/blob/46e94595b0f5cfcb224eee0500d87162e47e727f/README.md#observed-actual-agent-experiments-reported-evidence-not-reproduced-by-the-public-tests)、[最小信号表示の公開部品](https://github.com/orima1995-create/dd-reference-261226/tree/46e94595b0f5cfcb224eee0500d87162e47e727f/optional_stages/signal_view)。原点、実験、失敗、設計変更と仮説を混同しないでください。
@@ -27,17 +33,17 @@
 
 **English:** The original problem was practical reliance on a parent Dot that could reinterpret work, relay messages, or stop at an intermediate result. B separated request/receipt/reply, persisted history and failure state. Synthetic core tests passed, and bounded actual-agent tests were reported, but a four-step test also failed, a received request missed the save deadline, and a later one-request production success did not establish repeatability. The next production attempt failed before dispatch. The former signal-view stage already explored a smaller display-only boundary. The developer then proposed a reversal: if authorized native agent communication and shared storage already work, do not require replacing them before using B's recording ideas. Reported native+GitHub research work and review/correction supported investigating this path, not a claim of B transport success. A further observed premature halt, even in the new workflow, motivated the one fixed review role, Socrates × Magical. This is a proposed way to review alternatives, goal revisions and finite termination. It is not a new autonomous execution or wake mechanism. Neither practical improvement nor complete integration has yet been established.
 
-## 何がDDで、何がハーネスか / Boundary
+## 何が新SDで、何がハーネスか / Boundary
 
 ```text
 既存の正規通信・認可済み共有場所
        ↓（取得できるデータ、原本参照）
-DD: 独立記録・状態・表示用信号 + 固定進行監査役の方針
+新SD: 独立記録・状態・表示用信号 + 固定進行監査役の方針
        ↓（表示用データ、権威・許可とは別）
 利用側ハーネス: ユーザー画面、個別操作、配員、認可、実行
 ```
 
-|利用者が望む体験|DD側の責務と現状|
+|利用者が望む体験|新SD側の責務と現状|
 |---|---|
 |ユーザー↔担当|正規の取得・受領・返信を扱える記録境界。本人への直接操作と実接続は未受入。|
 |担当↔担当の可視化|通常通信や共有記録の参照、状態の表現。実統一UIは未受入。|
@@ -75,7 +81,7 @@ The following are anonymized developer-reported observations, not proof reproduc
 |中難度の複数工程1件・最終採点10/10|207秒、親の途中中継3通|222秒、途中中継0|
 |高難度の複数工程1件・最終採点10/10|253秒、親の途中中継3通|274秒、途中中継0、初回査読失敗→修正1回|
 
-Observed elapsed time was start-to-parent-confirmation; model, cache and execution conditions were not all controlled. This tiny sample does not demonstrate speedup, quota reduction or a DD transport advantage. In a separate three-task exploration, native direct and native+GitHub each passed 3/3; GitHub-only one initial check held 0/3, then a different start-order exploration passed 3/3. The original failures remain, start-order was not controlled; do not interpret this as a reliable comparative success rate.
+Observed elapsed time was start-to-parent-confirmation; model, cache and execution conditions were not all controlled. This tiny sample does not demonstrate speedup, quota reduction or an Original SD transport advantage. In a separate three-task exploration, native direct and native+GitHub each passed 3/3; GitHub-only one initial check held 0/3, then a different start-order exploration passed 3/3. The original failures remain, start-order was not controlled; do not interpret this as a reliable comparative success rate.
 
 One real authorized private GitHub text comment was reportedly written/read back and checked by an independent reviewer (12/12 display checks). A harmless SVG file with a fixed link was saved and read back; actual UI rendering, PNG/JPEG round trip and authorized agent integration were not demonstrated. An observed early stop after candidate preparation required a user follow-up; the new role is intended to address this but has not been tested.
 
@@ -87,7 +93,7 @@ This is a separate public review artifact, not a release of the previous engine 
 
 ## 20:57 追加設計・既存ハーネスとの接合差分 / Integration check
 
-開発者の次の提案は、GitHubへの書き込みと読み取りを、DDが利用する任意の保存先の入出力境界として整理することです。利用者にとっては一本の入口ですが、GitHubを必須にはしません。既存の認可済み接続を利用できることが前提で、DD自身がプラットフォームの認可・起床・利用上限を肩代わりするものではありません。本文、画像参照、状態、受領などを実際の取得結果と区別し、取得に失敗した場合は不明・保留と記録します。
+開発者の次の提案は、GitHubへの書き込みと読み取りを、新SDが利用する任意の保存先の入出力境界として整理することです。利用者にとっては一本の入口ですが、GitHubを必須にはしません。既存の認可済み接続を利用できることが前提で、新SD自身がプラットフォームの認可・起床・利用上限を肩代わりするものではありません。本文、画像参照、状態、受領などを実際の取得結果と区別し、取得に失敗した場合は不明・保留と記録します。
 
 最新の実機上の既存ハーネス候補ソースとの読取照合では、以前の信号表示部品は従来の信号ビュー構造を必要とし、新方式の表示封筒をそのまま渡すと不明・保留となりました。旧部品の既存単体試験は合格しています。これは既存画面全体の失敗ではなく、表示用のデータ契約が異なることを示します。実ハーネス本番の接続・表示・操作は未検証。次の候補は既存画面用の純データ表示変換を追加し、実際のGitHub記録（認可済み経路で読み取ったもの）との整合を確認することです。新しい実行・起床経路ではありません。
 
