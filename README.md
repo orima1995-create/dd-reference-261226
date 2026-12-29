@@ -1,21 +1,4 @@
-# Dots Awakening (DW) — 最新公開参照版 / Latest public reference
-
-**AIの寿命と、仕事の寿命を切り離す。**  
-Work continuity, not agent uptime.
-
-Dotsを使い、内部PM・担当同士の直接通信・担当交代・共有記憶・独立査読による組織運用を導入するための、非公式の運用パッケージ。外部ハーネスは要件ではありません。
-
-**[DW v0.3.1 — START HERE（導入入口）](dots-awakening/v0.3.1/START_HERE.txt)** · [概要・対象者](dots-awakening/v0.3.1/README.md) · [10ファイル一式](dots-awakening/v0.3.1/) · [有限実証と限界](dots-awakening/v0.3.1/EVIDENCE.md) · [任意の報告トッピング](dots-awakening/v0.3.1/REPORTING_OPTIONS.md)
-
-ユーザーは一式をDotsに渡して導入を依頼します。AI向けの導入・教育・検収・定着指示を含みます。報告の表示項目・タイミング・形式は利用者が任意で選択できます（自動報告プログラムは含まれません）。正規機能の可否は環境ごとに確認し、第三者の一括導入・長期復元・性能優位は未検収です。公開参照・評価用で、公開再配布ライセンスは未指定です。
-
-For users who want their Dot to coordinate multi-step work, not only answer questions. Give your Dot the complete [v0.3.1 directory](dots-awakening/v0.3.1/) and the [START HERE instructions](dots-awakening/v0.3.1/START_HERE.txt). No external harness is required. Supported capabilities must be tested in each environment.
-
-[Previous DW v0.3](dots-awakening/v0.3/README.md) · [DW v0.2](dots-awakening/v0.2/README.md) · [Existing SD/DD reference project](#subagent-direct-sd)
-
----
-
-## Subagent Direct (SD)
+# Subagent Direct (SD)
 
 **既存のAI組織を、既存のハーネスで使うための通信・記録・信号の独立部品。**
 Subagent Direct is a reference project for agent communication, records and typed signals, designed to integrate with an existing authorized harness.
