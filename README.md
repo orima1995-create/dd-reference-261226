@@ -16,7 +16,7 @@ Dots Awakening（DW）は、AI同士が必要な相手に相談し、担当が�
 
 [全16ページの図解ガイド](DW-Guide-JA.pdf) の1〜2ページで依頼の例を、3〜6ページで分担と引き継ぎを、7〜9ページで自動化と実測を紹介します。**人に何が見えるかは10〜13ページ**、報告の見せ方は14ページ、選び方と試し方は15〜16ページです。
 
-**PDFは従来版です。** 9ページの受け渡し比較B「12→20秒」と「２件とも長くなった」は誤りで、正しくは親経由20→直通12秒（Aは16→36秒）です。今回PDFは差し替えていません。最新の導入・横断再配員は [START_HERE.txt](START_HERE.txt)／[PROTOCOL.md](PROTOCOL.md)、実画面の表示確認・計測範囲は [EVIDENCE.md](EVIDENCE.md)、報告条件と手動閲覧・V4の違いは本文と [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md) を優先してください。
+**図解PDFは訂正済みです。** 9ページの受け渡し比較は親経由→直通で A 16→36秒、B 20→12秒です。16ページから最新の導入・任意の追記手順へ案内します。具体的な横断再配員は [START_HERE.txt](START_HERE.txt)／[PROTOCOL.md](PROTOCOL.md)、実画面の表示確認・計測範囲は [EVIDENCE.md](EVIDENCE.md)、報告条件と手動閲覧・V4の違いは本文と [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md) を参照してください。
 
 ## 1. Dotsでできること
 
