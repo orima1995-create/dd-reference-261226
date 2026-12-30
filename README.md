@@ -7,6 +7,18 @@
 ## 独立した配布物 / Standalone package
 このディレクトリ内の10ファイルだけで導入・教育・検収の仕様が完結します。別のプロジェクトや外部ハーネスへの接続は不要です。検証用データの過去の試験IDは原記録との同一性のため保持しており、依存関係ではありません。
 
+## 開発経緯 / Development history
+
+**SD → DD（当時のDots向け最適化は未成立）→ DW**
+
+- **SD:** AI担当間の通信・記録・信号を扱う独立部品として開発を開始。
+- **DD:** Dotsに合わせた外部連携・制御の最適化を試みたが、当時利用可能な機能の範囲では目指した接合が成立しなかった。
+- **DW:** 外部から制御する発想を切り替え、Dotsの正規機能を活用して内部の組織運用そのものを改善する独立プロトコルへ発展。担当間の直接通信、論理席、管理者教育、記憶継承、独立査読を体系化した。
+
+これは設計の変遷であり、製品の依存関係ではない。DWの導入にSD・DDは不要。旧成果物の機能をDWの実証実績に合算しない。
+
+SD began as a separate communication and record component. DD pursued Dots-specific integration, but the intended integration did not succeed with the capabilities available at the time. DW changed direction toward native organizational workflows. This is historical context, not a dependency chain; DW requires neither SD nor DD.
+
 ## 対象 / Who is this for?
 個人開発者、個人研究者、専門趣味の愛好家、個人事業主、管理者など、複数工程の仕事をAIチームへ任せたい人。単発の質問や雑談が主な用途なら、組織化は必須ではない。
 For people who want their Dot to coordinate multi-step work, retain project knowledge and hand work off between agents. This is a native workflow protocol, not a host extension or a guarantee of new capabilities.
