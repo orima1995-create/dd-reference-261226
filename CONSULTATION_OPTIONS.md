@@ -1,8 +1,8 @@
 # Optional topping — 極小Codex利用・一時チャット壁打ちと成果の正本化
 
-DW v0.3.1 向け任意運用補足 / 2026-12-30 / 非公式
+DA v0.3.1 向け任意運用補足 / 2026-12-30 / 非公式
 
-DW本体や報告トッピングとは独立した、利用者向けの任意の活用提案です。Dots内の担当だけで検討を繰り返す必要はありません。必要に応じて人間がChatGPTの一時チャット（パーソナライズあり）で思考・反論・壁打ちを行い、Codexは必要最小限の実装・検証に使う方法も試してください。成果を許可済みのGitHub正本へ戻せば、一時チャットの履歴・新規記憶が通常残らない弱点を、案件の記録・引継ぎの面で補えます。
+DA本体や報告トッピングとは独立した、利用者向けの任意の活用提案です。Dots内の担当だけで検討を繰り返す必要はありません。必要に応じて人間がChatGPTの一時チャット（パーソナライズあり）で思考・反論・壁打ちを行い、Codexは必要最小限の実装・検証に使う方法も試してください。成果を許可済みのGitHub正本へ戻せば、一時チャットの履歴・新規記憶が通常残らない弱点を、案件の記録・引継ぎの面で補えます。
 
 ## 1. 使い分け
 
@@ -11,16 +11,16 @@ DW本体や報告トッピングとは独立した、利用者向けの任意の
 | ChatGPT 一時チャット（パーソナライズあり） | 方針の壁打ち、別視点の反論、仕様の比較、失敗原因の整理、査読。必要に応じ利用可能な思考モードを選ぶ |
 | Codexの極小利用 | 実ファイルの変更、必要な範囲のテスト、差分検証など、コード操作が必要な仕事に絞る |
 | GitHub | 相談結果、採否、根拠、実装差分、次の工程を既存の正本・Issue・PRに保存し、担当交代時に再利用 |
-| DW / Dots | 目的・権限・工程・実行・検収・再開を管理し、外部相談の結果を必要な担当が回収 |
+| DA / Dots | 目的・権限・工程・実行・検収・再開を管理し、外部相談の結果を必要な担当が回収 |
 
 一時チャットでは利用者が機能を選び、許可した案件の最小限の情報を渡す。既存のパーソナライズや利用可能なプラグインを活かしつつ、正本の該当箇所を固定版・パスで指定する。厳密な初見・独立査読が必要な場合は、パーソナライズなしや結論を伏せた入力を別途選ぶ。思考モードの選択自体を節約とみなさない。
 
 ## 2. 推奨する小さな往復
 
-1. DWの案件ID・目的・完成条件・詰まっている一点・参照先を既存記録から取り出す。全履歴を渡さない。
+1. DAの案件ID・目的・完成条件・詰まっている一点・参照先を既存記録から取り出す。全履歴を渡さない。
 2. 利用者が必要な場合のみ一時チャットを開き、パーソナライズありを選べる環境では選択し、適切な思考モードで壁打ちする。長い反復は避け、反証・代替案・最小案を求める。
 3. 必要な結論と根拠・未確認点・提案の採否を、その会話中に許可済みGitHubへ登録させる。書き込み権限がなければ貼り付け可能な記録を利用者に渡し、未登録と明記する。
-4. GitHubの登録先・固定コミットまたはIssue/PRリンクを読み戻し、実際に保存されたことを確認する。DW側には案件IDと参照先を渡し、担当は必要な記録だけ読む。
+4. GitHubの登録先・固定コミットまたはIssue/PRリンクを読み戻し、実際に保存されたことを確認する。DA側には案件IDと参照先を渡し、担当は必要な記録だけ読む。
 5. コード変更が必要な場合のみCodexへ対象ファイル・差分・合格条件を指定し、最小範囲を実装・検証する。既存の検収を省略しない。
 
 相談の結果は採用済み仕様とは区別する。未査読の提案は提案として登録し、既存の正本の承認手順に従って採否を確定する。新台帳や専用リポジトリを必須としない。
@@ -48,6 +48,6 @@ OpenAI公式資料（2026-12-30確認）:
 
 ## 4. 任意検収
 
-選んだ場合のみ、既存の低リスク案件で (a)最小入力の相談、(b)正本への許可済み登録・読み戻し、(c)別の担当または新しい会話で結果を参照して再開、(d)必要な場合の極小Codex実装と検収、(e)可能な範囲の総利用量比較、を確認する。未実施はNOT_RUN。登録済みと採用済みは別。選ばなければNOT_SELECTED。DW本体の合否には加算しない。外部チャットやCodexを自動で起動する機能を追加するものではない。
+選んだ場合のみ、既存の低リスク案件で (a)最小入力の相談、(b)正本への許可済み登録・読み戻し、(c)別の担当または新しい会話で結果を参照して再開、(d)必要な場合の極小Codex実装と検収、(e)可能な範囲の総利用量比較、を確認する。未実施はNOT_RUN。登録済みと採用済みは別。選ばなければNOT_SELECTED。DA本体の合否には加算しない。外部チャットやCodexを自動で起動する機能を追加するものではない。
 
-English: Optional workflow: use a personalized Temporary Chat for focused reasoning and independent challenge, keep Codex tasks small and implementation-oriented, and save authorized conclusions to an existing GitHub source of truth before leaving the temporary session. Reuse those records in DW. Savings are a hypothesis, not a guarantee; shared usage and permissions still apply. Adoption is optional and manual unless separately supported and authorized.
+English: Optional workflow: use a personalized Temporary Chat for focused reasoning and independent challenge, keep Codex tasks small and implementation-oriented, and save authorized conclusions to an existing GitHub source of truth before leaving the temporary session. Reuse those records in DA. Savings are a hypothesis, not a guarantee; shared usage and permissions still apply. Adoption is optional and manual unless separately supported and authorized.

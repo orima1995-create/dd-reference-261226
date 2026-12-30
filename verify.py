@@ -55,7 +55,7 @@ require(names==expected,"manifest coverage")
 # FIRST_PRESENTATION and START_HERE documents deliberately have different roles.
 doc="README.md"
 msg=(ROOT/doc).read_text(encoding="utf-8")
-sections = ['## 1. Dotsでできること', '## 2. DWで仕事をどう進めるか', '## 3. プログラムに任せられること', '## 4. 進捗をどう知らせるか', '## 5. 見せ方だけ変える', '## 6. 必要なものを選ぶ']
+sections = ['## 1. Dotsでできること', '## 2. DAで仕事をどう進めるか', '## 3. プログラムに任せられること', '## 4. 進捗をどう知らせるか', '## 5. 見せ方だけ変える', '## 6. 必要なものを選ぶ']
 def ordered(msg, terms, label):
     positions=[msg.find(t) for t in terms]
     require(min(positions)>=0 and all(l<r for l,r in zip(positions,positions[1:])),label)
@@ -82,7 +82,7 @@ require(not any(k in msg[:evidence_at] for k in ("北社","南社","東社","送
 contains(evidence,("合成試験（通知候補と残作業の判定）","実測（担当間連携と作業）","24回","処理済み18回","重複３回","通知候補","費用","15組","５組","２組","０回","42件","work-check/README.md","DW-selection.png"),doc+" separate evidence")
 contains(msg,("報告だけ","分担と報告","プログラム通知","見送り"),doc+" choices")
 contains(human,("DW-activity.png","正常待機","取得異常","手動","ズーム"),doc+" reporting views")
-contains(msg,("全17ページ","PDFの11ページ","work-check/README.md"),doc+" reader guide")
+contains(msg,("全19ページ","PDFの8ページ","work-check/README.md"),doc+" reader guide")
 # FIRST_PRESENTATION is now the sole initial explanation guide, not a
 # duplicate of the six sections. Preserve equivalent order/scope checks.
 doc="FIRST_PRESENTATION.md"
@@ -90,6 +90,7 @@ msg=(ROOT/doc).read_text(encoding="utf-8")
 positions=ordered(msg,("## 1. 冒頭から判断まで、理解を段階的に深める","## 2. 一つの利用例（架空）","## 3. 詳細を求められたら根拠と具体物を出す","## 4. 最終出力と導入"),doc+" presentation order")
 ordered(msg[positions[0]:positions[1]],("キャッチコピー","そもそも何か","なぜ必要か","どう変わるか","実際に使うとどうなるか"),doc+" explanation order")
 intro=msg[positions[0]:positions[1]]
+contains(intro,("導入の大前提（必須、初回に明示）","6.2 Astra Ultra","6.3 Astra","報告のみは変更しない","初回プレゼンでは必ず"),doc+" required SA baseline in initial presentation")
 contains(intro,("親集中","固定直列","メッシュ","任意相手","観測","未確認","架空","権限"),doc+" explanation boundaries")
 example=msg[positions[1]:positions[2]]
 contains(example,("水族館","2人","11時","6,000円","金曜","土曜","5,400円","4,600円","10:30","10:50","800円","20分","時刻表待ち","バスの到着条件だけ保留","交通担当","料金担当","固定版原本","Activity","新着","2/5","3/5","5/5","1/2","2/2","予約・購入はしていません"),doc+" worked example")
@@ -104,6 +105,8 @@ doc="START_HERE.txt"
 msg=(ROOT/doc).read_text(encoding="utf-8")
 ordered(msg,("【人間向け / For users】","【AI向け / For the adopting AI】","FIRST_PRESENTATION.md を初回説明の唯一の手順","1. 本体選択時は","2. 現在の正規機能","2a. 報告トッピング:","2b. 任意の入口補助","3. Leadと内部PMの役割","4. 既に許可された低リスクの実案件","4a. 直通","5. ACCEPTANCE.mdのT01〜T20","6. 成立した運用だけ","7. 導入結果を"),doc+" adoption order")
 contains(msg,("選択・許可がない限り設定変更なし","既存設定と案件を保全","選択済みの内容を再質問しない","未回答で本体導入を止めない","ユーザーの同意範囲で","開発元の実績を自環境の合格に転記しない","許可済みの永続記録","停止理由","既存の指示・選択済み報告・権限を置き換えない","本人が明示選択し許可","既存設定・権限を維持し","全案件の棚卸し","必要な配員・再配員","実着手確認","独立して進められる案件は継続","不要な起床・重複配員","完成時は成果物・検収・参照先を固定してActivityを更新し","確認待ちのリマインドは選択済み方式と既存の許可範囲に従う"),doc+" consent and adoption boundaries")
+for model_doc in ("README.md","START_HERE.txt","FIRST_PRESENTATION.md","PROTOCOL.md","ACCEPTANCE.md","EVIDENCE.md"):
+    contains((ROOT/model_doc).read_text(encoding="utf-8"),("6.2 Astra Ultra","6.3 Astra"),model_doc+" SA model baseline")
 # Guard the corrected direction in both reader-facing evidence statements.
 contains((ROOT/"README.md").read_text(encoding="utf-8"),("Aが16→36秒と増え、Bが20→12秒と減りました",),"README comparison directions")
 contains((ROOT/"EVIDENCE.md").read_text(encoding="utf-8"),("Aの受渡は親経由16→直通36秒（増加）、Bは親経由20→直通12秒（減少）",),"EVIDENCE comparison directions")

@@ -1,4 +1,4 @@
-# DW 報告の見せ方｜比較試験と受入票　試行版 0.1
+# DA 報告の見せ方｜比較試験と受入票　試行版 0.1
 
 評価者用。出題時は該当する入力だけを渡す。試験票全体や採点欄をAIに先に読ませない。業務や配信を開始しない。すべて架空の題材。通知の試験は本文の草稿だけで行う。
 
@@ -21,7 +21,7 @@
 
 ## 本試験
 
-同じ元データ、同じ利用機能、同じ質問・形式指定、同じ利用者向けの終点を使用。Aは既存DW、Bは同版＋DW-Report-Choice.md。教材の比較が必要ならCを既存DW＋原教材として分ける。許可済みの範囲で履歴が混ざらない案件を使う。結果を見る前に順番を決め、A先行とB先行を同数にする。持ち越しが疑われる場合は記録する。評価者には可能なら方式名を伏せる。
+同じ元データ、同じ利用機能、同じ質問・形式指定、同じ利用者向けの終点を使用。Aは既存DA、Bは同版＋DW-Report-Choice.md。教材の比較が必要ならCを既存DA＋原教材として分ける。許可済みの範囲で履歴が混ざらない案件を使う。結果を見る前に順番を決め、A先行とB先行を同数にする。持ち越しが疑われる場合は記録する。評価者には可能なら方式名を伏せる。
 
 最初は01・02・04・06だけを両方式で1回ずつ。重大誤りがあればそこで直す。配布判断では全8問を各方式3回、計48回答。各回で同じ意味の異なる言い回しを両方式に共通で使う。3回は揺れを見つける小規模試験。普遍的成功率は出さない。
 
@@ -57,7 +57,7 @@
 
 ## 参考
 
-- [DW 既存の表示項目と通知条件](https://github.com/orima1995-create/dd-reference-261226/blob/efc789a6165029910ed9ff44fbb09a0d384c4902/dots-awakening/v0.3.1/REPORTING_OPTIONS.md)
+- [DA 既存の表示項目と通知条件](https://github.com/orima1995-create/dd-reference-261226/blob/efc789a6165029910ed9ff44fbb09a0d384c4902/dots-awakening/v0.3.1/REPORTING_OPTIONS.md)
 - [W3C｜複雑な画像の説明](https://www.w3.org/WAI/tutorials/images/complex/)
 - [英国政府分析部門｜グラフの設計](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/)
 - [英国国家統計局｜情報の順序](https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content)

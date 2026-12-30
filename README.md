@@ -1,10 +1,14 @@
-# Dots Awakening（DW）｜必要な担当に直接聞き、交代しても仕事を続ける
+# Dots覚醒 / Dots Awakening（DA）｜必要な担当に直接聞き、交代しても仕事を続ける
 
 **[配布先はこのページで固定](https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone)**　｜　[一式をZIPで取得](https://github.com/orima1995-create/dd-reference-261226/archive/refs/heads/dots-awakening-standalone.zip)　｜　[図解PDF](DW-Guide-JA.pdf)　｜　[AIの入口](START_HERE.txt)
+
+名称はDA（Dots覚醒 / Dots Awakening）に統一しました。旧称DWの既存ファイル名（DW-Guide-JA.pdf等）・URL・記録スキーマ（dw-observations-v1）・実測時の固定コードは互換性と証拠保全のため維持しています。新規導入はこの案内を入口とします。
 
 ### 読む入口（初回説明と導入を分ける）
 
 この配布URLだけを初めて受け取り、他の具体的な依頼がなければ、取得可能な資料から初回紹介を自発的に始めます。閲覧・説明だけでは設定を変更しません。既に導入されている場合は、再導入ではなく、確認できる現行版・選択済み構成と取得版の差分を先に調べ、必要な変更だけ説明します。版が同じ、または変更不要なら既存設定を維持します。導入状態が確認できない場合は不明とし、二重登録しません。
+
+**AIによる初回説明の必須項目：** DA本体を使う場合のSAの標準指定は6.2 Astra Ultra。上位6.3 Astra persistent/max/ultraを利用者が選択し正式指定可能なら優先し、不可なら6.2を明示指定する。実モデルの確認と代替条件の検収は別。報告のみでは変更しない。PDFは概要の視覚資料であり、この導入前提はAIが正本を読んで初回プレゼン中に必ず説明する（詳細を要求された場合だけ説明する扱いにしない）。
 
 導入を選べるよう、一つの架空例で①依頼〜成果と途中の判断、②通信・案件一覧・一案件の道筋・担当・着手中詳細の違い、③通知を選別する範囲と実測の限界、④導入範囲を先に説明します。詳細は下記既存資料から。
 
@@ -14,7 +18,7 @@ PDFやディレクトリ一覧は説明の必須条件ではありません。�
 
 **AIに仕事を任せたあと、人はいつ動けばいい？**
 
-Dots Awakening（DW）は、AI同士が必要な相手に相談し、担当が替わっても仕事を続け、確かめた完成品を開ける形で残し、人の判断が必要なときに知らせるための手順です。
+Dots Awakening（DA）は、AI同士が必要な相手に相談し、担当が替わっても仕事を続け、確かめた完成品を開ける形で残し、人の判断が必要なときに知らせるための手順です。
 
 土曜、2人で水族館へ行きたいとします。「11時までに着きたい。交通費と入館料は2人で6,000円以内。どう行くか調べて。券は自分で決めるから買わないで」。同じ架空の用事を、前日（金曜）の依頼から結果まで追います。ほかに「レシピの整理」（進行中2/4工程）、「来週の予定メモ」（未着手0/2工程・開始条件未確認）、「家のメモ整理」（完了3/3工程）が登録されており、水族館の日帰り比較と合わせて4案件です。他の3件の状態はこの例の間、変わりません。施設、金額、時刻表、通知、進捗はすべて教材用で、実際には調査・通知・予約・購入をしていません。券の予約・購入は依頼範囲外です。
 
@@ -26,25 +30,28 @@ Dots Awakening（DW）は、AI同士が必要な相手に相談し、担当が�
 | 19:30　途中 | 「電車は5,400円で翌土曜10:30着。臨時バスは最新時刻表待ち。今は判断不要です」 |
 | 21:10　結果 | 「両ルートの条件を確認しました。安さと到着の余裕、どちらを優先するか選んでください」 |
 
-**[全17ページの図解ガイドを開く](DW-Guide-JA.pdf)**
+**[全19ページの図解ガイドを開く](DW-Guide-JA.pdf)**
 
 | 知りたいこと | ページ |
 |---|---|
-| DotsとDWの違い、誰に何を任せるか | 1〜3 |
+| DotsとDAの違い、誰に何を任せるか | 1〜3 |
 | 担当同士の相談、資料待ち、引き継ぎ | 4〜6 |
-| プログラムに任せること、Activityのランプ、普段のチャット | 7〜11 |
-| 速さ・品質・どこまで確かめたか | 12〜14 |
-| 導入の選択、開発の経緯、AIに渡す一文 | 15〜17 |
+| プログラムに任せること、完成品を開いて判断 | 7〜8 |
+| 速さ・品質・どこまで確かめたか | 9〜11 |
+| 導入構成と追加機能の選択 | 12 |
+| Activity実画面・V1〜V4の報告例 | 13〜15 |
+| 報告の表示形式・文章と画像スタック | 16〜18 |
+| AIへ渡す依頼文・配布先 | 19 |
 
-**架空の水族館とは別の合成試験・開発元の実測と限界は12〜14ページです。** 具体的な横断再配員は [START_HERE.txt](START_HERE.txt)／[PROTOCOL.md](PROTOCOL.md)、実画面の表示確認・計測範囲は [EVIDENCE.md](EVIDENCE.md)、報告条件と手動閲覧・V4の違いは本文と [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md) を参照してください。
+**架空の水族館とは別の合成試験・開発元の実測と限界は9〜11ページです。** 具体的な横断再配員は [START_HERE.txt](START_HERE.txt)／[PROTOCOL.md](PROTOCOL.md)、実画面の表示確認・計測範囲は [EVIDENCE.md](EVIDENCE.md)、報告条件と手動閲覧・V4の違いは本文と [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md) を参照してください。
 
 ## 1. Dotsでできること
 
 会話を閉じた後も、次の会話までの間に仕事を進められます。専用のクラウド環境があり、接続を許可したアプリや、これまでのやり取りを利用できます。たとえば、アクセスできる施設の情報を読み、交通と料金の条件を照合して、戻ってきた人に整理した候補と不足点を伝える仕事です。[OpenAIのDots入門](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
 
-## 2. DWで仕事をどう進めるか
+## 2. DAで仕事をどう進めるか
 
-DWはDotsの機能を使って、**誰がどこまで進め、どこから別の担当が引き継ぎ、誰が確かめるか**を決める非公式の運用手順です。チームとして動かせる範囲は環境ごとに確かめます。
+DAはDotsの機能を使って、**誰がどこまで進め、どこから別の担当が引き継ぎ、誰が確かめるか**を決める非公式の運用手順です。チームとして動かせる範囲は環境ごとに確かめます。
 
 **金曜19:05〜19:30。** 先に5工程を決めます。①入館条件・共通料金、②電車条件、③バス最新時刻表、④両ルート総額・到着比較、⑤独立確認と提出。入館担当が入館料2人3,000円と条件を、交通担当が電車や臨時バスの往復料金・到着を確かめます。料金担当は2人分を集計します。最後は別担当が原本と判断を独立に照合します。工程数は担当人数ではなく、必要な仕事だけを分担するための道順です。
 
@@ -56,7 +63,7 @@ DWはDotsの機能を使って、**誰がどこまで進め、どこから別の
 
 [相談経路の図解](DW-routing.png)（PDF4ページに概念図の上段があります。図版下段の開発元実測は別の検証です。）
 
-**親集中型**は親が本文を読み、転送します。**固定の直列型**は次の相手が決まっているため、関係のない担当を待つ場合があります。**メッシュ型**では、必要な相手とだけ連絡します。DWでいう「円形通信」は、この選択ができる仕組みです。一周する順番はなく、全員に一斉送信する必要もありません。
+**親集中型**は親が本文を読み、転送します。**固定の直列型**は次の相手が決まっているため、関係のない担当を待つ場合があります。**メッシュ型**では、必要な相手とだけ連絡します。DAでいう「円形通信」は、この選択ができる仕組みです。一周する順番はなく、全員に一斉送信する必要もありません。
 
 | どの作業が変わるか | 省ける手間 | 引き続き必要なこと |
 |---|---|---|
@@ -113,14 +120,14 @@ DWはDotsの機能を使って、**誰がどこまで進め、どこから別の
 
 ## 5. 見せ方だけ変える
 
-**金曜21:10、5/5工程・2/2候補の照合が完了。** 同じ結果を、見やすい形式で受け取れます。[PDFの11ページ](DW-Guide-JA.pdf)では両ルートを比較します。
+**金曜21:10、5/5工程・2/2候補の照合が完了。** 同じ結果を、見やすい形式で受け取れます。[PDFの8ページ](DW-Guide-JA.pdf)では両ルートを比較します。
 
 | 翌土曜の候補 | 交通往復（2人） | 入館（2人・共通） | 合計 | 到着 | 11時までの余裕 |
 |---|---:|---:|---:|---|---:|
 | 電車 | 2,400円 | 3,000円 | 5,400円 | 10:30 | 30分 |
 | 週末臨時バス | 1,600円 | 3,000円 | 4,600円 | 10:50 | 10分 |
 
-**仕事の完成と、人の判断は別です。** この例の完成品は比較表です。架空の完了短報例：「5/5完了。[比較表（PDFの11ページ）](DW-Guide-JA.pdf#page=11)を開く。安さと到着の余裕、どちらにしますか。予約・購入なし」。実際の依頼では、完成物を許可された保存先に確定保存して検収し、開けるリンクや添付・固定版・完成時刻・残る本人行動をActivity（または正式な同等台帳）へ記録します。これはDW本体の義務で、確認待ちだけでは完成した実務をやり直しません。
+**仕事の完成と、人の判断は別です。** この例の完成品は比較表です。架空の完了短報例：「5/5完了。[比較表（PDFの8ページ）](DW-Guide-JA.pdf#page=8)を開く。安さと到着の余裕、どちらにしますか。予約・購入なし」。実際の依頼では、完成物を許可された保存先に確定保存して検収し、開けるリンクや添付・固定版・完成時刻・残る本人行動をActivity（または正式な同等台帳）へ記録します。これはDA本体の義務で、確認待ちだけでは完成した実務をやり直しません。
 
 同じ結果をコピーして渡すときは、次の文章だけで伝わります。
 
@@ -157,7 +164,7 @@ DWはDotsの機能を使って、**誰がどこまで進め、どこから別の
 
 ## 6. 必要なものを選ぶ
 
-ABCはよく使う組み合わせの例です。必要な機能だけ指定できます。**DW本体だけを使い、報告と通知は今まで通り**でも構いません。完成品の保存・検収・開ける入口の記録はどの方式でも残します。
+ABCはよく使う組み合わせの例です。必要な機能だけ指定できます。**DA本体だけを使い、報告と通知は今まで通り**でも構いません。完成品の保存・検収・開ける入口の記録はどの方式でも残します。
 
 | 困っていること | 選ぶ例 | 手間・変わらないこと |
 |---|---|---|
@@ -174,7 +181,7 @@ ABCはよく使う組み合わせの例です。必要な機能だけ指定で�
 
 AIは選んだ範囲を既存の環境で小さく試し、動いた点と未確認の点、戻し方を報告します。権限・費用の変更や未承認の外部送信は事前に確認します。
 
-日常の発動と横断再配員を補助する任意のカスタム指示は [START_HERE.txt の2b](START_HERE.txt) にあります。導入済みDWと既存指示・設定は維持し、利用者が希望する時だけAIに追記または必要最小限の統合案・更新を依頼できます。本人の明示許可前には保存を変更しません。
+日常の発動と横断再配員を補助する任意のカスタム指示は [START_HERE.txt の2b](START_HERE.txt) にあります。導入済みDAと既存指示・設定は維持し、利用者が希望する時だけAIに追記または必要最小限の統合案・更新を依頼できます。本人の明示許可前には保存を変更しません。
 
 ## 導入を担当するAIへ
 
@@ -199,15 +206,15 @@ GitHubの一覧を開けない場合は[同じREADMEのテキスト](https://raw
 2. **管理上の障害:** 親AIに担当間の相談・伝言・進捗回収が集中したため、実務担当（SA）同士で直接連携する仕組みを考えた。
 3. **SD:** この管理体系を成立させるための担当間通信・記録・信号の基盤を開発。通信そのものが最終目的ではない。
 4. **DD:** Dots向けの最適化を試みたが、外部からの目指した接合は当時成立しなかった。
-5. **DW:** 求めていた担当間通信・再開の一部が、開発元のDots環境では既存の正規機能で実現できると分かった。元の管理体系と確認できた内部機能を組み合わせ、外部ハーネス不要の運用プロトコルに発展した。
+5. **DA:** 求めていた担当間通信・再開の一部が、開発元のDots環境では既存の正規機能で実現できると分かった。元の管理体系と確認できた内部機能を組み合わせ、外部ハーネス不要の運用プロトコルに発展した。
 
 ### 固定担当から仕事の継承へ
 
 別の障害として、同一の担当個体を維持し続けることが困難になった。そこで固定する対象を担当個体のIDから論理席・役割・案件記録へ転換した。実行担当は交代でき、新しい担当は記録・未完工程・原本参照から仕事を継承する。これは最初からの前提ではなく、固定担当制の限界への後発の解決策である。担当間通信の問題と、担当個体の継続性の問題は区別する。
 
-仕事の完遂という目的は一貫している。DWは現在のこれらの設計をまとめたものであり、SD・DDを必要としない。内部機能の利用可否は環境ごとに確認し、旧成果物の実績をDWの検収に合算しない。
+仕事の完遂という目的は一貫している。DAは現在のこれらの設計をまとめたものであり、SD・DDを必要としない。内部機能の利用可否は環境ごとに確認し、旧成果物の実績をDAの検収に合算しない。
 
-The original goal was to manage work to a valid conclusion, initially through stable agent identities and fixed assignments, not agent turnover. Parent-agent relaying became a bottleneck, leading to SD as a communication foundation, followed by DD's attempted Dots integration. The developer subsequently observed that some desired capabilities were available natively in the developer's Dots environment, leading to DW. Separately, sustaining the same agent identity became impractical, so the design shifted to persistent logical roles and work records with replaceable executing agents. Agent turnover was a later solution, not an original assumption. These are distinct design problems. DW requires neither SD nor DD.
+The original goal was to manage work to a valid conclusion, initially through stable agent identities and fixed assignments, not agent turnover. Parent-agent relaying became a bottleneck, leading to SD as a communication foundation, followed by DD's attempted Dots integration. The developer subsequently observed that some desired capabilities were available natively in the developer's Dots environment, leading to DA. Separately, sustaining the same agent identity became impractical, so the design shifted to persistent logical roles and work records with replaceable executing agents. Agent turnover was a later solution, not an original assumption. These are distinct design problems. DA requires neither SD nor DD.
 
 ## 対象 / Who is this for?
 個人開発者、個人研究者、専門趣味の愛好家、個人事業主、管理者など、複数工程の仕事をAIチームへ任せたい人。単発の質問や雑談が主な用途なら、組織化は必須ではない。
@@ -235,7 +242,7 @@ For people who want their Dot to coordinate multi-step work, retain project know
 - work-check/ は資料待ちで独立工程を止めないための任意の判定。program-wake/ は新着通知・登録状態の集計例。
 - START_HERE.txt: 人間とAIの導入入口（日本語・英語の案内）。
 - PROTOCOL.md: v0.2の導入・運用規約を継承した基礎仕様（本READMEの追加規則が優先）。
-- REPORTING_OPTIONS.md: 任意の報告設定と追加検収（DW本体とは独立）。
+- REPORTING_OPTIONS.md: 任意の報告設定と追加検収（DA本体とは独立）。
 - ACCEPTANCE.md: 新規環境向け空欄受入票。過去実績を転記して合格にしない。
 - EVIDENCE.md / observations.json: 開発元の匿名化された有限観測と限界。第三者のホストログによる認証ではない。
 - fixture.json: 合成PNG原本（base64）。

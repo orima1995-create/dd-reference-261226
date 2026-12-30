@@ -1,11 +1,11 @@
 # Optional reporting profile / 報告トッピング
-DW v0.3.1 | Optional | 2026-12-30
+DA v0.3.1 | Optional | 2026-12-30
 
-本書はDW本体の運用・検収から独立した、利用者向け報告の設定モジュール。AIの能力や起床機構を追加するものではない。選ばなくてもDW本体は導入できる。AIは導入依頼がある場合に、既存の明示済み設定を優先し、不明な好みだけ一度確認する。閲覧・評価のみなら設定を変更しない。保留・無回答なら既存運用を維持し、新たな定期通知は有効化しない。
+本書はDA本体の運用・検収から独立した、利用者向け報告の設定モジュール。AIの能力や起床機構を追加するものではない。選ばなくてもDA本体は導入できる。AIは導入依頼がある場合に、既存の明示済み設定を優先し、不明な好みだけ一度確認する。閲覧・評価のみなら設定を変更しない。保留・無回答なら既存運用を維持し、新たな定期通知は有効化しない。
 
 ## 見せ方だけを切り替える
 
-[報告スタイル](DW-Report-Choice.md) は表示方法だけを指定する任意の追加設定です。報告内容V、時機R、詳細度、送信先、権限および完成連絡・確認案内の選択を維持します。利用者が希望した場合だけ有効です。今回限りの変更は次回に持ち越しません。[案内PDF](DW-Guide-JA.pdf) の８～11ページに例があります。
+[報告スタイル](DW-Report-Choice.md) は表示方法だけを指定する任意の追加設定です。報告内容V、時機R、詳細度、送信先、権限および完成連絡・確認案内の選択を維持します。利用者が希望した場合だけ有効です。今回限りの変更は次回に持ち越しません。[案内PDF](DW-Guide-JA.pdf) の13〜18ページにActivity・V1〜V4・表示形式の例があります。
 
 ガイドの例では金曜20:30の資料待ちは一覧からの手動閲覧、21:00の比較は実際に着手してからV4で拡大。通信の正常待機は全案件の完了を意味しません。４案件のうち何件が完了したかと、比較の５工程のうち何工程が完了したかを分けます。
 
@@ -29,7 +29,7 @@ Activity一覧の可視化を希望する場合は [ACTIVITY.md](ACTIVITY.md) �
 
 R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条件で、同じ時点に複数成立したら一報にまとめる。R3未指定の間隔を勝手に設定しない。間隔は前回送信確認時刻から計算し、失敗・草稿・内部通知を送信済みとしない。初回送信未観測の場合は明示し、合意した開始時刻を基準にする。実行可能な正式機能だけを使用し、予約・通知設定の追加は利用者の許可範囲内とする。既存通知を重複作成しない。R3は利用者が選択し、かつ実在するスケジューラ/通知機能で検収された場合のみ自動報告として有効化する。正確な「前回からN分」を計測・発火できない環境ではPARTIAL/UNSUPPORTEDとし、次回の正規再開時の報告は別扱いとする。タイマー目的の空起床や担当間の無意味な再帰通知は禁止。未完了案件がなく終了した時点で当該報告を止める。待機中の案件を報告対象に含めるかは利用者に確認し、起床可能性や常時監視を保証しない。
 
-表示形式: 短文 / 表 / 階層表示 / 自由指定。詳細度、通知対象、時間帯、報告先も任意設定。新しい外部送信先は別途承認を要する。必要な承認・重大障害・安全に関わる相談は好みとは別に、DW本体の規則とユーザーの通知条件に従って扱う。
+表示形式: 短文 / 表 / 階層表示 / 自由指定。詳細度、通知対象、時間帯、報告先も任意設定。新しい外部送信先は別途承認を要する。必要な承認・重大障害・安全に関わる相談は好みとは別に、DA本体の規則とユーザーの通知条件に従って扱う。
 
 ### 完成の伝え方と確認案内（任意、別々に選ぶ）
 
@@ -83,4 +83,4 @@ R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条
 完成連絡・確認案内を選択した場合、R-T04/R-T05の既存証拠欄で [ACCEPTANCE.md](ACCEPTANCE.md) の完成引渡し補助記録を検収する。新しい試験IDや本体・報告の合格分母を追加しない。
 結果は PASS / PARTIAL / FAIL / NOT_RUN / UNSUPPORTED / NOT_SELECTED。公開物は仕様と検収基準のみ。自動報告プログラムは含まれず、実機自動発火の検収は未実施。既存の有限実証を追加機能の実証に流用しない。
 
-English summary: ask once which views (inventory, roadmap, progress/staffing, active-work breakdown, minimal) and triggers (on request, material progress, relevant actual wake/resume, elapsed time since last confirmed user report) the user wants. Keep existing settings if skipped, allow custom choices, and persist only authorized preferences. Use explicit done/running/waiting/not started/unknown states. Validate the actual host's scheduling and delivery capability separately; this optional module is not an automation program. No duplicate reports, fabricated progress, new external destinations, or needless wake loops. Optional test results never alter core DW acceptance. Core completion requires verified saved deliverables, accessible references and an existing authorized record. Delivery channel (immediate, existing digest, or Activity only) and reminders are separate preferences; never infer review from read status or start a new schedule without authorization.
+English summary: ask once which views (inventory, roadmap, progress/staffing, active-work breakdown, minimal) and triggers (on request, material progress, relevant actual wake/resume, elapsed time since last confirmed user report) the user wants. Keep existing settings if skipped, allow custom choices, and persist only authorized preferences. Use explicit done/running/waiting/not started/unknown states. Validate the actual host's scheduling and delivery capability separately; this optional module is not an automation program. No duplicate reports, fabricated progress, new external destinations, or needless wake loops. Optional test results never alter core DA acceptance. Core completion requires verified saved deliverables, accessible references and an existing authorized record. Delivery channel (immediate, existing digest, or Activity only) and reminders are separate preferences; never infer review from read status or start a new schedule without authorization.
