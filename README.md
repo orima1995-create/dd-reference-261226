@@ -9,15 +9,19 @@
 
 ## 開発経緯 / Development history
 
-**SD → DD（当時のDots向け最適化は未成立）→ DW**
+**仕事の寿命を全うさせる管理体系 → 親AIの管理限界 → SD → DD → Dots内部の既存機能の発見 → DW**
 
-- **SD:** AI担当間の通信・記録・信号を扱う独立部品として開発を開始。
-- **DD:** Dotsに合わせた外部連携・制御の最適化を試みたが、当時利用可能な機能の範囲では目指した接合が成立しなかった。
-- **DW:** 外部から制御する発想を切り替え、Dotsの正規機能を活用して内部の組織運用そのものを改善する独立プロトコルへ発展。担当間の直接通信、論理席、管理者教育、記憶継承、独立査読を体系化した。
+1. **出発点 — 仕事を全うさせるAI組織:** AI個体を長く動かすことではなく、目的・工程・担当・検収・引継ぎを管理し、担当が交代しても仕事が完成または正当な停止に至るまで継続できる組織を目指した。
+2. **管理上の障害:** 親AIが担当間の相談・伝言・進捗回収まで一手に担う構造では、管理の負担が集中する。そこで実務担当（SA）が必要な相手と直接連携できる通信の仕組みを考えた。
+3. **SD:** この管理体系を成立させるため、担当間の直接通信・記録・信号を扱う基盤を開発した。通信そのものが最終目的ではない。
+4. **DD:** その構想をDots向けに最適化し、外部から連携・制御する方法を試みたが、目指した接合は当時成立しなかった。
+5. **発見と転換 — DW:** 外部基盤で実現しようとしていた担当間直接通信・再開の一部が、開発元のDots環境では既存の正規機能で実現可能だと分かった。そこで元の管理体系と確認できた内部機能を組み合わせ、外部ハーネスを要件としないDots Awakeningを体系化した。
 
-これは設計の変遷であり、製品の依存関係ではない。DWの導入にSD・DDは不要。旧成果物の機能をDWの実証実績に合算しない。
+DWの中核思想は、通信基盤を作る途中で初めて生まれたものではない。最初からの目的である「仕事の寿命を全うさせる」を実現するため、手段を外部基盤から内部運用へ転換したものである。
 
-SD began as a separate communication and record component. DD pursued Dots-specific integration, but the intended integration did not succeed with the capabilities available at the time. DW changed direction toward native organizational workflows. This is historical context, not a dependency chain; DW requires neither SD nor DD.
+これは開発の歴史であり、製品の依存関係ではない。DWの導入にSD・DDは不要。内部機能の利用可否は環境ごとに確認し、旧成果物の実績をDWの検収に合算しない。
+
+The original goal was to organize AI work so that it could continue to a valid conclusion despite agent turnover. Parent-agent management and message relaying became a bottleneck. SD was developed as a communication foundation for this management model; DD pursued Dots-specific integration, which did not succeed as intended at the time. The developer then observed that some of the desired peer communication and resumption capabilities were already available natively in the developer's Dots environment. DW brought those capabilities together with the original management model. This is a change of means, not a change of the original purpose or a dependency chain. DW requires neither SD nor DD.
 
 ## 対象 / Who is this for?
 個人開発者、個人研究者、専門趣味の愛好家、個人事業主、管理者など、複数工程の仕事をAIチームへ任せたい人。単発の質問や雑談が主な用途なら、組織化は必須ではない。
