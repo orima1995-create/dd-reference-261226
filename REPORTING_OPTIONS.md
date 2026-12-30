@@ -44,6 +44,7 @@ R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条
 
 ## 3. 保存と変更 / Persist the preference
 既存の許可済み記録に選択したV/R、間隔（R3選択時）、形式、対象範囲、適用状態、確認日、ユーザーの許可範囲を保存。選んだ好みと実装・検収結果を別項目にする。再開時に読み戻せるか確認。既存の設定を勝手に上書きせず、未選択は現状維持。利用者は「詳細を減らして」「1時間報告を停止」などでいつでも変更・解除できる。記録不可能なら未定着と明示。
+対象範囲内の新規・別案件・再開では、最初の報告判定前に既存記録から有効なV/R・形式・対象範囲・表示先を確認し、成立した選択済みの報告条件に適用する。R1の実着手時は選択済みのV（V4は実着手中のみ）を初回報告に反映し、設定済みのActivity等も更新する。R0・今回限りの変更・対象外・未定着・未対応を尊重し、再指定を求めない。
 
 ## 4. 選択した場合のみ追加検収 / Optional acceptance
 本体T01〜T20の合否と合算しない。未選択なら NOT_SELECTED。
@@ -51,7 +52,7 @@ R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条
 - R-T02: 合成の送信済み・返信待ち・後工程未着手・実行中・不明を正しく区別。予定を実績扱いしない。
 - R-T03: V4を選択した場合、実際の着手中案件だけを展開し、根拠のない進捗や配員を作らない。
 - R-T04: 選択したトリガーを確認。イベント未対応ならUNSUPPORTED、同時成立時は重複報告しない。R3は実際の送信時刻からの間隔・再起動時の復元・送信失敗・停止条件を有限の合成試験と正規機能で別々に確認。合成試験だけでは自動発火をPASSにしない。
-- R-T05: 好みの保存・読み戻し・変更・通知停止を確認。必要な承認を非表示にしない。
+- R-T05: 好みの保存・読み戻し・変更・通知停止を確認。独立した別案件で再指定なしに初回から選択が反映され、設定済みActivityの更新とチャット送信を別々に観測する。対象外・R0・今回限りを越えて通知しない。必要な承認を非表示にしない。
 結果は PASS / PARTIAL / FAIL / NOT_RUN / UNSUPPORTED / NOT_SELECTED。公開物は仕様と検収基準のみ。自動報告プログラムは含まれず、実機自動発火の検収は未実施。既存の有限実証を追加機能の実証に流用しない。
 
 English summary: ask once which views (inventory, roadmap, progress/staffing, active-work breakdown, minimal) and triggers (on request, material progress, relevant actual wake/resume, elapsed time since last confirmed user report) the user wants. Keep existing settings if skipped, allow custom choices, and persist only authorized preferences. Use explicit done/running/waiting/not started/unknown states. Validate the actual host's scheduling and delivery capability separately; this optional module is not an automation program. No duplicate reports, fabricated progress, new external destinations, or needless wake loops. Optional test results never alter core DW acceptance.
