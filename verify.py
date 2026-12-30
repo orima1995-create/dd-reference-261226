@@ -15,6 +15,9 @@ expected={
     'ACTIVITY.md',
     'CONSULTATION_OPTIONS.md',
     'DW-Guide-JA.pdf',
+    'DW-routing.png',
+    'DW-selection.png',
+    'program-wake/check_selection.py',
     'DW-Report-Choice.md',
     'DW-Report-Preview.html',
     'DW-Report-Tests.md',
@@ -48,6 +51,16 @@ for doc in ("README.md", "FIRST_PRESENTATION.md", "START_HERE.txt"):
     positions = [msg.find(section) for section in sections]
     require(min(positions) >= 0 and positions == sorted(positions), doc+" presentation order")
     require(all(msg.find(k)>positions[-1] for k in ("報告だけ", "分担と報告", "見送り")), doc+" choices after examples")
+    team=msg[positions[1]:positions[2]]
+    automation=msg[positions[2]:positions[3]]
+    for concept in ("親集中型","固定の直列型","メッシュ型","原本","送料","固定","DW-routing.png"):
+        require(concept in team, doc+" missing communication comparison: "+concept)
+    for concept in ("合成","24回","通知候補","費用"):
+        require(concept in automation, doc+" missing selection scope: "+concept)
+    if doc!="START_HERE.txt":
+        for concept in ("15組","５組","２組","０回"):
+            require(concept in team, doc+" missing observation: "+concept)
+        require("DW-selection.png" in automation,doc+" missing selection figure")
     for item in ("報告だけ","分担と報告","プログラム通知","見送り"):
         require(item in msg, doc+" "+item)
 require("https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone" in (ROOT/"README.md").read_text(encoding="utf-8"), "distribution URL")
@@ -85,4 +98,4 @@ for mode in ("warm","cold"):
 require(sec(im["successor_read"])-sec(im["first_read"])==Decimal(str(im["read_interval_seconds"])),"read interval")
 require(sec(im["successor_display"])-sec(im["successor_read"])==Decimal(str(im["display_interval_seconds"])),"display interval")
 print(f"PASS: manifest {len(names)}/{len(expected)}, chain vectors 4/4, PNG SHA-256 / CRC / RGB, recorded time arithmetic")
-print("NOT TESTED: historical host events, agent execution, long-term operation, publication rights")
+print("NOT TESTED: comprehension by a new reader, historical host events, agent execution, long-term operation, publication rights")
