@@ -57,3 +57,6 @@ For people who want their Dot to coordinate multi-step work, retain project know
 - fixture.json: 合成PNG原本（base64）。
 - verify.py / MANIFEST.sha256: オフライン検証とパッケージ内ファイル指紋。
 公開参照・評価用。公開再配布ライセンスは指定していません。公式製品・世界初・恒常高速化・利用上限解除を主張しません。第三者環境での一括導入・長期復元・大容量引継ぎは未検収です。
+
+
+[任意補遺｜プログラムからのAndo通知とオフライン試験](program-wake/README.md)（本体の検収とは別。実起床は各環境で確認）
