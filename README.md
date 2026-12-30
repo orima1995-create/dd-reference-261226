@@ -13,6 +13,7 @@
 | DWを初見で理解・紹介・評価する / Understand or present DW | [DW overview and review guide](dots-awakening/README.md) |
 | 最新公開版の仕様・導入 / DW adoption | [v0.3.1 README](dots-awakening/v0.3.1/README.md) · [START_HERE](dots-awakening/v0.3.1/START_HERE.txt) |
 | 仕組み・実証・未達を確認 / Protocol and evidence | [PROTOCOL](dots-awakening/v0.3.1/PROTOCOL.md) · [EVIDENCE](dots-awakening/v0.3.1/EVIDENCE.md) · [ACCEPTANCE](dots-awakening/v0.3.1/ACCEPTANCE.md) |
+| 任意の低消費・壁打ち活用 / Optional consultation | [一時チャット・極小Codex・GitHub成果登録](dots-awakening/CONSULTATION_OPTIONS.md) |
 | SDの詳細・接合（SDを明示指定した場合） / SD-specific integration | [SD reference](SD_README.md) · [新SD START](review_drafts/2026-12-27-native-compatible/START.md) |
 
 ## DWの概要 / Overview

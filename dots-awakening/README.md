@@ -15,6 +15,8 @@ DWは、複数工程の仕事をDotsで継続・完遂するための独立し�
 5. [REPORTING_OPTIONS](v0.3.1/REPORTING_OPTIONS.md)：任意の報告設定と限界。
 6. [START_HERE](v0.3.1/START_HERE.txt)、[verify.py](v0.3.1/verify.py)、[fixture.json](v0.3.1/fixture.json)、[MANIFEST](v0.3.1/MANIFEST.sha256)：導入と配布物の整合性を確認する場合に参照。実機の再試験とは別。
 
+任意の活用トッピング：[報告設定](v0.3.1/REPORTING_OPTIONS.md) ／ [極小Codex利用・一時チャット壁打ち・GitHub成果登録](CONSULTATION_OPTIONS.md)。後者は利用者が希望する場合の補足で、固定版本体の変更や必須依存ではない。
+
 過去版は [v0.2](v0.2/README.md)、[v0.3](v0.3/README.md)。版の差分を求められた場合に読む。過去版と最新版の実績を混同しない。
 
 ## 一般紹介・プレゼンの構成 / Presentation scope
@@ -34,6 +36,8 @@ DWを主題とする。SDは開発経緯と概略を数文で説明するだけ�
 ## 導入する場合 / Adoption
 
 導入を明示的に依頼された場合だけ [v0.3.1 START_HERE.txt](v0.3.1/START_HERE.txt) に従い、固定版ディレクトリ全体を取得して正規機能の棚卸し・教育・有限実証・検収・定着を行う。既存の組織・記録・権限・費用・停止条件を保全する。閲覧だけで設定変更、起床、外部送信を行わない。
+
+導入時は任意の活用方法として [低消費・外部壁打ちトッピング](CONSULTATION_OPTIONS.md) も簡潔に紹介してよい。選択は利用者に委ね、未選択なら設定・外部送信・費用を変更しない。
 
 ## 初見AI受入条件 / Cold-reader acceptance
 
