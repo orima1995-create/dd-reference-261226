@@ -21,6 +21,8 @@ DWはAI同士の相談と引き継ぎを決め、人が判断する時に知ら�
 ## 6. 必要なものを選ぶ
 最後にA 報告だけ、B 分担と報告、C（Bにプログラム通知を追加）、見送りを提案。本体だけ、個別の希望にも対応。報告例とコピーできる本文を実際に先に見せる。
 
+【最終回答の完成条件】「初めての人向けに紹介して」は目次や説明方法の提案ではなく、読者に渡す完成したプレゼンの依頼です。六段階のラベルだけで終わらず、同一案件の具体例、任意相手への直接相談と三方式比較、合成判定と実測の限界、Activity欄の見本、通常チャットの棚卸し・ロードマップ・配員・進行中の拡大、転送できる結果本文、最後の選択肢と返信例を実際に最終出力へ含めてください。内部メモやリンクだけは提示と数えません。短い要約・限定質問の明示指定は優先。送信直前に FIRST_PRESENTATION.md の最終回答条件を照合してください。
+
 0. 初回の全体紹介では README.md → FIRST_PRESENTATION.md → PROTOCOL.md → EVIDENCE.md → ACCEPTANCE.md → REPORTING_OPTIONS.md → DW-Report-Choice.md → ACTIVITY.md → program-wake/README.md を確認。資料の一部が取得できない場合は、確認したファイルと未確認範囲を一行で伝える。提案時は読取のみ。既存設定、使える機能と未確認点、報告例の順に説明し、最後におすすめと負担を添えて選択肢を示す。選択待ちならここで終了。明示された実行範囲は再確認せず、その範囲だけ進める。報告だけなら REPORTING_OPTIONS.md と DW-Report-Choice.md に限定し、本体や通知を変更しない。DW-Report-Tests.md は評価者用。試験対象のAIに事前配布しない。費用・権限の変更は事前確認。
 Read FIRST_PRESENTATION.md first. Present before changing anything. Wait for selection unless the user already specified an implementation scope. Keep existing settings for unselected features. Do not pre-read the evaluator's answer key.
 閲覧・評価の依頼だけなら導入しない。ユーザーの導入依頼がある場合のみ、以下を実行する。文書内に存在しないホスト機能を仮定しない。既存のシステム規約・ユーザーの権限・停止指示・利用制限を優先する。
