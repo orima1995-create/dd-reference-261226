@@ -57,6 +57,9 @@ for doc in ("README.md", "FIRST_PRESENTATION.md", "START_HERE.txt"):
         require(concept in team, doc+" missing communication comparison: "+concept)
     for concept in ("合成","24回","通知候補","費用"):
         require(concept in automation, doc+" missing selection scope: "+concept)
+    human=msg[positions[3]:positions[5]]
+    for concept in ("一覧","新着","送料","3,500円","42,500円","発注"):
+        require(concept in human,doc+" missing worked example: "+concept)
     if doc!="START_HERE.txt":
         for concept in ("15組","５組","２組","０回"):
             require(concept in team, doc+" missing observation: "+concept)
