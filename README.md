@@ -9,19 +9,23 @@
 
 ## 開発経緯 / Development history
 
-**仕事の寿命を全うさせる管理体系 → 親AIの管理限界 → SD → DD → Dots内部の既存機能の発見 → DW**
+**仕事の寿命を全うさせる管理体系が原点。通信基盤と担当継承方式は、それぞれ異なる障害を解決するために生まれた。**
 
-1. **出発点 — 仕事を全うさせるAI組織:** AI個体を長く動かすことではなく、目的・工程・担当・検収・引継ぎを管理し、担当が交代しても仕事が完成または正当な停止に至るまで継続できる組織を目指した。
-2. **管理上の障害:** 親AIが担当間の相談・伝言・進捗回収まで一手に担う構造では、管理の負担が集中する。そこで実務担当（SA）が必要な相手と直接連携できる通信の仕組みを考えた。
-3. **SD:** この管理体系を成立させるため、担当間の直接通信・記録・信号を扱う基盤を開発した。通信そのものが最終目的ではない。
-4. **DD:** その構想をDots向けに最適化し、外部から連携・制御する方法を試みたが、目指した接合は当時成立しなかった。
-5. **発見と転換 — DW:** 外部基盤で実現しようとしていた担当間直接通信・再開の一部が、開発元のDots環境では既存の正規機能で実現可能だと分かった。そこで元の管理体系と確認できた内部機能を組み合わせ、外部ハーネスを要件としないDots Awakeningを体系化した。
+### 通信・管理の発展
 
-DWの中核思想は、通信基盤を作る途中で初めて生まれたものではない。最初からの目的である「仕事の寿命を全うさせる」を実現するため、手段を外部基盤から内部運用へ転換したものである。
+1. **出発点 — 固定担当制のAI組織:** 目的・工程・担当・検収を管理して仕事を全うさせる組織を目指した。当初は担当の交代を前提にせず、担当IDを固定し、同じ担当が仕事を継続する構想だった。
+2. **管理上の障害:** 親AIに担当間の相談・伝言・進捗回収が集中したため、実務担当（SA）同士で直接連携する仕組みを考えた。
+3. **SD:** この管理体系を成立させるための担当間通信・記録・信号の基盤を開発。通信そのものが最終目的ではない。
+4. **DD:** Dots向けの最適化を試みたが、外部からの目指した接合は当時成立しなかった。
+5. **DW:** 求めていた担当間通信・再開の一部が、開発元のDots環境では既存の正規機能で実現できると分かった。元の管理体系と確認できた内部機能を組み合わせ、外部ハーネス不要の運用プロトコルに発展した。
 
-これは開発の歴史であり、製品の依存関係ではない。DWの導入にSD・DDは不要。内部機能の利用可否は環境ごとに確認し、旧成果物の実績をDWの検収に合算しない。
+### 固定担当から仕事の継承へ
 
-The original goal was to organize AI work so that it could continue to a valid conclusion despite agent turnover. Parent-agent management and message relaying became a bottleneck. SD was developed as a communication foundation for this management model; DD pursued Dots-specific integration, which did not succeed as intended at the time. The developer then observed that some of the desired peer communication and resumption capabilities were already available natively in the developer's Dots environment. DW brought those capabilities together with the original management model. This is a change of means, not a change of the original purpose or a dependency chain. DW requires neither SD nor DD.
+別の障害として、同一の担当個体を維持し続けることが困難になった。そこで固定する対象を担当個体のIDから論理席・役割・案件記録へ転換した。実行担当は交代でき、新しい担当は記録・未完工程・原本参照から仕事を継承する。これは最初からの前提ではなく、固定担当制の限界への後発の解決策である。担当間通信の問題と、担当個体の継続性の問題は区別する。
+
+仕事の完遂という目的は一貫している。DWは現在のこれらの設計をまとめたものであり、SD・DDを必要としない。内部機能の利用可否は環境ごとに確認し、旧成果物の実績をDWの検収に合算しない。
+
+The original goal was to manage work to a valid conclusion, initially through stable agent identities and fixed assignments, not agent turnover. Parent-agent relaying became a bottleneck, leading to SD as a communication foundation, followed by DD's attempted Dots integration. The developer subsequently observed that some desired capabilities were available natively in the developer's Dots environment, leading to DW. Separately, sustaining the same agent identity became impractical, so the design shifted to persistent logical roles and work records with replaceable executing agents. Agent turnover was a later solution, not an original assumption. These are distinct design problems. DW requires neither SD nor DD.
 
 ## 対象 / Who is this for?
 個人開発者、個人研究者、専門趣味の愛好家、個人事業主、管理者など、複数工程の仕事をAIチームへ任せたい人。単発の質問や雑談が主な用途なら、組織化は必須ではない。
