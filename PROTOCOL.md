@@ -123,9 +123,20 @@ PMは工程監査官（ソクラテス×マジカル）の二つの視点を兼�
 
 担当：READY（起床し着手可能と確認）／RUNNING（実作業を観測）／WAITING（返信・条件待ち）／ENDED（終了を確認）／UNKNOWN（観測不能）。
 
-案件：READY（依存・権限が揃う）／ASSIGNED（配員のみ）／RUNNING（実作業観測）／REVIEW（成果検収中）／DONE（成果保存・採否確定）／HOLD（条件待ち）／UNKNOWN。
+案件：READY（依存・権限が揃う）／ASSIGNED（配員のみ）／RUNNING（実作業観測）／REVIEW（成果検収中）／DONE（成果保存・内部検収を含む案件の全完成条件が成立）／HOLD（条件待ち）／UNKNOWN。
 
 「配員済み」≠「実行中」、「成果報告」≠「検収完了」、「監視が動作」≠「担当が仕事中」。割合は実際に定義された分母がある時だけ表示する。
+
+### 完成した成果物を引き渡す（本体）
+
+成果物を伴う案件では、親／PMは完成時に次を確定し、読み戻す。報告トッピングの選択によらず、本体の完成条件とする。
+
+- 許可された既存の保存先へ完成物を確定保存し、成果物・版・固定URLまたは開けるファイル参照（可能ならSHA）・アクセス可能な相手を確認する。
+- 実際の検収と未確認点・残る別工程を記録する。下書き、送信完了、保留は完成扱いにしない。
+- 利用者が完成物を取り出せる入口（リンク・添付または許可された同等参照）と、必要な次の本人行動を残す。同一案件のActivityまたは既存の正式な同等台帳に、完成時刻・成果参照・検収・本人行動を記録する。保存先や入口を確認できない、必要な検収が未達なら該当工程は未完／HOLDとし、完成済みと表示しない。
+- 完成の連絡は [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md) の選択に従う。伝え方によって成果保存・検収・入口の記録を省かない。
+
+成果物の内部完成と、本人の確認・正式承認・案件全体の完成は別。本人の採否が案件自体の必須合格条件なら、その承認工程はHOLDのままにする。確認待ちだけを理由に完成した実務を再調査・再生成・再配員しない。投稿・既読・ACKは正式承認の証拠ではない。外部送信・公開・支払い・権限変更には別途許可が必要。
 
 ## 5. 親Dot / Lead の実行規約
 
@@ -145,7 +156,8 @@ ON authorized_new_request_or_start OR Lead_relevant_case_change_or_result OR sup
         refresh complete authorized portfolio and reconcile actual state before choosing further work
     if suitable capacity is available and another permitted independent READY task can progress:
         delegate cross-project reassignment according to priority; verify first real action
-    update configured Activity; evaluate selected reporting conditions
+    verify final deliverable handoff record before marking its work DONE; keep necessary human approval separate
+    update configured Activity or native equivalent; evaluate selected reporting and completion-delivery preferences
     if useful authorized oversight/work remains:
         repeat within allowed execution window, avoid duplicating PM
     else:

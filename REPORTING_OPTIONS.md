@@ -5,7 +5,7 @@ DW v0.3.1 | Optional | 2026-12-30
 
 ## 見せ方だけを切り替える
 
-[報告スタイル](DW-Report-Choice.md) は表示方法だけを指定する任意の追加設定です。報告内容V、時機R、詳細度、送信先、権限を維持します。利用者が希望した場合だけ有効です。今回限りの変更は次回に持ち越しません。[案内PDF](DW-Guide-JA.pdf) の８～11ページに例があります。
+[報告スタイル](DW-Report-Choice.md) は表示方法だけを指定する任意の追加設定です。報告内容V、時機R、詳細度、送信先、権限および完成連絡・確認案内の選択を維持します。利用者が希望した場合だけ有効です。今回限りの変更は次回に持ち越しません。[案内PDF](DW-Guide-JA.pdf) の８～11ページに例があります。
 
 ガイドの例では金曜20:30の資料待ちは一覧からの手動閲覧、21:00の比較は実際に着手してからV4で拡大。通信の正常待機は全案件の完了を意味しません。４案件のうち何件が完了したかと、比較の５工程のうち何工程が完了したかを分けます。
 
@@ -29,6 +29,29 @@ R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条
 
 表示形式: 短文 / 表 / 階層表示 / 自由指定。詳細度、通知対象、時間帯、報告先も任意設定。新しい外部送信先は別途承認を要する。必要な承認・重大障害・安全に関わる相談は好みとは別に、DW本体の規則とユーザーの通知条件に従って扱う。
 
+### 完成の伝え方と確認案内（任意、別々に選ぶ）
+
+成果物の保存・検収・開ける入口・Activity等への記録は [PROTOCOL.md](PROTOCOL.md) 第4節の本体義務。次の3方式は完成連絡の経路だけを選ぶ。
+
+| 選択 | 利用者が受け取るもの |
+|---|---|
+| 即時の短報＋成果（リンク・添付、提案上のおすすめ） | 完成時に日時・案件名、短い要点、成果入口、必要な次の本人行動。 |
+| 既存の定期まとめ | 保存と検収を待たせず、既存の許可済み定期報告で完成品ごとの入口と必要な本人行動をまとめる。 |
+| Activityのみ | チャットでの完了通知を省略し、完成日時・成果入口・検収・残る本人行動を台帳から取り出せるようにする。 |
+
+同時に複数の完成がある時は、送る方式なら一報にまとめ、成果ごとに個別の入口を示す。既に送った完成品を定期まとめで重複配送しない。配送・表示の未成立は失敗／不明として区別し、受領・確認済みと扱わない。
+
+完成連絡の選択はV/Rの進捗報告とは別。おすすめは提案であって自動有効化ではない。未選択、R0、停止、対象外、既存の許可範囲を尊重する。既存選択と新しい希望に衝突がある場合は確認し、推定で追加送信・設定変更しない。合意済み定期報告が存在しない、機能未対応なら新設せず、成立しない方式は未導入と明示し、次の正規再開で読み戻して既存の選択・許可の範囲で入口を示す。
+
+**本人に必要な確認の案内（別選択）**  
+完成し本来の引渡しが成立した成果のうち、実際に本人の行動（例：内容確認、採否判断）が必要だと判明し、まだ確認・辞退されていない品だけを、利用者が希望した既存の継続中・許可済み定期報告に載せる。
+
+- 提案上の初回機会は次の既存の日次報告。既存報告がない・終了済み・止められている・未対応の場合、新しいタイマーや報告を作ったり復活・延長したりせず、次の正規再開で対象を読み戻して、既存の選択・許可の範囲で表示するだけとし、定期案内は未導入と明示する。R0の要求時のみという選択や停止を越えて自動送信しない。
+- 案件・成果物ID・版を一つのキーにし、完成日・入口・必要な本人行動を一報にまとめる。既存の正本/台帳に、引渡し方式・送信/表示結果と確認時刻、本人の確認要否と根拠、前回案内確認時刻・次の既存報告機会・停止/延期条件を残す。別DBは不要。既読は確認済みではなく、未読・不明だけでも確認待ちとはしない。本来の配送失敗は配送として扱い、案内へ置き換えない。
+- 明示確認・辞退・取消・対象の版置換・行動不要で対象から除く（旧成果を破棄する指示ではない）。延期なら条件まで抑制。希望頻度・期限・時間帯を尊重し、対象0なら追加送信なし。同一報告周期の個別再通知、確認を探す無限ポーリング・空起床、完成済み実務の再実行をしない。
+
+本人受領・内容確認は外部公開・購入・支払い等の正式承認の代わりにならない。案件に必須の承認・期限は好みで隠さず、別の許可と既存通知条件に従い局所HOLD／相談する。
+
 ## 2. 事実の状態表示は必須 / Truthful status is not optional
 報告を出す場合は選んだ形式に関係なく実績・実行・待ち・未着手・不明を混同しない。
 - ✅ 実行済み: 当該操作の完了証拠あり。送信完了は相手の受領・返信・案件完成とは別。
@@ -45,7 +68,7 @@ R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条
 この例は個人の研究や実際の通信先・実時刻を含まない。
 
 ## 3. 保存と変更 / Persist the preference
-既存の許可済み記録に選択したV/R、間隔（R3選択時）、形式、対象範囲、適用状態、確認日、ユーザーの許可範囲を保存。選んだ好みと実装・検収結果を別項目にする。再開時に読み戻せるか確認。既存の設定を勝手に上書きせず、未選択は現状維持。利用者は「詳細を減らして」「1時間報告を停止」などでいつでも変更・解除できる。記録不可能なら未定着と明示。
+既存の許可済み記録に選択したV/R、間隔（R3選択時）、形式、完成連絡方式、確認案内の選択、対象範囲、適用状態、確認日、ユーザーの許可範囲を保存。選んだ好みと実装・検収結果を別項目にする。再開時に読み戻せるか確認。既存の設定を勝手に上書きせず、未選択は現状維持。利用者は「詳細を減らして」「1時間報告を停止」などでいつでも変更・解除できる。記録不可能なら未定着と明示。
 対象範囲内の新規・別案件・再開では、最初の報告判定前に既存記録から有効なV/R・形式・対象範囲・表示先を確認し、成立した選択済みの報告条件に適用する。R1の実着手時は選択済みのV（V4は実着手中のみ）を初回報告に反映し、設定済みのActivity等も更新する。R0・今回限りの変更・対象外・未定着・未対応を尊重し、再指定を求めない。対象が全業務なら同一案件に絞らず、PROTOCOL.md第5節の全案件棚卸しに基づいてV1〜V4のうち選択済みの項目を適用する。登録件数・実行可能性・実働を区別し、V4は実着手中だけを展開する。
 
 ## 4. 選択した場合のみ追加検収 / Optional acceptance
@@ -55,6 +78,7 @@ R0は追加イベント通知を無効にする排他的選択。R1〜R3はOR条
 - R-T03: V4を選択した場合、実際の着手中案件だけを展開し、根拠のない進捗や配員を作らない。
 - R-T04: 選択したトリガーを確認。イベント未対応ならUNSUPPORTED、同時成立時は重複報告しない。R3は実際の送信時刻からの間隔・再起動時の復元・送信失敗・停止条件を有限の合成試験と正規機能で別々に確認。合成試験だけでは自動発火をPASSにしない。
 - R-T05: 好みの保存・読み戻し・変更・通知停止を確認。独立した別案件で再指定なしに初回から選択が反映され、設定済みActivityの更新とチャット送信を別々に観測する。対象外・R0・今回限りを越えて通知しない。必要な承認を非表示にしない。
+完成連絡・確認案内を選択した場合、R-T04/R-T05の既存証拠欄で [ACCEPTANCE.md](ACCEPTANCE.md) の完成引渡し補助記録を検収する。新しい試験IDや本体・報告の合格分母を追加しない。
 結果は PASS / PARTIAL / FAIL / NOT_RUN / UNSUPPORTED / NOT_SELECTED。公開物は仕様と検収基準のみ。自動報告プログラムは含まれず、実機自動発火の検収は未実施。既存の有限実証を追加機能の実証に流用しない。
 
-English summary: ask once which views (inventory, roadmap, progress/staffing, active-work breakdown, minimal) and triggers (on request, material progress, relevant actual wake/resume, elapsed time since last confirmed user report) the user wants. Keep existing settings if skipped, allow custom choices, and persist only authorized preferences. Use explicit done/running/waiting/not started/unknown states. Validate the actual host's scheduling and delivery capability separately; this optional module is not an automation program. No duplicate reports, fabricated progress, new external destinations, or needless wake loops. Optional test results never alter core DW acceptance.
+English summary: ask once which views (inventory, roadmap, progress/staffing, active-work breakdown, minimal) and triggers (on request, material progress, relevant actual wake/resume, elapsed time since last confirmed user report) the user wants. Keep existing settings if skipped, allow custom choices, and persist only authorized preferences. Use explicit done/running/waiting/not started/unknown states. Validate the actual host's scheduling and delivery capability separately; this optional module is not an automation program. No duplicate reports, fabricated progress, new external destinations, or needless wake loops. Optional test results never alter core DW acceptance. Core completion requires verified saved deliverables, accessible references and an existing authorized record. Delivery channel (immediate, existing digest, or Activity only) and reminders are separate preferences; never infer review from read status or start a new schedule without authorization.
