@@ -45,27 +45,49 @@ for line in (ROOT/"MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
     names.add(n)
     require(sha((ROOT/n).read_bytes())==h,n)
 require(names==expected,"manifest coverage")
-for doc in ("README.md", "FIRST_PRESENTATION.md", "START_HERE.txt"):
-    msg=(ROOT/doc).read_text(encoding="utf-8")
-    sections = ['## 1. Dotsでできること', '## 2. DWで仕事をどう進めるか', '## 3. プログラムに任せられること', '## 4. 進捗をどう知らせるか', '## 5. 見せ方だけ変える', '## 6. 必要なものを選ぶ']
-    positions = [msg.find(section) for section in sections]
-    require(min(positions) >= 0 and positions == sorted(positions), doc+" presentation order")
-    require(all(msg.find(k)>positions[-1] for k in ("報告だけ", "分担と報告", "見送り")), doc+" choices after examples")
-    team=msg[positions[1]:positions[2]]
-    automation=msg[positions[2]:positions[3]]
-    for concept in ("親集中型","固定の直列型","メッシュ型","原本","送料","固定","DW-routing.png"):
-        require(concept in team, doc+" missing communication comparison: "+concept)
-    for concept in ("合成","24回","通知候補","費用"):
-        require(concept in automation, doc+" missing selection scope: "+concept)
-    human=msg[positions[3]:positions[5]]
-    for concept in ("一覧","新着","送料","3,500円","42,500円","発注"):
-        require(concept in human,doc+" missing worked example: "+concept)
-    if doc!="START_HERE.txt":
-        for concept in ("15組","５組","２組","０回"):
-            require(concept in team, doc+" missing observation: "+concept)
-        require("DW-selection.png" in automation,doc+" missing selection figure")
-    for item in ("報告だけ","分担と報告","プログラム通知","見送り"):
-        require(item in msg, doc+" "+item)
+# The public README is the worked six-section presentation. The short
+# FIRST_PRESENTATION and START_HERE documents deliberately have different roles.
+doc="README.md"
+msg=(ROOT/doc).read_text(encoding="utf-8")
+sections = ['## 1. Dotsでできること', '## 2. DWで仕事をどう進めるか', '## 3. プログラムに任せられること', '## 4. 進捗をどう知らせるか', '## 5. 見せ方だけ変える', '## 6. 必要なものを選ぶ']
+def ordered(msg, terms, label):
+    positions=[msg.find(t) for t in terms]
+    require(min(positions)>=0 and all(l<r for l,r in zip(positions,positions[1:])),label)
+    return positions
+def contains(msg, terms, label):
+    for term in terms: require(term in msg,label+" missing "+term)
+positions=ordered(msg,sections,doc+" presentation order")
+require(all(msg.find(k)>positions[-1] for k in ("報告だけ", "分担と報告", "見送り")),doc+" choices after examples")
+team=msg[positions[1]:positions[2]]
+automation=msg[positions[2]:positions[3]]
+human=msg[positions[3]:positions[5]]
+contains(team,("親集中型","固定の直列型","メッシュ型","原本","送料","固定","DW-routing.png"),doc+" communication comparison")
+contains(automation,("合成","24回","通知候補","費用"),doc+" selection scope")
+contains(human,("一覧","新着","送料","3,500円","42,500円","発注"),doc+" worked example")
+contains(team,("15組","５組","２組","０回"),doc+" observation")
+require("DW-selection.png" in automation,doc+" missing selection figure")
+contains(msg,("報告だけ","分担と報告","プログラム通知","見送り"),doc+" choices")
+# FIRST_PRESENTATION is now the sole initial explanation guide, not a
+# duplicate of the six sections. Preserve equivalent order/scope checks.
+doc="FIRST_PRESENTATION.md"
+msg=(ROOT/doc).read_text(encoding="utf-8")
+positions=ordered(msg,("## 1. 冒頭から判断まで、理解を段階的に深める","## 2. 一つの利用例（架空）","## 3. 詳細を求められたら根拠と具体物を出す","## 4. 最終出力と導入"),doc+" presentation order")
+ordered(msg[positions[0]:positions[1]],("キャッチコピー","そもそも何か","なぜ必要か","どう変わるか","実際に使うとどうなるか"),doc+" explanation order")
+intro=msg[positions[0]:positions[1]]
+contains(intro,("親集中","固定直列","メッシュ","任意相手","観測","未確認","架空","権限"),doc+" explanation boundaries")
+example=msg[positions[1]:positions[2]]
+contains(example,("50,000円","42,000円","39,000円","送料未着","原本担当","送料担当","東社だけ保留","固定版原本","Activity","新着","3,000円","3,500円","42,500","500円","発注はしていない"),doc+" worked example")
+ordered(example,("北社・南社・東社","Activity欄","プログラムは新着候補","最後に必要なものだけ選ぶ"),doc+" example order")
+contains(example,("24回","候補3","処理済18","重複3","費用","未実証","報告のみ","本体＋報告","プログラム通知","本体のみ","見送り","明示された選択までは変更しない"),doc+" evidence and options")
+contains(msg,("15組中5","固定外2は内数","親本文中継0","開発元の結果は導入先の保証ではない","取得不能箇所は明記","未選択部分を変更しない"),doc+" scope")
+# START_HERE routes the initial proposal and the authorized adoption path.
+doc="START_HERE.txt"
+msg=(ROOT/doc).read_text(encoding="utf-8")
+ordered(msg,("【人間向け / For users】","【AI向け / For the adopting AI】","FIRST_PRESENTATION.md を初回説明の唯一の手順","1. 本体選択時は","2. 現在の正規機能","2a. 報告トッピング:","2b. 任意の入口補助","3. Leadと内部PMの役割","4. 既に許可された低リスクの実案件","4a. 直通","5. ACCEPTANCE.mdのT01〜T20","6. 成立した運用だけ","7. 導入結果を"),doc+" adoption order")
+contains(msg,("選択・許可がない限り設定変更なし","既存設定と案件を保全","選択済みの内容を再質問しない","未回答で本体導入を止めない","ユーザーの同意範囲で","開発元の実績を自環境の合格に転記しない","許可済みの永続記録","停止理由","既存の指示・選択済み報告・権限を置き換えない","本人が明示選択し許可","全案件棚卸し","他案件にも","実着手を確認する","不要な起床・重複配員"),doc+" consent and adoption boundaries")
+# Guard the corrected direction in both reader-facing evidence statements.
+contains((ROOT/"README.md").read_text(encoding="utf-8"),("Aが16→36秒と増え、Bが20→12秒と減りました",),"README comparison directions")
+contains((ROOT/"EVIDENCE.md").read_text(encoding="utf-8"),("Aの受渡は親経由16→直通36秒（増加）、Bは親経由20→直通12秒（減少）",),"EVIDENCE comparison directions")
 require("https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone" in (ROOT/"README.md").read_text(encoding="utf-8"), "distribution URL")
 o=json.loads((ROOT/"observations.json").read_bytes())
 for v in o["vectors"]:

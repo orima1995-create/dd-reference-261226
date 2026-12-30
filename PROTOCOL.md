@@ -141,8 +141,10 @@ ON authorized_new_request_or_start OR Lead_relevant_case_change_or_result OR sup
         assign PM using native capability; verify first real action
     delegate next permitted operational work to PM for task management and assignment, or handle independent portfolio-management task; avoid duplicate assignments
     verify actual progress; save checkpoints and resume conditions
-    if a new result was collected during this pass:
+    if a new result was collected, a seat was released, or a blocker materially changed during this pass:
         refresh complete authorized portfolio and reconcile actual state before choosing further work
+    if suitable capacity is available and another permitted independent READY task can progress:
+        delegate cross-project reassignment according to priority; verify first real action
     update configured Activity; evaluate selected reporting conditions
     if useful authorized oversight/work remains:
         repeat within allowed execution window, avoid duplicating PM
@@ -185,7 +187,7 @@ PMは工程監査官として、着手条件と最終合格条件の混同、途
 |---|---|---|
 | 実務で追加専門性が必要 | SA→SA | 許可済みの具体的依頼。休止席は正式機能がある時のみ起床 |
 | 成果提出・差戻し・依存解除 | SA→PM | 工程状態が変化し、PMが判断する必要がある時 |
-| PMの成果・重大障害・承認要求 | PM→Lead | 親の判断、全体統合、次案件への配員が必要な時 |
+| PMの成果・担当完了／空き／停滞の状態変化・重大障害・承認要求 | PM→Lead | 親の判断、全体統合、横断配員が必要な時、または委任範囲の次のREADYに割り当てられない空き席が生じた時 |
 | PM終了後の未担当READY工程 | Lead→PM | 既存担当で進められずPM判断が必要、かつ正式な起床/配員が可能な時 |
 | 親/PMが同時に終了 | 既存の正式イベント・定期再開 | ホストで利用可能な場合のみ。記録から復元 |
 | READYなし | なし | 正当な待機。空起床しない |
