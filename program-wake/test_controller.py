@@ -96,5 +96,16 @@ class Wake(unittest.TestCase):
         self.assertEqual(c.receipt(c.parse_response(text, 2)), "abc")
 
 
+class Contract(unittest.TestCase):
+    def test_recipient_list(self):
+        with patch.object(c, "mcp_call", side_effect=[
+                {}, {"structuredContent": {"message_id": "m1"}}]) as rpc:
+            result = c.send_dm("mock", "one", "demo", "key")
+        args = rpc.call_args.args[2]["arguments"]["request"]
+        self.assertEqual(args["member_ids"], ["one"])
+        self.assertNotIn("member_id", args)
+        self.assertEqual(c.receipt(result), "m1")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -88,7 +88,7 @@ def send_dm(key, member_id, text, idempotency_key):
     mcp_call(key, "initialize", {"protocolVersion": "2025-03-26", "capabilities": {},
              "clientInfo": {"name": "your-controller", "version": "0.1"}})
     return mcp_call(key, "tools/call", {"name": "send_message", "arguments": {"request": {
-        "kind": "direct", "member_id": member_id, "markdown_content": text,
+        "kind": "direct", "member_ids": [member_id], "markdown_content": text,
         "idempotency_key": idempotency_key}}}, req_id=2)
 
 

@@ -10,13 +10,43 @@ def require(condition, label):
 def sha(b): return hashlib.sha256(b).hexdigest()
 def gitblob(b): return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 require(sha(b"abc")=="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA-256 self-test")
+expected={
+    'ACCEPTANCE.md',
+    'ACTIVITY.md',
+    'CONSULTATION_OPTIONS.md',
+    'DW-Guide-JA.pdf',
+    'DW-Report-Choice.md',
+    'DW-Report-Preview.html',
+    'DW-Report-Tests.md',
+    'EVIDENCE.md',
+    'FIRST_PRESENTATION.md',
+    'MAINTENANCE.md',
+    'PROTOCOL.md',
+    'README.md',
+    'REPORTING_OPTIONS.md',
+    'START_HERE.txt',
+    'fixture.json',
+    'observations.json',
+    'program-wake/.gitignore',
+    'program-wake/README.md',
+    'program-wake/activity-summary.js',
+    'program-wake/controller.py',
+    'program-wake/test_controller.py',
+    'program-wake/test_exclusive.py',
+    'verify.py'
+}
 names=set()
 for line in (ROOT/"MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
     h,n=line.split("  ",1)
-    require(n not in names and Path(n).name==n and n!="MANIFEST.sha256","manifest name")
+    require(n in expected and n not in names,"manifest name")
     names.add(n)
     require(sha((ROOT/n).read_bytes())==h,n)
-require(names=={"REPORTING_OPTIONS.md","START_HERE.txt","README.md","PROTOCOL.md","ACCEPTANCE.md","EVIDENCE.md","observations.json","fixture.json","verify.py","DW-Guide-JA.pdf","DW-Report-Choice.md","DW-Report-Preview.html","DW-Report-Tests.md","FIRST_PRESENTATION.md"},"manifest coverage")
+require(names==expected,"manifest coverage")
+for doc in ("README.md", "FIRST_PRESENTATION.md", "START_HERE.txt"):
+    msg=(ROOT/doc).read_text(encoding="utf-8")
+    for item in ("報告だけ","分担と報告","プログラム通知","見送り"):
+        require(item in msg, doc+" "+item)
+require("https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone" in (ROOT/"README.md").read_text(encoding="utf-8"), "distribution URL")
 o=json.loads((ROOT/"observations.json").read_bytes())
 for v in o["vectors"]:
     require(sha(v["text"].encode("utf-8"))==v["sha256"],v["id"])
@@ -50,5 +80,5 @@ for mode in ("warm","cold"):
     require(sec(c["receive"])-sec(c["send"])==Decimal(c["seconds"]),mode+" interval")
 require(sec(im["successor_read"])-sec(im["first_read"])==Decimal(str(im["read_interval_seconds"])),"read interval")
 require(sec(im["successor_display"])-sec(im["successor_read"])==Decimal(str(im["display_interval_seconds"])),"display interval")
-print("PASS: manifest 14/14, chain vectors 4/4, PNG SHA-256 / CRC / RGB, recorded time arithmetic")
+print(f"PASS: manifest {len(names)}/{len(expected)}, chain vectors 4/4, PNG SHA-256 / CRC / RGB, recorded time arithmetic")
 print("NOT TESTED: historical host events, agent execution, long-term operation, publication rights")

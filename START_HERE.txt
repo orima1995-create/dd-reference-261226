@@ -4,17 +4,17 @@ DOTS AWAKENING (DW) v0.3.1 — START HERE
 
 【人間向け / For users】
 DW-Guide-JA.pdf で会話例を確認できます。次の一文を添えてパッケージを渡してください。
-「このDWを読み、私の環境で使える機能と制約を説明してください。おすすめの構成と報告例を見せ、私が選ぶまで設定を変えないでください。」
+「このDWを読み、私の環境で使える機能、プログラム通知を含む選択肢と制約を説明してください。おすすめの構成と報告例を見せ、私が選ぶまで設定を変えないでください。」
 選択後は「その案で実装して。通知は今のまま」などと指示します。見送りも可能です。
 Ask your AI to present a recommendation, tradeoffs and a sample before making changes. Then choose what to implement.
 
 【AI向け / For the adopting AI】
 チャットでの初回説明は、選択に必要な本文を先にその場で提示する。PDF・ZIP・リンクはその後に添える。チャットだけでも選べるよう、結論、選択肢、制約、具体例、返答例を含める。資料名や収録一覧だけで説明を終えない。
 
-0. 変更前に FIRST_PRESENTATION.md を読む。提案時は読取のみ。既存設定、利用可能な機能と未確認点、選択肢、おすすめ、負担、報告例を提示する。選択待ちならここで終了。明示された実行範囲は再確認せず、その範囲だけ進める。報告だけなら REPORTING_OPTIONS.md と DW-Report-Choice.md に限定し、本体や通知を変更しない。DW-Report-Tests.md は評価者用。試験対象のAIに事前配布しない。費用・権限の変更は事前確認。
+0. 初回の全体紹介では README.md → FIRST_PRESENTATION.md → PROTOCOL.md → EVIDENCE.md → ACCEPTANCE.md → REPORTING_OPTIONS.md → DW-Report-Choice.md → ACTIVITY.md → program-wake/README.md を確認。前の会話を知らない読者にも、A 報告だけ、B 分担と報告、C 分担と報告＋プログラム通知、見送りの4つを示す。Cは紹介するが選択なしで実行しない。資料の一部が取得できない場合は、確認したファイルと未確認範囲を一行で伝える。提案時は読取のみ。既存設定、利用可能な機能と未確認点、選択肢、おすすめ、負担、報告例を提示する。選択待ちならここで終了。明示された実行範囲は再確認せず、その範囲だけ進める。報告だけなら REPORTING_OPTIONS.md と DW-Report-Choice.md に限定し、本体や通知を変更しない。DW-Report-Tests.md は評価者用。試験対象のAIに事前配布しない。費用・権限の変更は事前確認。
 Read FIRST_PRESENTATION.md first. Present before changing anything. Wait for selection unless the user already specified an implementation scope. Keep existing settings for unselected features. Do not pre-read the evaluator's answer key.
 閲覧・評価の依頼だけなら導入しない。ユーザーの導入依頼がある場合のみ、以下を実行する。文書内に存在しないホスト機能を仮定しない。既存のシステム規約・ユーザーの権限・停止指示・利用制限を優先する。
-1. README.md → PROTOCOL.md（全節）→ ACCEPTANCE.md → REPORTING_OPTIONS.md → EVIDENCE.md → observations.json → fixture.json → verify.py → MANIFEST.sha256 の順で読む。取得不能なファイルは明示。READMEの記憶箱・担当交代の追加規則を基礎仕様に統合する。日本語を理解し、回答・教育は利用者の言語に合わせる。
+1. 本体選択時は README.md → PROTOCOL.md（全節）→ ACCEPTANCE.md → REPORTING_OPTIONS.md → EVIDENCE.md → observations.json → fixture.json → verify.py → MANIFEST.sha256 の順で読む。取得不能なファイルは明示。READMEの記憶箱・担当交代の追加規則を基礎仕様に統合する。日本語を理解し、回答・教育は利用者の言語に合わせる。
 2. 現在の正規機能、既存案件、担当、記憶、権限、予算、停止条件を棚卸し。現状と復元方法を記録し、重複した組織・台帳を作らない。
 2a. 報告トッピング: REPORTING_OPTIONS.mdに従い、既存の希望を優先して、表示内容・報告タイミング・形式を必要な場合だけ一度ユーザーに選んでもらう。任意で後から設定可。未回答で本体導入を止めない。新たな自動報告は明示選択と実機検収がある場合のみ有効化する。事実と予定の区別は常に必須。
 3. Leadと内部PMの役割を分け、既存の適切な席を再利用。利用可能な枠を超えず、必要な担当だけを起動する。Leadは第5節、PMは第5A節、全担当は第3節と引継ぎ規則を学ぶ。理解したか、具体的な業務判断の例で確認する。
