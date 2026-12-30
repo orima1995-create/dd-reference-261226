@@ -64,14 +64,22 @@ def contains(msg, terms, label):
     for term in terms: require(term in msg,label+" missing "+term)
 positions=ordered(msg,sections,doc+" presentation order")
 require(all(msg.find(k)>positions[-1] for k in ("報告だけ", "分担と報告", "見送り")),doc+" choices after examples")
+evidence_at=msg.find("## 別の検証：開発元で確認できたこと")
+require(positions[4]<evidence_at<positions[5],doc+" worked example before separate evidence")
 team=msg[positions[1]:positions[2]]
 automation=msg[positions[2]:positions[3]]
-human=msg[positions[3]:positions[5]]
-contains(team,("親集中型","固定の直列型","メッシュ型","原本","送料","固定","DW-routing.png"),doc+" communication comparison")
-contains(automation,("合成","24回","通知候補","費用"),doc+" selection scope")
-contains(human,("一覧","新着","送料","3,500円","42,500円","発注"),doc+" worked example")
-contains(team,("15組","５組","２組","０回"),doc+" observation")
-require("DW-selection.png" in automation,doc+" missing selection figure")
+human=msg[positions[3]:evidence_at]
+evidence=msg[evidence_at:positions[5]]
+contains(team,("親集中型","固定の直列型","メッシュ型","原本","往復料金","最新時刻表","固定","DW-routing.png"),doc+" communication comparison")
+contains(automation,("新着","重複","候補の判定と通知まで","取得失敗"),doc+" selection scope")
+contains(human,("一覧","新着","最新時刻表待ち","5,400円","4,600円","800円","20分","10:30","10:50","予約・購入はしていません"),doc+" worked example")
+contains(msg[:evidence_at],("水族館","2人","11時","6,000円","金曜","土曜"),doc+" scenario conditions")
+timeline_at=human.find("| 金曜の調査時計 |")
+require(timeline_at>=0,doc+" timeline table")
+ordered(human[timeline_at:],("19:00","20:00","20:30","21:00","21:10"),doc+" single timeline")
+contains(human,("2/5","3/5","5/5","1/2","2/2"),doc+" independently counted steps and routes")
+require(not any(k in msg[:evidence_at] for k in ("北社","南社","東社","送料")),doc+" stale company case in main story")
+contains(evidence,("合成試験（通知候補と残作業の判定）","実測（担当間連携と作業）","24回","処理済み18回","重複３回","通知候補","費用","15組","５組","２組","０回","42件","work-check/README.md","DW-selection.png"),doc+" separate evidence")
 contains(msg,("報告だけ","分担と報告","プログラム通知","見送り"),doc+" choices")
 contains(human,("DW-activity.png","正常待機","取得異常","手動","ズーム"),doc+" reporting views")
 contains(msg,("全17ページ","PDFの11ページ","work-check/README.md"),doc+" reader guide")
@@ -84,10 +92,11 @@ ordered(msg[positions[0]:positions[1]],("キャッチコピー","そもそも何
 intro=msg[positions[0]:positions[1]]
 contains(intro,("親集中","固定直列","メッシュ","任意相手","観測","未確認","架空","権限"),doc+" explanation boundaries")
 example=msg[positions[1]:positions[2]]
-contains(example,("50,000円","42,000円","39,000円","送料未着","原本担当","送料担当","東社だけ保留","固定版原本","Activity","新着","3,000円","3,500円","42,500","500円","発注はしていない"),doc+" worked example")
-ordered(example,("北社・南社・東社","Activity欄","プログラムは新着候補","最後に必要なものだけ選ぶ"),doc+" example order")
-contains(example,("24回","候補3","処理済18","重複3","費用","未実証","報告のみ","本体＋報告","プログラム通知","本体のみ","見送り","明示された選択までは変更しない"),doc+" evidence and options")
-ordered(example,("09:00","09:05","10:00","10:30","11:00","11:10"),doc+" single timeline")
+contains(example,("水族館","2人","11時","6,000円","金曜","土曜","5,400円","4,600円","10:30","10:50","800円","20分","時刻表待ち","バスの到着条件だけ保留","交通担当","料金担当","固定版原本","Activity","新着","2/5","3/5","5/5","1/2","2/2","予約・購入はしていません"),doc+" worked example")
+ordered(example,("19:00","19:05","20:00","20:30","21:00","21:10","別の検証","最後に必要なものだけ選ぶ"),doc+" single timeline and evidence boundary")
+evidence_at=example.find("別の検証")
+require(evidence_at>0 and not any(k in example[:evidence_at] for k in ("北社","南社","東社","送料")),doc+" stale company case in main story")
+contains(example[evidence_at:],("24回","候補3","処理済18","重複3","費用","未実証","42件","報告のみ","本体＋報告","プログラム通知","本体のみ","見送り","明示された選択までは変更しない"),doc+" evidence and options")
 contains(example,("手動","実着手後","V4","20→12秒","16→36秒","人の指摘"),doc+" observations")
 contains(msg,("15組中5","固定外2は内数","親本文中継0","開発元の結果は導入先の保証ではない","取得不能箇所は明記","未選択部分を変更しない"),doc+" scope")
 # START_HERE routes the initial proposal and the authorized adoption path.
