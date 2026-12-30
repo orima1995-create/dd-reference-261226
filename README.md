@@ -1,5 +1,12 @@
 # Dots Awakening (DW) — AIチームの仕事を持続させる
 
+**はじめての方へ**　[導入と報告を選ぶPDF](dots-awakening/v0.3.1/DW-Guide-JA.pdf) ・ [AIに渡す入口](dots-awakening/v0.3.1/START_HERE.txt) ・ [表示の見本](dots-awakening/v0.3.1/DW-Report-Preview.html)
+
+「このDWを読み、私の環境で使える機能と制約を説明してください。おすすめの構成と報告例を見せ、私が選ぶまで設定を変えないでください。」
+
+提案の後で「その案で実装して」と範囲を指定できます。説明を読むだけなら設定は変わりません。報告だけを試す場合は[見せ方の選択](dots-awakening/v0.3.1/DW-Report-Choice.md)へ。
+
+
 **Work continuity, not agent uptime. AIの寿命と仕事の寿命を切り離す。**
 
 この公開リポジトリの現在の紹介・評価の主題は **Dots Awakening (DW / 覚醒編)** です。DWは、Dotsの利用可能な正規機能で、親・内部PM・実務担当の役割分担、担当間の直接連携、必要時の起床、仕事の引継ぎ・検収・再開を行う非公式の運用プロトコルです。外部ハーネスやSDは必須ではありません。

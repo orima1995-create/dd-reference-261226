@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DW｜報告を読み比べる</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#152f32;font:16px/1.7 system-ui,sans-serif}main{max-width:920px;padding:30px 18px 60px;margin:auto}header{border-top:5px solid #136e63;padding-top:13px}small,label{font-size:13px;color:#476261;font-weight:650}h1{font-size:clamp(24px,5vw,36px);letter-spacing:-.03em;margin:5px 0}p{margin:6px 0 15px}nav,footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,select{font:inherit;font-size:15px;background:white;color:#163e40;border:1px solid #aebfba;border-radius:9px;padding:10px 13px;min-height:46px;cursor:pointer;max-width:100%}button[aria-pressed=true],#copy{background:#08584f;color:white;border-color:#08584f}button:focus-visible,select:focus-visible{outline:3px solid #c77523}section{margin-top:19px}article{background:#fff;border:1px solid #d5dfd9;border-radius:16px;padding:clamp(15px,4vw,30px);margin:17px 0}h2{font-size:21px;line-height:1.55;margin:10px 0}#body{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;user-select:text}figure{background:#f2f7f5;padding:15px;margin:14px 0;border-radius:10px}figcaption{font-weight:bold;margin-bottom:12px}.bar{display:grid;grid-template-columns:28px 1fr 63px;align-items:center;gap:6px;margin:8px 0}.track{background:#e0e8e6;border-left:1px solid #365456}.bar b{display:block;background:#658581;height:21px}.bar:last-of-type b{background:#007465}.tile{background:white;padding:9px 12px;border-left:4px solid #107467;margin:8px 0}.wait{border-color:#b66e23}#hint{font-size:14px;margin:12px 0;color:#435f5b}textarea{width:100%;font:inherit;color:inherit;background:white;border:1px solid #aebfba;padding:10px;border-radius:10px}#status{font-size:14px}#settings{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input{accent-color:#00675a;width:18px;height:18px;vertical-align:middle}hr{border:0;border-top:1px solid #d0dad4;margin:23px 0}
+</style>
+<main><header><small>DW　/　報告スタイルの試作　　01</small><h1>同じ事実を、どう伝える？</h1><p>架空の例を切り替えて、見やすさと転送のしやすさを比べてください。</p></header>
+<div id="settings"><label for="scene">場面</label><select id="scene"><option>プレゼン｜3方式の比較</option><option>進捗｜残り1項目</option><option>障害｜並行できる仕事</option><option>引き継ぎ｜次の担当へ</option><option>完了｜成果の受け渡し</option></select><label><input type="checkbox" id="fail"> 図を表示できない</label></div>
+<section><nav id="modes" aria-label="表示形式"></nav></section>
+<article><small id="meta"></small><h2 id="title"></h2><div id="viz"></div><div id="body"></div><footer><button id="copy">本文をコピー</button><span id="status" role="status"></span></footer><textarea hidden id="manual" readonly rows="6" aria-label="手動コピー用"></textarea></article>
+<p id="hint"></p><hr>
+<h2>この形式をDotsに頼む</h2><label for="scope">適用範囲　</label><select id="scope"><option>今回だけ</option><option>この案件だけ</option><option>今後の標準</option></select>
+<p></p><textarea rows="5" readonly id="cmd" aria-label="Dotsへの指示"></textarea><button id="take">指示をコピー</button><span id="msg" role="status"></span><p><small>これはローカルの見本です。実際のDotsの設定や通知先には触れません。既存形式は例示です。図はHTMLで描画しています。</small></p></main>
+<script>
+const $=id=>document.getElementById(id), modes=['0 既存例','1 文章','2 図中心','3 図＋全文','4 自動'];
+let mode=4;
+const data=[
+['同条件ではCが最短','A 80秒、B 60秒、C 45秒。別条件のD 32秒。Eは未計測。','同じ品質・同じ測定区間の3方式では、Cが45秒で最短でした。Aは80秒、Bは60秒で、CはAより35秒短縮しました。Dの32秒は測定区間が異なり、Eは未計測のため比較から除外しました。各方式1回の試行です。継続採用の前に再測定します。','同条件で各1回。C 45秒、B 60秒、A 80秒。D 32秒は別条件、Eは未計測。再測定後に採否を決めます。'],
+['復旧試験はデータ待ち','進捗 4/5。復旧用データ待ち。','15:00時点で移行試験は5項目中4項目に合格。全体は未完了です。残る復旧試験は、データが届き次第、運用班が実施します。利用者の対応は不要です。','15:00、移行試験は4/5合格。残りは復旧用データ待ち。受領後に運用班が実施。利用者の対応は不要です。'],
+['調査は継続、実装だけ承認待ち','設計済み。調査中、実装は保留。','15:00時点で設計は完了し、調査は継続中です。実装には責任者の承認が必要です。調査と実装が両方終わった後に統合できます。責任者は実装の可否を回答してください。','15:00、設計済み。調査は継続中。責任者は実装の可否を回答してください。調査と実装の完了後に統合します。'],
+['未確認の1件を次の担当へ','照合2/3。残りは原本待ち。','校正担当の方へ。15:00時点で原稿3件のうち2件は照合済みです。残る原稿Cは原本が届いてから照合し、差分を共有台帳に記入してください。確認前の公開は保留してください。','15:00、2/3件を照合済み。校正担当は原本受領後に原稿Cを照合し、差分を共有台帳へ。確認前の公開は保留です。'],
+['照合が完了しました','照合3/3完了。','16:00に原稿3件すべての照合が完了しました。差分は共有台帳「校正結果」に記録済みです。公開作業は今回の範囲外です。','16:00、原稿3/3件の照合完了。差分は共有台帳「校正結果」に記録。公開は対象外です。']];
+const rows=[['合格　4項目','データ待ち　復旧試験1項目'],['設計済み → 調査中','設計済み → 実装は承認待ち','統合条件　調査と実装の両方が完了'],['照合済み　原稿A・B','原本待ち　原稿C']];
+modes.forEach((m,i)=>{let b=document.createElement('button');b.textContent=m;b.onclick=()=>{mode=i;draw()};$('modes').append(b)});
+function draw(){
+let n=$('scene').selectedIndex,d=data[n],v=mode===4?(n===0?3:1):mode,ask=v===2||v===3,chart=ask&&!$('fail').checked&&n!==4;
+[...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(mode===i)));
+$('meta').textContent='架空例　/　'+modes[mode]+(mode===4?' → '+modes[v]:'');
+$('title').textContent=d[0];$('viz').innerHTML='';
+if(chart){let content=n===0?'<figcaption>処理時間（秒）　短いほど速い</figcaption>'+[80,60,45].map((t,i)=>'<div class="bar"><span>'+'ABC'[i]+'</span><div class="track"><b style="width:'+t+'%"></b></div><span>'+t+' 秒</span></div>').join('')+'<small>0〜100秒の共通尺度　／　各1回</small>':rows[n-1].map(x=>'<div class="tile '+(x.includes('待ち')?'wait':'')+'">'+x+'</div>').join('');$('viz').innerHTML='<figure>'+content+'</figure>'}
+$('body').textContent=v===0?d[1]:chart&&v===2?d[3]:d[2];
+$('hint').textContent=ask&&!chart?(n===4?'単一の結論なので、図を加えず完了範囲を明示します。':'表示できない図を外して、本文に必要な事実を戻しました。'):['従来の短報を模した例。実際の設定は変更しません。','本文だけで伝わります。貼り付け先で画像や表を整える必要はありません。','図が中心。本文は要点と制約に絞ります。','図は理解のため、本文は転送のため。図を外しても判断できます。'][v];
+$('cmd').value=['今回の回答だけに適用。','この案件に限って適用。','今後の標準に希望。保持できない場合は適用範囲を教えて。'][$('scope').selectedIndex]+['報告は導入前の様式で。','報告を通常の文章だけで。カードや図にせず、そのまま転送できる形で。','報告は図中心。結論・重要値・例外・必要な行動は本文にも残して。','役立つ図と、図がなくてもそのまま転送できる連続した本文を出して。','報告の見せ方は自動で。通常の進捗・障害・完了・引き継ぎは短い文章、比較や複雑なプレゼンは図と単独で転送できる本文で。'][mode]+'報告項目・タイミング・送信先は維持。'+(mode>1?'図が使えなければ本文で。':'');
+$('manual').hidden=true;$('status').textContent=$('msg').textContent='';
+}
+async function copy(cmd){const s=cmd?$('cmd').value:$('body').textContent,el=$(cmd?'msg':'status');try{await navigator.clipboard.writeText(s);el.textContent=' コピーしました'}catch{let a=$(cmd?'cmd':'manual');a.hidden=false;a.value=s;a.focus();a.select();el.textContent=' 選択した文章をコピーしてください'}}
+$('copy').onclick=()=>copy(false);$('take').onclick=()=>copy(true);['scene','fail','scope'].forEach(i=>$(i).onchange=draw);draw();
+</script></html>

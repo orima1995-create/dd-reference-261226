@@ -16,7 +16,7 @@ for line in (ROOT/"MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
     require(n not in names and Path(n).name==n and n!="MANIFEST.sha256","manifest name")
     names.add(n)
     require(sha((ROOT/n).read_bytes())==h,n)
-require(names=={"REPORTING_OPTIONS.md","START_HERE.txt","README.md","PROTOCOL.md","ACCEPTANCE.md","EVIDENCE.md","observations.json","fixture.json","verify.py"},"manifest coverage")
+require(names=={"REPORTING_OPTIONS.md","START_HERE.txt","README.md","PROTOCOL.md","ACCEPTANCE.md","EVIDENCE.md","observations.json","fixture.json","verify.py","DW-Guide-JA.pdf","DW-Report-Choice.md","DW-Report-Preview.html","DW-Report-Tests.md","FIRST_PRESENTATION.md"},"manifest coverage")
 o=json.loads((ROOT/"observations.json").read_bytes())
 for v in o["vectors"]:
     require(sha(v["text"].encode("utf-8"))==v["sha256"],v["id"])
@@ -50,5 +50,5 @@ for mode in ("warm","cold"):
     require(sec(c["receive"])-sec(c["send"])==Decimal(c["seconds"]),mode+" interval")
 require(sec(im["successor_read"])-sec(im["first_read"])==Decimal(str(im["read_interval_seconds"])),"read interval")
 require(sec(im["successor_display"])-sec(im["successor_read"])==Decimal(str(im["display_interval_seconds"])),"display interval")
-print("PASS: manifest 9/9, chain vectors 4/4, PNG SHA-256 / CRC / RGB, recorded time arithmetic")
+print("PASS: manifest 14/14, chain vectors 4/4, PNG SHA-256 / CRC / RGB, recorded time arithmetic")
 print("NOT TESTED: historical host events, agent execution, long-term operation, publication rights")

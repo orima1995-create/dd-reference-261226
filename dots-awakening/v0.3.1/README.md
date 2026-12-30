@@ -1,5 +1,15 @@
 # Dots Awakening (DW) v0.3.1 — Public reference preview
 
+## まずAIに提案してもらう
+
+[人間向けガイド・全6ページ](DW-Guide-JA.pdf) ｜ [AIの初回提案手順](FIRST_PRESENTATION.md) ｜ [表示の選択](DW-Report-Choice.md) ｜ [見本のHTML](DW-Report-Preview.html) ｜ [評価者用の試験票](DW-Report-Tests.md)
+
+> このDWを読み、私の環境で使える機能と制約を説明してください。おすすめの構成と報告例を見せ、私が選ぶまで設定を変えないでください。
+
+提案を見て「その案で実装して」「報告だけ」「見送り」と返せます。既存の報告内容と通知時機を保ったまま、普段は文章、比較は図と転送文にできます。HTMLはダウンロードしてブラウザで開く見本です。選択が自動でDotsへ送られることはありません。試験票は評価者用です。
+
+本体 v0.3.1 に導入・報告ガイド 0.1 を追加した評価版です。実機での表示、永続設定、プログラム通知の実起床は個別検収です。
+
 **Work continuity, not agent uptime.** AIの寿命と仕事の寿命を切り離す。
 
 2026-12-30 / 非公式・独立したDots運用プロトコルの公開参照・評価版。本候補はインストーラーでもホスト改造でもない。利用可能な正規の担当間通信・起動・保存機能に限って実行する。外部ハーネス、外部制御プログラム、外部受信UIはDWの要件ではない。GitHubは今回の許可された記憶箱の実装例であり、直接通信の中継役ではない。
@@ -8,10 +18,10 @@
 個人開発者、個人研究者、専門趣味の愛好家、個人事業主、管理者など、複数工程の仕事をAIチームへ任せたい人。単発の質問や雑談が主な用途なら、組織化は必須ではない。
 For people who want their Dot to coordinate multi-step work, retain project knowledge and hand work off between agents. This is a native workflow protocol, not a host extension or a guarantee of new capabilities.
 
-**[START_HERE.txt](START_HERE.txt) を入口に、このディレクトリ一式をDotsへ渡して導入を依頼してください。** AI自身の導入・教育・検収・定着指示を収録しています。Read START_HERE first, then provide the complete pinned directory to your Dot.
+**[START_HERE.txt](START_HERE.txt) を入口に、このディレクトリ一式をDotsへ渡して提案を依頼してください。** AI自身の導入・教育・検収・定着指示を収録しています。Read START_HERE first, then provide the complete pinned directory to your Dot.
 
 ## 導入
-1. START_HERE.txt に従い、README.md と PROTOCOL.md を含む全ファイルを読む。既存案件・権限・予算・停止条件・正規機能を確認。読み取りだけの場合は導入しない。
+1. START_HERE.txt に従い、初回提案と選択を先に行い、選ばれた範囲の本体資料を読む。既存案件・権限・予算・停止条件・正規機能を確認。読み取りだけの場合は導入しない。
 2. 人間→Lead→内部PMへ目的と許可を委任し、必要な実務担当だけを起動する。担当同士の通常相談・査読・引継ぎは直接行う。Leadは例外・全体判断・独立検収に集中する。
 3. 本版の追加規則（下記）と ACCEPTANCE.md に従い、合意した有限の低リスク試験を実行する。対応しない機能はUNSUPPORTEDとし、成功を捏造しない。
 4. 結果と固定記録を保存する。未担当READYがなくなれば終了・待機する。無条件の相互起床や利用上限回避は行わない。
