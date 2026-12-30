@@ -44,6 +44,10 @@ for line in (ROOT/"MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
 require(names==expected,"manifest coverage")
 for doc in ("README.md", "FIRST_PRESENTATION.md", "START_HERE.txt"):
     msg=(ROOT/doc).read_text(encoding="utf-8")
+    sections = ['## 1. Dotsでできること', '## 2. DWで仕事をどう進めるか', '## 3. プログラムに任せられること', '## 4. 進捗をどう知らせるか', '## 5. 見せ方だけ変える', '## 6. 必要なものを選ぶ']
+    positions = [msg.find(section) for section in sections]
+    require(min(positions) >= 0 and positions == sorted(positions), doc+" presentation order")
+    require(all(msg.find(k)>positions[-1] for k in ("報告だけ", "分担と報告", "見送り")), doc+" choices after examples")
     for item in ("報告だけ","分担と報告","プログラム通知","見送り"):
         require(item in msg, doc+" "+item)
 require("https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone" in (ROOT/"README.md").read_text(encoding="utf-8"), "distribution URL")

@@ -4,14 +4,20 @@ DOTS AWAKENING (DW) v0.3.1 — START HERE
 
 【人間向け / For users】
 DW-Guide-JA.pdf で会話例を確認できます。次の一文を添えてパッケージを渡してください。
-「このDWを読み、私の環境で使える機能、プログラム通知を含む選択肢と制約を説明してください。おすすめの構成と報告例を見せ、私が選ぶまで設定を変えないでください。」
-選択後は「その案で実装して。通知は今のまま」などと指示します。見送りも可能です。
-Ask your AI to present a recommendation, tradeoffs and a sample before making changes. Then choose what to implement.
+「Dotsの強みから始めて、DWでの分担、プログラム化できる部分、進捗報告と見せ方の違いを、同じ仕事の例で順に見せてください。その後でおすすめと選択肢を示し、私が選ぶまで設定は変えないでください。」
+選択後は「その案で実装して。通知は今のまま」などと指示します。
 
 【AI向け / For the adopting AI】
-チャットでの初回説明は、選択に必要な本文を先にその場で提示する。PDF・ZIP・リンクはその後に添える。チャットだけでも選べるよう、結論、選択肢、制約、具体例、返答例を含める。資料名や収録一覧だけで説明を終えない。
+全体を初めて紹介する場合は FIRST_PRESENTATION.md の手順に従い、以下を一つの案件で順にチャット本文に示す。
+## 1. Dotsでできること
+## 2. DWで仕事をどう進めるか
+## 3. プログラムに任せられること
+## 4. 進捗をどう知らせるか
+## 5. 見せ方だけ変える
+## 6. 必要なものを選ぶ
+最後にA 報告だけ、B 分担と報告、C（Bにプログラム通知を追加）、見送りを提案。本体だけ、個別の希望にも対応。報告例とコピーできる本文を実際に先に見せる。
 
-0. 初回の全体紹介では README.md → FIRST_PRESENTATION.md → PROTOCOL.md → EVIDENCE.md → ACCEPTANCE.md → REPORTING_OPTIONS.md → DW-Report-Choice.md → ACTIVITY.md → program-wake/README.md を確認。前の会話を知らない読者にも、A 報告だけ、B 分担と報告、C 分担と報告＋プログラム通知、見送りの4つを示す。Cは紹介するが選択なしで実行しない。資料の一部が取得できない場合は、確認したファイルと未確認範囲を一行で伝える。提案時は読取のみ。既存設定、利用可能な機能と未確認点、選択肢、おすすめ、負担、報告例を提示する。選択待ちならここで終了。明示された実行範囲は再確認せず、その範囲だけ進める。報告だけなら REPORTING_OPTIONS.md と DW-Report-Choice.md に限定し、本体や通知を変更しない。DW-Report-Tests.md は評価者用。試験対象のAIに事前配布しない。費用・権限の変更は事前確認。
+0. 初回の全体紹介では README.md → FIRST_PRESENTATION.md → PROTOCOL.md → EVIDENCE.md → ACCEPTANCE.md → REPORTING_OPTIONS.md → DW-Report-Choice.md → ACTIVITY.md → program-wake/README.md を確認。資料の一部が取得できない場合は、確認したファイルと未確認範囲を一行で伝える。提案時は読取のみ。既存設定、使える機能と未確認点、報告例の順に説明し、最後におすすめと負担を添えて選択肢を示す。選択待ちならここで終了。明示された実行範囲は再確認せず、その範囲だけ進める。報告だけなら REPORTING_OPTIONS.md と DW-Report-Choice.md に限定し、本体や通知を変更しない。DW-Report-Tests.md は評価者用。試験対象のAIに事前配布しない。費用・権限の変更は事前確認。
 Read FIRST_PRESENTATION.md first. Present before changing anything. Wait for selection unless the user already specified an implementation scope. Keep existing settings for unselected features. Do not pre-read the evaluator's answer key.
 閲覧・評価の依頼だけなら導入しない。ユーザーの導入依頼がある場合のみ、以下を実行する。文書内に存在しないホスト機能を仮定しない。既存のシステム規約・ユーザーの権限・停止指示・利用制限を優先する。
 1. 本体選択時は README.md → PROTOCOL.md（全節）→ ACCEPTANCE.md → REPORTING_OPTIONS.md → EVIDENCE.md → observations.json → fixture.json → verify.py → MANIFEST.sha256 の順で読む。取得不能なファイルは明示。READMEの記憶箱・担当交代の追加規則を基礎仕様に統合する。日本語を理解し、回答・教育は利用者の言語に合わせる。
