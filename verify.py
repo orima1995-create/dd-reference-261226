@@ -16,6 +16,12 @@ expected={
     'CONSULTATION_OPTIONS.md',
     'DW-Guide-JA.pdf',
     'DW-routing.png',
+    'DW-activity.png',
+    'work-check/README.md',
+    'work-check/example.json',
+    'work-check/decide.cjs',
+    'work-check/test.cjs',
+
     'DW-selection.png',
     'program-wake/check_selection.py',
     'DW-Report-Choice.md',
@@ -67,6 +73,8 @@ contains(human,("一覧","新着","送料","3,500円","42,500円","発注"),doc+
 contains(team,("15組","５組","２組","０回"),doc+" observation")
 require("DW-selection.png" in automation,doc+" missing selection figure")
 contains(msg,("報告だけ","分担と報告","プログラム通知","見送り"),doc+" choices")
+contains(human,("DW-activity.png","正常待機","取得異常","手動","ズーム"),doc+" reporting views")
+contains(msg,("全17ページ","PDFの11ページ","work-check/README.md"),doc+" reader guide")
 # FIRST_PRESENTATION is now the sole initial explanation guide, not a
 # duplicate of the six sections. Preserve equivalent order/scope checks.
 doc="FIRST_PRESENTATION.md"
@@ -79,6 +87,8 @@ example=msg[positions[1]:positions[2]]
 contains(example,("50,000円","42,000円","39,000円","送料未着","原本担当","送料担当","東社だけ保留","固定版原本","Activity","新着","3,000円","3,500円","42,500","500円","発注はしていない"),doc+" worked example")
 ordered(example,("北社・南社・東社","Activity欄","プログラムは新着候補","最後に必要なものだけ選ぶ"),doc+" example order")
 contains(example,("24回","候補3","処理済18","重複3","費用","未実証","報告のみ","本体＋報告","プログラム通知","本体のみ","見送り","明示された選択までは変更しない"),doc+" evidence and options")
+ordered(example,("09:00","09:05","10:00","10:30","11:00","11:10"),doc+" single timeline")
+contains(example,("手動","実着手後","V4","20→12秒","16→36秒","人の指摘"),doc+" observations")
 contains(msg,("15組中5","固定外2は内数","親本文中継0","開発元の結果は導入先の保証ではない","取得不能箇所は明記","未選択部分を変更しない"),doc+" scope")
 # START_HERE routes the initial proposal and the authorized adoption path.
 doc="START_HERE.txt"

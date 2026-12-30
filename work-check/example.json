@@ -1,0 +1,17 @@
+{
+  "scope": "three-quotes",
+  "revision": "sample-1",
+  "expected_revision": "sample-1",
+  "inventory_complete": true,
+  "free_slots": 2,
+  "global": {"state": "CLEAR", "evidence": "sample:comparison-authorized"},
+  "user_stop": false,
+  "checkpoint_ref": "sample:quotes",
+  "resume_ref": "sample:shipping-arrives",
+  "tasks": [
+    {"id":"北社の照合","state":"READY","permission":"ALLOWED","deps":[],"evidence":"sample:north","conditions_met":true},
+    {"id":"南社の照合","state":"READY","permission":"ALLOWED","deps":[],"evidence":"sample:south","conditions_met":true},
+    {"id":"東社の送料","state":"HOLD","permission":"ALLOWED","deps":[],"evidence":"sample:east","blocker":"送料欄が空白","resume":"送料の原本が届く","condition_current":true},
+    {"id":"最終比較","state":"READY","permission":"ALLOWED","deps":["北社の照合","南社の照合","東社の送料"],"evidence":"sample:compare","conditions_met":true}
+  ]
+}

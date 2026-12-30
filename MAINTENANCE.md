@@ -8,15 +8,19 @@
 
 ## 更新のたびに行う確認
 
-1. README.md、START_HERE.txt、FIRST_PRESENTATION.md の選択肢をそろえ、リンクとコード例を確認します。PDF変更時は図版２枚と該当ページ番号をそろえ、全ページの日本語を描画し、画像表示・PDF閲覧・本文コピーを別に試します。
+1. README.md、START_HERE.txt、FIRST_PRESENTATION.md の選択肢をそろえ、リンクとコード例を確認します。PDF変更時は図版３枚（相談経路４ページ・通知判定７ページ・Activity８ページ）と該当ページ番号をそろえ、全ページの日本語を描画し、画像表示・PDF閲覧・本文コピーを別に試します。
 2. 配布ファイルを増減した場合は verify.py の expected も見直します。配布対象のみを入れた作業場所で、MANIFEST.sha256 自身を除く各ファイルの SHA-256 と相対パスを空白2文字で区切り、UTF-8・LFで1行ずつ記録します。状態・認証ファイルは対象外です。
-3. 一式を展開し、ルートで次を実行します。Python 3.10以上を使用します。集約例だけはNode.jsを使います。いずれも外部送信は不要です。
+比較Bは親経由20秒、直接12秒。PDFの12ページ、README、EVIDENCEの文章と棒の長さをそろえます。10:30の資料待ちは手動閲覧、11:00の再計算は実着手後のV4です。図の時系列と実測を区別してください。
+
+3. 一式を展開し、ルートで次を実行します。Python 3.10以上を使用します。集約例と資料待ちの判定例はNode.jsを使います。いずれも外部送信は不要です。
 
 ```sh
 python -B verify.py
 python -B program-wake/check_selection.py
 python -B -m unittest discover -s program-wake
 node program-wake/activity-summary.js
+node work-check/test.cjs
+node work-check/decide.cjs < work-check/example.json
 ```
 
 4. 公開前のファイルを照合してから、更新元のコミットが変わっていないことを確かめて反映します。公開先のファイル一覧と各ファイルの内容を読み戻し、配布するZIPの中身も照合します。誤りは同じ配布先で修正します。
