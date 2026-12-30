@@ -103,7 +103,7 @@ contains(msg,("15組中5","固定外2は内数","親本文中継0","開発元の
 doc="START_HERE.txt"
 msg=(ROOT/doc).read_text(encoding="utf-8")
 ordered(msg,("【人間向け / For users】","【AI向け / For the adopting AI】","FIRST_PRESENTATION.md を初回説明の唯一の手順","1. 本体選択時は","2. 現在の正規機能","2a. 報告トッピング:","2b. 任意の入口補助","3. Leadと内部PMの役割","4. 既に許可された低リスクの実案件","4a. 直通","5. ACCEPTANCE.mdのT01〜T20","6. 成立した運用だけ","7. 導入結果を"),doc+" adoption order")
-contains(msg,("選択・許可がない限り設定変更なし","既存設定と案件を保全","選択済みの内容を再質問しない","未回答で本体導入を止めない","ユーザーの同意範囲で","開発元の実績を自環境の合格に転記しない","許可済みの永続記録","停止理由","既存の指示・選択済み報告・権限を置き換えない","本人が明示選択し許可","全案件棚卸し","他案件にも","実着手を確認する","不要な起床・重複配員"),doc+" consent and adoption boundaries")
+contains(msg,("選択・許可がない限り設定変更なし","既存設定と案件を保全","選択済みの内容を再質問しない","未回答で本体導入を止めない","ユーザーの同意範囲で","開発元の実績を自環境の合格に転記しない","許可済みの永続記録","停止理由","既存の指示・選択済み報告・権限を置き換えない","本人が明示選択し許可","既存設定・権限を維持し","全案件の棚卸し","必要な配員・再配員","実着手確認","独立して進められる案件は継続","不要な起床・重複配員","完成時は成果物・検収・参照先を固定してActivityを更新し","確認待ちのリマインドは選択済み方式と既存の許可範囲に従う"),doc+" consent and adoption boundaries")
 # Guard the corrected direction in both reader-facing evidence statements.
 contains((ROOT/"README.md").read_text(encoding="utf-8"),("Aが16→36秒と増え、Bが20→12秒と減りました",),"README comparison directions")
 contains((ROOT/"EVIDENCE.md").read_text(encoding="utf-8"),("Aの受渡は親経由16→直通36秒（増加）、Bは親経由20→直通12秒（減少）",),"EVIDENCE comparison directions")
