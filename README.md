@@ -234,6 +234,8 @@ GitHubの一覧を開けない場合は[同じREADMEのテキスト](https://raw
 
 ## 開発経緯 / Development history
 
+**開発と公開の時期：** 前身となるAIチームの分担・独立検証は、遅くとも2026年12月16日には試していました。2026年12月26〜27日に担当間通信を検証し、12月29日にDots Awakeningとして[公開参照版 v0.2（開発履歴）](https://github.com/orima1995-create/dd-reference-261226/blob/53bc1977bce25e720f8969deaf5f727a5cfb3535/dots-awakening/v0.2/README.md)を公開しました。12月30日付の現行本体仕様v0.3.1は、その後の改訂です。導入には本ページ冒頭の現行配布先を使用してください。
+
 **仕事の寿命を全うさせる管理体系が原点。通信基盤と担当継承方式は、それぞれ異なる障害を解決するために生まれた。**
 
 ### 通信・管理の発展
@@ -284,3 +286,7 @@ For people who want their Dot to coordinate multi-step work, retain project know
 - fixture.json: 合成PNG原本（base64）。
 - verify.py / MANIFEST.sha256: オフライン検証とパッケージ内ファイル指紋。
 公開参照・評価用。公開再配布ライセンスは指定していません。公式製品・世界初・恒常高速化・利用上限解除を主張しません。第三者環境での一括導入・長期復元・大容量引継ぎは未検収です。
+
+## フィードバック
+
+改善のご提案や使ってみて困った点などは、Xの [@rimacroissant](https://x.com/rimacroissant) までお寄せください。
