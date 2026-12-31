@@ -10,7 +10,7 @@ Python 3.10以降の標準ライブラリで、台帳から書き出した案件
 
 ## 手元で試す
 
-program-wake フォルダーをテスト2本も含めてそのまま使い、次の内容を queue.json として保存します。実データや鍵、状態ファイルは公開リポジトリの外に置きます。
+program-wake フォルダーを配布一式の中で使い、次の内容を配布先の外にある作業用フォルダーに queue.json として保存します。実データや鍵、状態ファイルは公開リポジトリの外に置きます。
 
 ```json
 {"items":[{"id":"example-01","kind":"new","title":"通知確認","revision":"1","status":"pending","expires_at":null}]}
@@ -18,7 +18,7 @@ program-wake フォルダーをテスト2本も含めてそのまま使い、次
 
 ```bash
 python -B -m unittest discover -v
-python controller.py --queue queue.json --dry-run
+python -B controller.py --queue /path/to/queue.json --dry-run
 ```
 
 両方とも通信・鍵・履歴更新はありません。notify は候補です。対象は pending の new、artifact、deadline、approval。期限はUnix秒または null。更新時は revision を変えます。同一案件の複数版は台帳側で現行版だけに絞ります。
@@ -26,14 +26,17 @@ python controller.py --queue queue.json --dry-run
 ## 許可された宛先に1件だけ送る
 
 1. Andoで利用を許可されたプログラム専用の登録情報を用意します。環境変数 ANDO_CREDENTIAL_FILE に api_key を含むローカルJSONのパスを指定します。代わりに ANDO_API_KEY も使えます。旧版のフォルダー先頭ファイルの自動選択は廃止しました。
-2. 下の RECIPIENT を確認済みの宛先IDに置換します。状態ファイルは送信元・宛先・キューごとに分け、同じローカルパスを継続利用します。通知本文には種別と件名が入り、件名がなければ案件IDが入ります。テストには機密情報を含めません。
+2. 初回1件の許可には first_once.py を使います。上の例の1件に文字列 member_id と確認済みの宛先IDを追加し、expires_at を将来の有限な整数Unix秒にします。id・revision・title は空でない文字列です。追加項目や、処理済みを含む別の行は拒否します。送信元と宛先を本人が照合し、配布先の外の専用フォルダーに初回だけ新規ファイルを用意します。状態の初期内容は `{"recipient":"RECIPIENT"}` のみです。既存ファイルを初期化しません。下のパス・宛先・ID・版は確認した値に置換します。
 
 ```bash
-python controller.py --queue queue.json --member-id RECIPIENT --state state.json --dry-run
-python controller.py --queue queue.json --member-id RECIPIENT --state state.json
+python -B first_once.py --queue /path/to/one.json --state /path/to/first.json --member-id RECIPIENT --id example-01 --revision 1 --dry-run
 ```
 
-3. sent と message_id をAndoの記録と照合します。同じ状態ファイルで同じ入力を900秒以内に --dry-run で再判定すると skip_duplicate_lease になります。4件以上は defer_limit となり、次回に回ります。受信先の作業開始と返信を元メッセージに結び付けて確認し、台帳を processing または done に更新します。pending のまま900秒経過すると再通知対象です。
+3. 表示された1件の内容と宛先を人が確認し、明示的な許可を得た場合に限り、同じコマンド末尾の `--dry-run` を `--approved-once 確認済みの64桁SHA256` に置き換えます。確認値は対象と状態パスの変更検出用で、本人認証や許可の証明にはなりません。自動転記せず、同一の送信元・端末・状態パスを使い、結果不明時は再送や状態の作り直しをせず照合します。初回入口は処理記録が残る限り期限経過後も再使用できません。sent と message_id をAndoの元投稿と照合し、受信側の起床と返信を別に確認します。
+
+### 通常運用の許可を別に得た後
+
+controller.py は従来どおり一巡最大3件です。初回用を定期化せず、初回の対象を台帳で処理済みにしてから通常運用へ進みます。同じ状態ファイルで同じ入力を900秒以内に --dry-run で再判定すると skip_duplicate_lease になります。4件以上は defer_limit となり、次回に回ります。受信先の作業開始と返信を元メッセージに結び付けて確認し、台帳を processing または done に更新します。pending のまま900秒経過すると再通知対象です。
 4. 定期化は実環境で確認した後に行います。通知の重複抑止だけでは、業務の二重実行は防げません。受信側で処理権を取得し、処理結果を確認してから完了を記録します。
 
 ## 障害と移行

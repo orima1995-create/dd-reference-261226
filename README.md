@@ -198,7 +198,7 @@ DAはDotsの機能を使って、**誰がどこまで進め、どこから別の
 
 ## 6. 必要なものを選ぶ
 
-ABCはよく使う組み合わせの例です。必要な機能だけ指定できます。**DA本体だけを使い、報告と通知は今まで通り**でも構いません。完成品の保存・検収・開ける入口の記録はどの方式でも残します。
+ABCはよく使う組み合わせの例です。必要な機能だけ指定できます。**DA本体だけを使い、報告と通知は今まで通り**でも構いません。DA本体を選んだ場合、完成品の保存・検収・開ける入口の記録は共通義務です。報告のみ・見送りに本体の新しい義務は課しません。
 
 | 困っていること | 選ぶ例 | 手間・変わらないこと |
 |---|---|---|
@@ -258,14 +258,14 @@ The original goal was to manage work to a valid conclusion, initially through st
 個人開発者、個人研究者、専門趣味の愛好家、個人事業主、管理者など、複数工程の仕事をAIチームへ任せたい人。単発の質問や雑談が主な用途なら、組織化は必須ではない。
 For people who want their Dot to coordinate multi-step work, retain project knowledge and hand work off between agents. This is a native workflow protocol, not a host extension or a guarantee of new capabilities.
 
-**[START_HERE.txt](START_HERE.txt) を入口に、このディレクトリ一式をDotsへ渡して提案を依頼してください。** AI自身の導入・教育・検収・定着指示を収録しています。Read START_HERE first, then provide the complete pinned directory to your Dot.
+**[START_HERE.txt](START_HERE.txt) を入口に、このディレクトリの選択範囲の資料をDotsへ渡して提案を依頼してください。** 評価者用のDW-Report-Tests.mdは受験担当に事前配布しません。 AI自身の導入・教育・検収・定着指示を収録しています。Read START_HERE first, then provide the complete pinned directory to your Dot.
 
 ## 導入
 1. START_HERE.txt に従い、初回提案と選択を先に行い、選ばれた範囲の本体資料を読む。既存案件・権限・予算・停止条件・正規機能を確認。読み取りだけの場合は導入しない。
 2. 人間→Lead→内部PMへ目的と許可を委任し、必要な実務担当だけを起動する。担当同士の通常相談・査読・引継ぎは直接行う。Leadは例外・全体判断・独立検収に集中する。
 3. 本版の追加規則（下記）と ACCEPTANCE.md に従い、合意した有限の低リスク試験を実行する。対応しない機能はUNSUPPORTEDとし、成功を捏造しない。
 4. 結果と固定記録を保存する。未担当READYがなくなれば終了・待機する。無条件の相互起床や利用上限回避は行わない。
-5. python3 verify.py で配布物の同一性・合成PNG・固定文字列の指紋・記録数値の内部整合をオフライン確認できる。この検証は実機再試験ではない。
+5. 未使用の展開先で python3 -B verify.py で配布物の同一性・合成PNG・固定文字列の指紋・記録数値の内部整合をオフライン確認できる。この検証は実機再試験ではない。
 
 ## 任意の報告トッピング / Optional reporting preferences
 [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md) に従い、導入時にユーザーが表示内容（棚卸し・ロードマップ・進捗/配置・着手中案件の拡大）と通知タイミング（要求時・有意な進捗・実起床/再開・指定間隔）を別々に選べます。既存設定を優先し、未選択なら新たな通知は設定しません。実績と予定を区別する原則は全報告に適用。自動報告の実装は含まれず、正式機能の可否と実機検収が別途必要です。Optional views and report triggers are user preferences, not required features or a scheduler implementation.
@@ -284,7 +284,7 @@ For people who want their Dot to coordinate multi-step work, retain project know
 - ACCEPTANCE.md: 新規環境向け空欄受入票。過去実績を転記して合格にしない。
 - EVIDENCE.md / observations.json: 開発元の匿名化された有限観測と限界。第三者のホストログによる認証ではない。
 - fixture.json: 合成PNG原本（base64）。
-- verify.py / MANIFEST.sha256: オフライン検証とパッケージ内ファイル指紋。
+- verify.py / MANIFEST.sha256: オフライン検証とパッケージ内ファイル指紋。ルートのGit管理情報を除き、欠落・余分なファイル・リンクを拒否する。実行用JSONやログは配布物の外に置く。冒頭8問、実測と合成補足の順、選択順、連絡先と沿革は静的な文面検査であり、実回答の再現性や第三者導入は別途検収する。
 公開参照・評価用。公開再配布ライセンスは指定していません。公式製品・世界初・恒常高速化・利用上限解除を主張しません。第三者環境での一括導入・長期復元・大容量引継ぎは未検収です。
 
 ## フィードバック

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline integrity only; no network, agent calls, or host changes."""
 from pathlib import Path
+import os, re, stat
 import base64, binascii, hashlib, json, struct, zlib
 from decimal import Decimal
 ROOT=Path(__file__).resolve().parent
@@ -42,15 +43,48 @@ expected={
     'program-wake/controller.py',
     'program-wake/test_controller.py',
     'program-wake/test_exclusive.py',
+    'program-wake/first_once.py',
+    'program-wake/test_first.py',
+    'program-wake/test_distribution.py',
     'verify.py'
 }
-names=set()
-for line in (ROOT/"MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
-    h,n=line.split("  ",1)
-    require(n in expected and n not in names,"manifest name")
-    names.add(n)
-    require(sha((ROOT/n).read_bytes())==h,n)
-require(names==expected,"manifest coverage")
+def inventory(folder, prefix=""):
+    files=set()
+    with os.scandir(folder) as entries:
+        for item in entries:
+            name=prefix+item.name
+            info=item.stat(follow_symlinks=False)
+            require(not stat.S_ISLNK(info.st_mode) and
+                    not (getattr(info,"st_file_attributes",0) & stat.FILE_ATTRIBUTE_REPARSE_POINT),
+                    "linked entry")
+            if name==".git":
+                if stat.S_ISDIR(info.st_mode):
+                    head=Path(item.path)/"HEAD"
+                    require(stat.S_ISREG(head.lstat().st_mode), "Git metadata")
+                else:
+                    require(stat.S_ISREG(info.st_mode) and info.st_size<4096 and
+                            Path(item.path).read_bytes().startswith(b"gitdir: "), "Git metadata")
+                continue
+            if stat.S_ISDIR(info.st_mode):
+                require(any(n.startswith(name+"/") for n in expected),"unexpected directory")
+                files.update(inventory(item.path,name+"/"))
+            else:
+                require(stat.S_ISREG(info.st_mode),"unexpected file type")
+                files.add(name)
+    return files
+
+try:
+    actual=inventory(ROOT)
+    require(actual==expected | {"MANIFEST.sha256"}, "extra or missing distribution files")
+    names=set()
+    for line in (ROOT/"MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
+        h,sep,n=line.partition("  ")
+        require(sep and re.fullmatch("[0-9a-f]{64}",h) and n in expected and n not in names,"manifest entry")
+        names.add(n)
+        require(sha((ROOT/n).read_bytes())==h,n)
+    require(names==expected,"manifest coverage")
+except (OSError, UnicodeError):
+    raise SystemExit("FAIL: unreadable distribution") from None
 # The public README is the worked six-section presentation. The short
 # FIRST_PRESENTATION and START_HERE documents deliberately have different roles.
 doc="README.md"
@@ -62,6 +96,27 @@ def ordered(msg, terms, label):
     return positions
 def contains(msg, terms, label):
     for term in terms: require(term in msg,label+" missing "+term)
+questions=[
+    '1. 普通のDotsと何が違い、誰が何をする？',
+    '2. 担当が替わっても、仕事をどう正しく引き継ぐ？',
+    '3. 私のAIで何が使える？ 導入の前提は？',
+    '4. 依頼してから完成までどう進み、どこまで実証できた？',
+    '5. 進み具合をいつ、どんな形式で見られる？',
+    '6. 完成品をどう受け取り、いつ自分が判断する？',
+    '7. 何を選べば、AIに導入・検収を任せられる？',
+    '8. どの版を読み、何はまだ確かめていない？',
+]
+require(msg.splitlines()[6:14]==questions and "この順で8つ説明します" in msg.splitlines()[4],
+        "opening eight questions")
+ordered(msg,("実観測表を1枚のカードまたは短い表として先に","合成24回→3候補は本文末尾",
+             "まずA/B/C等の本体・導入範囲","その後に必要なトッピング",
+             "## 開発経緯 / Development history","2026年12月16日","2026年12月26〜27日",
+             "12月29日にDots Awakening","53bc1977bce25e720f8969deaf5f727a5cfb3535",
+             "12月30日付の現行本体仕様v0.3.1","## フィードバック",
+             "[@rimacroissant](https://x.com/rimacroissant)"),"presentation, history and contact")
+start=(ROOT/"START_HERE.txt").read_text(encoding="utf-8")
+ordered(start,("README冒頭の8問","同じ番号・順序","実観測表を先に示し","合成試験は補足へ",
+               "第5・6項目で見本","第7項目で導入範囲→必要なトッピング"),"intro routing")
 positions=ordered(msg,sections,doc+" presentation order")
 require(all(msg.find(k)>positions[-1] for k in ("報告だけ", "分担と報告", "見送り")),doc+" choices after examples")
 evidence_at=msg.find("## 別の検証：開発元で確認できたこと")
@@ -87,6 +142,10 @@ contains(msg,("全19ページ","PDFの8ページ","work-check/README.md"),doc+" 
 # duplicate of the six sections. Preserve equivalent order/scope checks.
 doc="FIRST_PRESENTATION.md"
 msg=(ROOT/doc).read_text(encoding="utf-8")
+labels=['何が変わるか', '仕事は継承する。誤りは引き継がない。', '導入の大前提', '同じ架空例と実証の境界', '報告の選択', '完成の受け取り方', '導入範囲と定着', '取得版と限界']
+ordered(msg.split("## 1. 冒頭")[0],[f"{i}. **{v}**" for i,v in enumerate(labels,1)],"eight answer headings")
+ordered(msg,("READMEの実観測表","合成24→3は詳細の一文","まず開発元の実運用",
+             "第7項目で本体・範囲の選択を先に","その後に希望する報告内容"),"evidence and options")
 positions=ordered(msg,("## 1. 冒頭から判断まで、理解を段階的に深める","## 2. 一つの利用例（架空）","## 3. 詳細を求められたら根拠と具体物を出す","## 4. 最終出力と導入"),doc+" presentation order")
 ordered(msg[positions[0]:positions[1]],("キャッチコピー","そもそも何か","なぜ必要か","どう変わるか","実際に使うとどうなるか"),doc+" explanation order")
 intro=msg[positions[0]:positions[1]]
@@ -146,3 +205,5 @@ require(sec(im["successor_read"])-sec(im["first_read"])==Decimal(str(im["read_in
 require(sec(im["successor_display"])-sec(im["successor_read"])==Decimal(str(im["display_interval_seconds"])),"display interval")
 print(f"PASS: manifest {len(names)}/{len(expected)}, chain vectors 4/4, PNG SHA-256 / CRC / RGB, recorded time arithmetic")
 print("NOT TESTED: comprehension by a new reader, historical host events, agent execution, long-term operation, publication rights")
+
+print("STATIC ONLY: no live answer reproduction or third-party adoption test")
