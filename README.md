@@ -1,6 +1,6 @@
 # Dots覚醒 / Dots Awakening（DA）｜必要な担当に直接聞き、交代しても仕事を続ける
 
-**[配布先はこのページで固定](https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone)**　｜　[一式をZIPで取得](https://github.com/orima1995-create/dd-reference-261226/archive/refs/heads/dots-awakening-standalone.zip)　｜　[図解PDF](DW-Guide-JA.pdf)　｜　[AIの入口](START_HERE.txt)
+**[配布先はこのページで固定](https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone)**　｜　[最新版ZIP（配布ブランチ）](https://github.com/orima1995-create/dd-reference-261226/archive/refs/heads/dots-awakening-standalone.zip)　｜　[図解PDF](DW-Guide-JA.pdf)　｜　[AIの入口](START_HERE.txt)
 
 名称はDA（Dots覚醒 / Dots Awakening）に統一しました。旧称DWの既存ファイル名（DW-Guide-JA.pdf等）・URL・記録スキーマ（dw-observations-v1）・実測時の固定コードは互換性と証拠保全のため維持しています。新規導入はこの案内を入口とします。
 
@@ -10,7 +10,7 @@
 
 **AIによる初回説明の必須項目：** DA本体を使う場合のSAの標準指定は6.2 Astra Ultra。上位6.3 Astra persistent/max/ultraを利用者が選択し正式指定可能なら優先し、不可なら6.2を明示指定する。実モデルの確認と代替条件の検収は別。報告のみでは変更しない。PDFは概要の視覚資料であり、この導入前提はAIが正本を読んで初回プレゼン中に必ず説明する（詳細を要求された場合だけ説明する扱いにしない）。
 
-**初回紹介の完成条件（必須）：** [FIRST_PRESENTATION.md の8項目](FIRST_PRESENTATION.md#初回プレゼンの完成条件省略不可閲覧のみでも適用)を、読者に渡す本文で確認してください。特に、後任の原本独立確認と誤り非継承、モデル指定不可・代替の別検収、表示トッピング0〜4と普段／プレゼンの別選択、完成連絡と確認案内の別選択、AIによる既存カスタム指示の最小統合・本人承認後の更新（START_HERE.txt 2b）は初回にも必要です。単にリンクしたり、詳細質問を待ったりする扱いにしません。図が使えなくても本文で説明し、選択前に設定を変えません。限定質問・短い回答の明示指定は優先します。
+**初回紹介の完成条件（必須）：** [FIRST_PRESENTATION.md の8項目](FIRST_PRESENTATION.md#初回プレゼンの完成条件省略不可閲覧のみでも適用)を、読者に渡す本文で確認してください。特に、後任の原本独立確認（原本取得不可なら当該判断を保留）、本人が上位モデルを選ばなければ6.2を明示指定、指定不能・実モデル不明は別条件で検収、確認案内は本人手番が残る時だけ許可済み既存報告にまとめ新規起床なし、の判断条件を具体的に伝えます。表示トッピング0〜4（普段／プレゼン別）、完成連絡・確認案内の別選択、AIによるカスタム指示の最小統合・本人承認後の更新（START_HERE.txt 2b）も初回に必要です。単にリンクしたり、詳細質問を待ったりする扱いにしません。図が使えなくても本文で説明し、選択前に設定を変えません。限定質問・短い回答の明示指定は優先します。
 
 導入を選べるよう、一つの架空例で①依頼〜成果と途中の判断、②通信・案件一覧・一案件の道筋・担当・着手中詳細の違い、③通知を選別する範囲と実測の限界、④導入範囲を先に説明します。詳細は下記既存資料から。
 
