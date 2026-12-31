@@ -15,7 +15,7 @@ DAは、AIが担当交代や資料待ちを乗り越え、検証済みの仕事�
 
 読み終わったら、必要な範囲を選べます。導入を選んだ場合はAIが現在の環境・権限・復元方法を確認し、小さな許可済みの仕事を1件試し、動いた範囲と未確認の範囲を返します。正式機能がなければその機能は導入しません。設定を保存・検証できなければ未定着とします。読むだけでは設定を変えません。紹介できることは導入できることの証明ではありません。
 
-**[配布先はこのページで固定](https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone)**　｜　[最新版ZIP（配布ブランチ）](https://github.com/orima1995-create/dd-reference-261226/archive/refs/heads/dots-awakening-standalone.zip)　｜　[図解PDF](DW-Guide-JA.pdf)　｜　[AIの入口](START_HERE.txt)
+**[固定の公開入口（本文・図解・AI向け案内）](https://orima1995-create.github.io/dd-reference-261226/)**　｜　[GitHub正本](https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone)　｜　[最新版ZIP（配布ブランチ）](https://github.com/orima1995-create/dd-reference-261226/archive/refs/heads/dots-awakening-standalone.zip)　｜　[図解PDF](DW-Guide-JA.pdf)　｜　[AIの入口](START_HERE.txt)
 
 名称はDA（Dots覚醒 / Dots Awakening）に統一しました。旧称DWの既存ファイル名（DW-Guide-JA.pdf等）・URL・記録スキーマ（dw-observations-v1）・実測時の固定コードは互換性と証拠保全のため維持しています。新規導入はこの案内を入口とします。
 
@@ -31,7 +31,7 @@ AIによる初回回答も、冒頭で上記8項目を読者に予告し、同�
 
 紹介のみなら導入の条件と選択肢を示し、本人が推奨を求めない限り、特定の案を勧めず設定も変更しません。[FIRST_PRESENTATION.md](FIRST_PRESENTATION.md) の手順で本READMEを読み、必要な詳細は [REPORTING_OPTIONS.md](REPORTING_OPTIONS.md)・[ACTIVITY.md](ACTIVITY.md)・[DW-Report-Choice.md](DW-Report-Choice.md)・[EVIDENCE.md](EVIDENCE.md) から確認してください。さらに詳しい根拠と任意機能は [PROTOCOL.md](PROTOCOL.md)・[CONSULTATION_OPTIONS.md](CONSULTATION_OPTIONS.md)・[program-wake/README.md](program-wake/README.md)・[work-check/README.md](work-check/README.md) にあります。導入を明示選択した場合だけ [START_HERE.txt](START_HERE.txt) の導入手順へ進みます。
 
-PDFやディレクトリ一覧は説明の必須条件ではありません。このREADMEを別の場所で読んでいる場合も、相対リンクはすべて取得したREADMEと同じコミットの公開リポジトリのルートを基準とします。リンクを開けなければ、[公開ブランチのREADME本文](https://raw.githubusercontent.com/orima1995-create/dd-reference-261226/dots-awakening-standalone/README.md)を入口にして取得したコミットを固定し、同じコミットの個別パスを指定して取得できます（本文直接取得の基準URL：`https://raw.githubusercontent.com/orima1995-create/dd-reference-261226/<取得したコミットSHA>/` に相対パスを続ける）。異なる版の本文を混ぜません。取得できた本文から説明を完成させ、未取得範囲は明記してください。
+PDFやディレクトリ一覧は説明の必須条件ではありません。固定の公開入口は配布正本から自動公開され、ページ内の相対リンクはその公開版の資料を指します。最新版ZIPは更新される資料です。厳密な版の一致が必要なときはページ側の [MANIFEST.sha256](MANIFEST.sha256) と取得したZIPの同ファイルを照合し、一致しない場合は版を混ぜず、必要な資料を同じコミットから取得してください。このREADMEを別の場所で読んでいる場合も、相対リンクはすべて取得したREADMEと同じコミットの公開リポジトリのルートを基準とします。リンクを開けなければ、[公開ブランチのREADME本文](https://raw.githubusercontent.com/orima1995-create/dd-reference-261226/dots-awakening-standalone/README.md)を入口にして取得したコミットを固定し、同じコミットの個別パスを指定して取得できます（本文直接取得の基準URL：`https://raw.githubusercontent.com/orima1995-create/dd-reference-261226/<取得したコミットSHA>/` に相対パスを続ける）。異なる版の本文を混ぜません。取得できた本文から説明を完成させ、未取得範囲は明記してください。
 
 **AIに仕事を任せたあと、人はいつ動けばいい？**
 
