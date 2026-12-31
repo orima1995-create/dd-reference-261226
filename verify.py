@@ -170,6 +170,11 @@ for model_doc in ("README.md","START_HERE.txt","FIRST_PRESENTATION.md","PROTOCOL
 contains((ROOT/"README.md").read_text(encoding="utf-8"),("Aが16→36秒と増え、Bが20→12秒と減りました",),"README comparison directions")
 contains((ROOT/"EVIDENCE.md").read_text(encoding="utf-8"),("Aの受渡は親経由16→直通36秒（増加）、Bは親経由20→直通12秒（減少）",),"EVIDENCE comparison directions")
 require("https://github.com/orima1995-create/dd-reference-261226/tree/dots-awakening-standalone" in (ROOT/"README.md").read_text(encoding="utf-8"), "distribution URL")
+# Preserve the boundary of limited live collection/reassignment vs isolated tests.
+contains((ROOT/"README.md").read_text(encoding="utf-8"),("12/31の追加実観測（別々の2件）","既存定期巡1件で新着0","次案件へ実着手・結果を回収した1件","長期継続や完全終了後の自動復元は未検収"),"bounded live observations")
+contains((ROOT/"FIRST_PRESENTATION.md").read_text(encoding="utf-8"),("既存予定巡からの未回収成果1件","別の有限無催促再配員1件","12月31日、既存予定巡1件で新着がなくても未回収記録を照合して成果を回収しました。","無催促の連続再配置と長期運転は未検収"),"bounded live presentation")
+contains((ROOT/"EVIDENCE.md").read_text(encoding="utf-8"),("検査計207件","9件を207件へ上乗せして新規216件とは数えません","再生は新しい実起床ではありません","公開同梱コードだけで207件を再現できるという主張ではありません","12:48予定巡1件","正式なActivity項目を1回読み戻し","有限の読取・監査結果を回収した1件","分母・結果に加算しません","完全終了・強制停止後のホスト自動復元","第三者環境への導入は未検収"),"separate isolated tests, live evidence and limits")
+contains((ROOT/"ACCEPTANCE.md").read_text(encoding="utf-8"),("未了記録がある巡を正常空とみなさない","固定記録1件の接合は限定成立","既存の分母・試験項目数は変えない"),"bounded acceptance scope")
 o=json.loads((ROOT/"observations.json").read_bytes())
 for v in o["vectors"]:
     require(sha(v["text"].encode("utf-8"))==v["sha256"],v["id"])
