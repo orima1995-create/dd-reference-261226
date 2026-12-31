@@ -162,6 +162,7 @@ ON authorized_new_request_or_start OR Lead_relevant_case_change_or_result OR sup
         refresh complete authorized portfolio and reconcile actual state before choosing further work
     if suitable capacity is available and another permitted independent READY task can progress:
         delegate cross-project reassignment according to priority; verify first real action
+    reconcile actual result/release/end events with fixed intake (5C); resolve missing evidence or permitted READY work or actual approval request
     verify final deliverable handoff record before marking its work DONE; keep necessary human approval separate
     update configured Activity or native equivalent; evaluate selected reporting and completion-delivery preferences
     if useful authorized oversight/work remains:
@@ -186,6 +187,7 @@ ON delegated_goal OR supported_resume_event:
         assign suitable available worker; confirm first real action
     allow workers to select peers and hand off directly
     collect result; save evidence; update task state and next dependency
+    reconcile handoff against fixed intake (5C); forward unresolved decisions to Lead, check actual approval request where authorized
     if an attempted path fails:
         identify affected branch; consider justified equivalent alternative
         continue independent READY branches
@@ -215,6 +217,8 @@ PMは工程監査官として、着手条件と最終合格条件の混同、途
 ## 5C. 工程・停止の判定と保全
 
 担当の終了、一工程合格、報告、案件全体の完成は別。全体目標A′を工程A〜Zへ分解し、各工程に着手条件、合格条件、依存、権限、証拠、代替候補を持たせる。部分成果の採否・保存を確定し、未完工程のうちREADYを実際に進める。独立したREADY工程が未担当で、許可内の再開手段も確保せず報告で終了するのは運用未達。担当の終了自体は未達ではない。共通の権限・予算・安全が欠ける場合、またはユーザー停止、全条件合格、正当なHOLD/上限到達では停止する。
+
+**終了・引渡しの抜けを独立して確認する。** 実依頼の受付時、既存案件記録に目的・許可・最終成果の範囲（候補／公開等）・完成条件・版・次の確認条件を固定する。成果回収・席解放・担当終了・状態変化・既存の正規再開時は、当該処理の担当とは別の既存役割が正式な成果返却／実終了／状態照会等から照合対象を選び、受付記録・実成果／検収・Activity・後続工程の実着手またはHOLD根拠と照合する。自己申告や提出済み受領証だけを対象にしない。必要な記録が欠ければ不足を記録する。最終成果が未達なら許可内の独立READYを進め、本人の承認が必要なら対象・理由・選択を具体的に本人へ尋ね、送信結果を確認する。任意の確認案内と必須の権限判断は別。既に同一の承認質問が有効なら再送せずHOLDにする。未解消イベントの再掲は処理済みとしない。同一実イベントID（なければ案件・工程・版・担当世代・イベント種別と正式な観測参照）で重複を識別し、新しい進捗は潰さない。観測の完全性・鮮度が不明ならUNKNOWNとする。既存役割・既存の許可済み巡を利用し、新台帳・常時起床・全履歴再読・空通知を増やさない。独立観測の正規機能がない場合は手動照合・次の正規再開条件を記録し、自動漏れ検知はUNSUPPORTEDとする。自己点検・受領証の存在はホストによる終了や送信の強制を証明しない。
 
 役割・案件・版・担当世代・未完工程・判断理由・証拠・次の再開条件を節目で保存し、読み戻す。永続性を確認できない一時領域を保存済みとしない。利用者が許可した既存のDots記録や永続保存先を利用する。GitHubを成果正本として使う利用者では固定リンク・版を返し、ZIPは明示要求または必要時のみ。GitHub未接続でも許可された内部手段で独立作業は進められる。保存先は通信経路と区別する。
 
